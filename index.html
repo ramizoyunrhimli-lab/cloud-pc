@@ -1,0 +1,169 @@
+
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RAMIZ AI</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#080b14;color:#f5f6ff;font-family:Arial,sans-serif}
+header{height:75px;padding:20px 7%;display:flex;justify-content:space-between;align-items:center;background:#101626;border-bottom:1px solid #25304a}
+.logo{font-size:25px;font-weight:bold;color:#7c83ff}
+nav a{color:#ddd;text-decoration:none;margin-left:20px}
+button{background:#706cff;color:white;border:0;padding:12px 18px;border-radius:9px;cursor:pointer}
+button:hover{opacity:.8}
+.hero{text-align:center;padding:90px 20px 65px;background:radial-gradient(ellipse at top,#22265c,#080b14 70%)}
+.hero h1{font-size:55px;margin-bottom:15px}
+.hero h1 span{color:#8585ff}
+.hero p{color:#aaa;margin-bottom:28px;font-size:17px}
+.search{width:min(550px,90%);padding:16px;border-radius:12px;border:1px solid #424b70;background:#141b2d;color:white;font-size:16px}
+section{padding:45px 7%}
+h2{margin-bottom:25px;font-size:27px}
+.categories{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:25px}
+.categories button{background:#171f32;border:1px solid #303b58}
+.categories button.active{background:#6965ed}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.card{background:#131b2b;border:1px solid #28334b;padding:23px;border-radius:15px;transition:.2s}
+.card:hover{transform:translateY(-5px);border-color:#7976ff}
+.card .emoji{font-size:32px;margin-bottom:14px}
+.card h3{margin-bottom:10px}
+.card p{color:#aab2c4;line-height:1.5;margin-bottom:18px}
+.card a{color:#9695ff;text-decoration:none}
+.panel{background:#121a2b;border:1px solid #303c58;padding:25px;border-radius:15px;max-width:700px}
+input,textarea,select{width:100%;padding:13px;margin:8px 0 14px;background:#080f1d;color:white;border:1px solid #35405d;border-radius:8px}
+label{color:#bbb}
+#chat{height:300px;overflow:auto;background:#080f1d;padding:15px;border-radius:10px;margin-bottom:12px}
+.msg{padding:11px;margin:8px 0;background:#1b2942;border-radius:9px;line-height:1.5}
+footer{text-align:center;padding:35px;color:#78829b;border-top:1px solid #28334b}
+.hidden{display:none}
+@media(max-width:600px){.hero h1{font-size:38px}nav a{margin-left:8px;font-size:12px}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">✦ RAMIZ AI</div>
+<nav>
+<a href="#home">Ana səhifə</a>
+<a href="#tools">Alətlər</a>
+<a href="#assistant">AI</a>
+<a href="#admin">Admin</a>
+</nav>
+</header>
+
+<div class="hero" id="home">
+<h1>Gələcəyin AI dünyası <span>səninlə.</span></h1>
+<p>Ramiz AI — süni intellekt alətlərini kəşf et.</p>
+<input class="search" id="search" placeholder="AI aləti axtar..." oninput="renderTools()">
+</div>
+
+<section id="tools">
+<h2>⚡ AI alətləri</h2>
+<div class="categories" id="categories">
+<button class="active" onclick="setCategory('Hamısı',this)">Hamısı</button>
+<button onclick="setCategory('Mətn',this)">Mətn</button>
+<button onclick="setCategory('Şəkil',this)">Şəkil</button>
+<button onclick="setCategory('Kod',this)">Kod</button>
+<button onclick="setCategory('Səs',this)">Səs</button>
+</div>
+<div class="grid" id="toolGrid"></div>
+</section>
+
+<section id="assistant">
+<h2>✦ Ramiz AI köməkçisi</h2>
+<div class="panel">
+<div id="chat"><div class="msg">Salam Ramiz! Mən sənin saytındakı köməkçiyəm. Nə etmək istəyirsən?</div></div>
+<input id="question" placeholder="Sualını yaz..." onkeydown="if(event.key==='Enter')askAI()">
+<button onclick="askAI()">Göndər ➤</button>
+<p style="color:#8994ad;margin-top:12px;font-size:12px">Demo köməkçidir. Real AI cavabları üçün API bağlantısı lazımdır.</p>
+</div>
+</section>
+
+<section id="admin">
+<h2>⚙️ Admin paneli</h2>
+<div class="panel">
+<h3>Yeni AI aləti əlavə et</h3>
+<label>Alətin adı</label>
+<input id="toolName" placeholder="Məsələn: ChatGPT">
+<label>Kateqoriya</label>
+<select id="toolCategory">
+<option>Mətn</option><option>Şəkil</option><option>Kod</option><option>Səs</option>
+</select>
+<label>Alətin linki</label>
+<input id="toolLink" placeholder="https://example.com">
+<label>Qısa açıqlama</label>
+<input id="toolDesc" placeholder="Bu alət nə edir?">
+<button onclick="addTool()">+ Alət əlavə et</button>
+<p id="adminMessage" style="margin-top:12px"></p>
+<hr style="margin:20px 0;border-color:#34405a">
+<h3>Alətləri idarə et</h3>
+<div id="adminList"></div>
+</div>
+</section>
+
+<footer>© 2026 RAMIZ AI · Ramiz tərəfindən hazırlanıb.</footer>
+
+<script>
+const defaults=[
+{name:"ChatGPT",cat:"Mətn",desc:"Süni intellekt köməkçisi.",link:"https://chatgpt.com",emoji:"🤖"},
+{name:"Gemini",cat:"Mətn",desc:"Google AI köməkçisi.",link:"https://gemini.google.com",emoji:"✨"},
+{name:"Claude",cat:"Mətn",desc:"Yazı və düşünmə köməkçisi.",link:"https://claude.ai",emoji:"🧠"},
+{name:"Canva AI",cat:"Şəkil",desc:"Dizayn və vizual yaratmaq.",link:"https://canva.com",emoji:"🎨"},
+{name:"Adobe Firefly",cat:"Şəkil",desc:"AI ilə şəkil yaratmaq.",link:"https://firefly.adobe.com",emoji:"🖼️"},
+{name:"GitHub Copilot",cat:"Kod",desc:"Kod yazmağa kömək edir.",link:"https://github.com/features/copilot",emoji:"💻"},
+{name:"Suno",cat:"Səs",desc:"AI musiqi aləti.",link:"https://suno.com",emoji:"🎵"}
+];
+let tools=JSON.parse(localStorage.getItem("ramizTools")||"null")||defaults;
+let category="Hamısı";
+function save(){localStorage.setItem("ramizTools",JSON.stringify(tools))}
+function setCategory(c,b){
+category=c;
+document.querySelectorAll(".categories button").forEach(x=>x.classList.remove("active"));
+b.classList.add("active");
+renderTools();
+}
+function renderTools(){
+let q=document.getElementById("search").value.toLowerCase();
+let filtered=tools.filter(t=>(category==="Hamısı"||t.cat===category)&&(t.name+" "+t.desc).toLowerCase().includes(q));
+document.getElementById("toolGrid").innerHTML=filtered.map(t=>`
+<div class="card"><div class="emoji">${t.emoji||"⚡"}</div>
+<h3>${safe(t.name)}</h3><p>${safe(t.desc)}</p>
+<a href="${safe(t.link)}" target="_blank" rel="noopener">Aləti aç ↗</a></div>`).join("")||"<p>Alət tapılmadı.</p>";
+renderAdmin();
+}
+function safe(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function addTool(){
+let name=document.getElementById("toolName").value.trim();
+let cat=document.getElementById("toolCategory").value;
+let link=document.getElementById("toolLink").value.trim();
+let desc=document.getElementById("toolDesc").value.trim();
+if(!name||!desc||!/^https?:\/\//i.test(link)){document.getElementById("adminMessage").textContent="Bütün xanaları doldur və düzgün link yaz.";return}
+tools.push({name,cat,link,desc,emoji:"⚡"});
+save();renderTools();
+document.getElementById("adminMessage").textContent="Alət əlavə edildi!";
+document.getElementById("toolName").value="";
+document.getElementById("toolLink").value="";
+document.getElementById("toolDesc").value="";
+}
+function renderAdmin(){
+let el=document.getElementById("adminList");
+if(!el)return;
+el.innerHTML=tools.map((t,i)=>`<div style="display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px;border-bottom:1px solid #303b50"><span>${safe(t.name)}</span><button onclick="deleteTool(${i})" style="background:#a33">Sil</button></div>`).join("");
+}
+function deleteTool(i){if(confirm("Bu alət silinsin?")){tools.splice(i,1);save();renderTools()}}
+function askAI(){
+let input=document.getElementById("question");
+let q=input.value.trim();if(!q)return;
+let chat=document.getElementById("chat");
+chat.innerHTML+=`<div class="msg"><b>Sən:</b> ${safe(q)}</div>`;
+let answer="Mən demo köməkçiyəm. Sualını daha ətraflı yaz. Real süni intellekt bağlantısı hələ qurulmayıb.";
+if(/salam|hello/i.test(q))answer="Salam Ramiz! Saytına xoş gəlmisən. Sənə necə kömək edə bilərəm?";
+else if(/kod|html|sayt/i.test(q))answer="HTML, CSS və JavaScript ilə sayt hazırlaya bilərsən. Alətlər bölməsinə də bax!";
+else if(/ai|süni intellekt/i.test(q))answer="Saytımızda ChatGPT, Gemini və Claude kimi AI alətləri var.";
+chat.innerHTML+=`<div class="msg"><b>Ramiz AI:</b> ${answer}</div>`;
+input.value="";chat.scrollTop=chat.scrollHeight;
+}
+renderTools();
+</script>
+</body>
+</html>
