@@ -48,12 +48,12 @@
 <div class="converter">
 <div class="field"><label>MƏBLƏĞ</label><input id="amount" type="number" min="0" step="any" value="100"></div>
 <div style="padding-bottom:5px"></div>
-<div class="field"><label>VALYUTA</label><select id="fromCurrency"><option>USD</option><option>EUR</option><option>TRY</option><option>GBP</option></select></div>
+<div class="field"><label>VALYUTA</label><select id="fromCurrency"><option>AZN</option><option>USD</option><option>EUR</option><option>TRY</option><option>GBP</option><option>RUB</option></select></div>
 </div>
 <div class="converter" style="margin-top:8px">
 <div class="field"><label>NƏTİCƏ</label><div class="result" id="converted">—</div></div>
 <div style="padding-bottom:5px"></div>
-<div class="field"><label>ÇEVİR</label><select id="toCurrency"><option>EUR</option><option>USD</option><option>TRY</option><option>GBP</option></select></div>
+<div class="field"><label>ÇEVİR</label><select id="toCurrency"><option>AZN</option><option>EUR</option><option>USD</option><option>TRY</option><option>GBP</option><option>RUB</option></select></div>
 </div>
 <p class="small muted" style="margin:12px 0 0">İstinad məzənnəsidir; bank alış-satış qiyməti deyil. Mənbə: Frankfurter.</p>
 </article>
@@ -112,7 +112,7 @@ $("citySearch").addEventListener("click",()=>searchCity($("cityInput").value));
 $("cityInput").addEventListener("keydown",e=>{if(e.key==="Enter")searchCity($("cityInput").value)});
 $("geoBtn").addEventListener("click",()=>{if(!navigator.geolocation){toast("Brauzer məkan təyinini dəstəkləmir");return}navigator.geolocation.getCurrentPosition(p=>loadWeather(p.coords.latitude,p.coords.longitude,"Mənim məkanım"),()=>toast("Məkan icazəsi verilmədi."),{timeout:9000})});
 let rates={};
-async function loadRates(){try{const r=await fetch("https://api.frankfurter.dev/v2/rates?base=USD&quotes=EUR,TRY,GBP");if(!r.ok)throw Error();const a=await r.json();a.forEach(x=>rates[x.quote]=x.rate);rates.USD=1;$("rateStatus").textContent="1 USD = "+Number(rates.EUR).toFixed(3)+" EUR";$("rateDate").textContent="Məlumat tarixi: "+(a[0]?.date||"son yenilənmə");convertMoney()}catch(e){$("rateStatus").textContent="Məzənnə yüklənmədi";$("rateDate").textContent="İnternet bağlantısını yoxla."}}
+async function loadRates(){try{const r=await fetch("/api/azn-rates");if(!r.ok)throw Error();const data=await r.json();const azn=data.rates;if(!azn||!azn.USD)throw Error();rates={USD:1,AZN:azn.USD};Object.keys(azn).forEach(code=>{if(code!=="USD"&&azn[code]>0)rates[code]=azn.USD/azn[code]});$("rateStatus").textContent="1 USD = "+Number(azn.USD).toFixed(4)+" AZN";$("rateDate").textContent="Rəsmi tarix: "+data.date+" · Azərbaycan Mərkəzi Bankı";convertMoney()}catch(e){try{const r=await fetch("https://api.frankfurter.dev/v2/rates?base=USD&quotes=EUR,TRY,GBP");if(!r.ok)throw Error();const a=await r.json();a.forEach(x=>rates[x.quote]=x.rate);rates.USD=1;$("rateStatus").textContent="1 USD = "+Number(rates.EUR).toFixed(3)+" EUR";$("rateDate").textContent="Ehtiyat mənbə · Frankfurter";convertMoney()}catch(err){$("rateStatus").textContent="Məzənnə yüklənmədi";$("rateDate").textContent="İnternet bağlantısını yoxla."}}}
 function convertMoney(){const from=$("fromCurrency").value,to=$("toCurrency").value,amount=Number($("amount").value);if(!Number.isFinite(amount)||!rates[from]||!rates[to]){$("converted").textContent="—";return}const v=amount/rates[from]*rates[to];$("converted").textContent=v.toLocaleString("az-AZ",{maximumFractionDigits:4})+" "+to}
 loadRates();["amount","fromCurrency","toCurrency"].forEach(id=>$(id).addEventListener("input",convertMoney));
 document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll(".toolpane").forEach(x=>x.classList.toggle("active",x.id==="pane-"+b.dataset.tab))}));
