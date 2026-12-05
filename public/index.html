@@ -105,6 +105,31 @@ const memeData=[
 ];
 function renderMemes(){const q=$("memeSearch").value.trim().toLocaleLowerCase("az"),cat=$("memeCategory").value,stage=$("memeStage").value;const list=memeData.filter(m=>(cat==="all"||m.category===cat)&&(stage==="all"||m.stage===stage)&&[m.name,m.desc,m.platforms,m.category].join(" ").toLocaleLowerCase("az").includes(q));$("memeGrid").replaceChildren();$("memeEmpty").hidden=list.length>0;list.forEach(m=>{const card=document.createElement("article");card.className="memecard";const badges=document.createElement("div");badges.className="memebadges";const st=document.createElement("span");st.className="memetag "+m.stage;st.textContent={hot:"🔥 İsti trend",rising:"↗ Yüksəlir",fading:"↘ Zəifləyir"}[m.stage];const cat=document.createElement("span");cat.className="memetag";cat.textContent={absurd:"Absurd",ai:"AI video",gaming:"Oyun",reaction:"Reaksiya",nostalgia:"Nostalji"}[m.category];badges.append(st,cat);const title=document.createElement("h3");title.textContent=m.emoji+" "+m.name;const desc=document.createElement("p");desc.textContent=m.desc;const why=document.createElement("p");why.textContent="Niyə yayılır? "+m.why;const meta=document.createElement("p");meta.textContent=m.platforms+" · "+m.date;const link=document.createElement("a");link.className="memelink";link.href=m.source;link.target="_blank";link.rel="noopener";link.textContent=m.sourceLabel+" ↗";const actions=document.createElement("div");actions.className="meme-actions";const use=document.createElement("button");use.className="btn";use.textContent="Bu memedən başlıq yarat";use.addEventListener("click",()=>{$("memeTemplate").value=m.id==="cockroach"?"cockroach":m.category==="gaming"?"gaming":m.category==="reaction"?"pov":m.category==="ai"?"brainrot":"pov";$("memeSituation").value=m.name;$("memeOutput").textContent="POV: "+m.name+" — bunu öz vəziyyətinə uyğunlaşdır!";$("memeOutput").scrollIntoView({behavior:"smooth",block:"center"})});actions.append(use);card.append(badges,title,desc,why,meta,link,actions);$("memeGrid").append(card)});$("memeTotal").textContent=memeData.length}
 ["memeSearch","memeCategory","memeStage"].forEach(id=>$(id).addEventListener(id==="memeSearch"?"input":"change",renderMemes));renderMemes();
+async function loadLiveMemes(){
+ const status=$("liveMemeStatus"),grid=$("liveMemeGrid"),button=$("refreshLiveMemes");
+ if(!status||!grid)return;
+ if(button)button.disabled=true;
+ status.textContent="Reddit-in açıq trend lentləri yoxlanılır...";
+ try{
+  const response=await fetch("/api/trends",{headers:{accept:"application/json"}});
+  const data=await response.json();
+  if(!response.ok||!Array.isArray(data.posts)||!data.posts.length)throw new Error(data.error||"Canlı lent hazırda cavab vermir.");
+  grid.replaceChildren();
+  data.posts.slice(0,12).forEach(post=>{
+   const card=document.createElement("article");card.className="memecard";
+   const title=document.createElement("h3");title.textContent="🔥 "+post.title;
+   const meta=document.createElement("p");meta.className="tiny muted";meta.textContent="r/"+post.subreddit+" · "+post.score.toLocaleString("en-US")+" xal · "+post.comments.toLocaleString("en-US")+" şərh";
+   const link=document.createElement("a");link.className="memelink";link.href=post.url;link.target="_blank";link.rel="noopener";link.textContent="Reddit paylaşımını aç ↗";
+   card.append(title,meta,link);grid.append(card);
+  });
+  status.textContent="Son yenilənmə: "+new Date(data.updatedAt).toLocaleTimeString("az-AZ")+" · "+data.posts.length+" açıq paylaşım";
+ }catch(error){
+  grid.replaceChildren();const p=document.createElement("p");p.className="tiny muted";p.textContent="Canlı mənbə hazırda əlçatan deyil. Bir az sonra yenilə. "+error.message;grid.append(p);
+  status.textContent="Mənbəyə qoşulmaq mümkün olmadı.";
+ }finally{if(button)button.disabled=false;}
+}
+$("refreshLiveMemes")?.addEventListener("click",loadLiveMemes);
+loadLiveMemes();
 document.querySelectorAll("[data-meme-filter]").forEach(b=>b.addEventListener("click",()=>{$("memeCategory").value="all";$("memeStage").value="all";renderMemes();$("memeGrid").scrollIntoView({behavior:"smooth"})}));
 const memeLines={cockroach:s=>s?"Duktur yox mu duktur?! "+s+" — LÜLÜLÜLÜ!":"POV: Balaca problemim var, amma mən artıq “Duktur yox mu duktur?!” deyə qışqırıram.",pov:s=>s?"POV: "+s+" — mənim beynim: bunu niyə indi yaşayıram?":"POV: Hər şey sakit gedirdi... ta ki, bu hadisə baş verənə qədər.",brainrot:s=>s?"Mən: "+s+". Beynim: LÜLÜLÜLÜ 🪳":"Beynimdə 37 fikir var, 36-sı “lülülülü” deyir.",gaming:s=>s?"Mən: "+s+". Oyun: connection lost.":"POV: Son canım qalıb, amma komanda yoldaşım “rahat ol” deyir.",cat:s=>s?"Mən "+s+" eşidəndə: 🐈":"Mən heç nə etməmişəm. Pişik də şahiddir."};
 $("makeMeme").addEventListener("click",()=>{$("memeOutput").textContent=memeLines[$("memeTemplate").value]($("memeSituation").value.trim())});$("copyMeme").addEventListener("click",async()=>{try{await navigator.clipboard.writeText($("memeOutput").textContent);toast("Meme mətni kopyalandı!")}catch(e){toast("Kopyalama icazəsi yoxdur.")}});
