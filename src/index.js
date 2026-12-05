@@ -38,10 +38,12 @@ export default {
       const ip = request.headers.get("cf-connecting-ip") || "unknown";
       if (!rateLimit(ip)) return json({ error: "Çox tez-tez sorğu göndərilir. Bir dəqiqə sonra yoxla." }, 429);
       if (!env.AI) return json({ error: "AI xidməti Cloudflare panelində aktiv edilməyib. AI binding yoxlanmalıdır." }, 503);
-      const length = Number(request.headers.get("content-length") || 0);
-      if (length > 24_000) return json({ error: "Mesaj çox uzundur." }, 413);
       let body;
-      try { body = await request.json(); } catch { return json({ error: "Sorğu JSON formatında olmalıdır." }, 400); }
+      try {
+        const raw = await request.text();
+        if (raw.length > 24_000) return json({ error: "Mesaj çox uzundur." }, 413);
+        body = JSON.parse(raw);
+      } catch { return json({ error: "Sorğu JSON formatında olmalıdır." }, 400); }
       const mode = typeof body.mode === "string" && SYSTEMS[body.mode] ? body.mode : "general";
       if (!Array.isArray(body.messages) || body.messages.length < 1) return json({ error: "Mesaj tapılmadı." }, 400);
       const messages = body.messages.slice(-12).map(m => ({
