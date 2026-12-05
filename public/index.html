@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080d19">
+<title>RAMIZ AI — Sənin ağıllı köməkçin</title>
+<style>
+:root{color-scheme:dark;--bg:#080d19;--panel:#101a2c;--panel2:#15223a;--line:#263651;--text:#f4f7ff;--muted:#9aa9c4;--blue:#7188ff;--cyan:#58d5d0;--danger:#ff7187}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#1b2d55 0,transparent 50%),var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,Arial,sans-serif;min-height:100vh}
+button,input,textarea,select{font:inherit}button{border:0;cursor:pointer;border-radius:11px;padding:11px 15px;font-weight:700;color:white;background:var(--panel2);transition:.18s}button:hover{filter:brightness(1.18);transform:translateY(-1px)}button:disabled{opacity:.55;cursor:not-allowed;transform:none}.primary{background:linear-gradient(135deg,#657cff,#8b69ef)}.quiet{border:1px solid var(--line);background:#111b2d}.danger{background:#542637;color:#ffdce3}.hidden{display:none!important}
+header{height:72px;padding:0 max(22px,calc((100vw - 1320px)/2));display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff12;background:#080d19dd;backdrop-filter:blur(16px);position:sticky;top:0;z-index:10}
+.logo{font-size:23px;font-weight:950;letter-spacing:-1px}.logo span{color:#8fa1ff}.header-right{display:flex;gap:9px;align-items:center}.user-label{color:var(--muted);font-size:13px;max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+main{max-width:1320px;margin:0 auto;padding:34px 22px 70px}.hero{text-align:center;padding:40px 10px 30px}.eyebrow{display:inline-flex;gap:8px;align-items:center;color:#b8c4ff;background:#7188ff18;border:1px solid #7188ff44;padding:7px 13px;border-radius:999px;font-size:12px;font-weight:800;letter-spacing:.7px}.dot{width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px var(--cyan)}h1{font-size:clamp(38px,7vw,68px);line-height:1.05;letter-spacing:-2.8px;margin:20px 0 12px}h1 span{background:linear-gradient(90deg,#8ca1ff,#64d8d2);background-clip:text;color:transparent}.sub{color:var(--muted);font-size:16px;margin:0 auto;max-width:640px}
+.layout{display:grid;grid-template-columns:270px minmax(0,1fr);gap:18px;align-items:start;margin-top:28px}.panel{background:linear-gradient(160deg,#111c30,#0e1728);border:1px solid var(--line);border-radius:18px;box-shadow:0 16px 45px #0002}.sidebar{padding:16px;position:sticky;top:90px}.side-title{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;font-weight:800;margin:6px 8px 12px}.side-actions{display:grid;gap:8px}.side-actions button{text-align:left}.history{display:grid;gap:6px;margin-top:13px;max-height:380px;overflow:auto}.history button{font-weight:500;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:transparent;color:#c6d0e5;padding:9px}.history button.selected,.history button:hover{background:#7188ff20;color:white}.chat-panel{min-height:650px;display:flex;flex-direction:column;overflow:hidden}.chat-top{padding:17px 21px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}.chat-top strong{font-size:15px}.chat-top small{display:block;color:var(--muted);font-size:12px}.messages{padding:25px;display:flex;flex-direction:column;gap:17px;min-height:430px;max-height:62vh;overflow:auto}.welcome{margin:auto;text-align:center;max-width:480px;padding:30px 10px}.welcome-icon{width:64px;height:64px;margin:0 auto 18px;border-radius:20px;display:grid;place-items:center;font-size:28px;background:linear-gradient(135deg,#7188ff44,#58d5d022);border:1px solid #7188ff55}.welcome h2{font-size:25px;margin:0 0 8px}.welcome p{color:var(--muted);margin:0}.suggestions{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:20px}.suggestions button{font-size:12px;color:#cbd5ed;border:1px solid var(--line);background:#111d31}.message{max-width:min(82%,760px);padding:13px 16px;border-radius:15px;white-space:pre-wrap;overflow-wrap:anywhere}.message.user{align-self:flex-end;background:linear-gradient(135deg,#344b8d,#4c4386);border-bottom-right-radius:5px}.message.assistant{align-self:flex-start;background:#17243a;border:1px solid #2a3a57;border-bottom-left-radius:5px}.message .role{font-size:10px;text-transform:uppercase;letter-spacing:1px;color:#9eafff;font-weight:900;margin-bottom:5px}.message p{margin:0}.typing{color:var(--muted);font-size:13px;padding:0 25px 12px}.composer{padding:16px 19px 19px;border-top:1px solid var(--line)}.composer-inner{display:flex;gap:10px;align-items:flex-end;background:#0a1221;border:1px solid #30415e;border-radius:15px;padding:9px}.composer textarea{flex:1;resize:vertical;min-height:48px;max-height:140px;background:transparent;border:0;outline:0;color:white;padding:10px}.composer textarea::placeholder{color:#7585a2}.send{min-width:90px;min-height:45px}.hint{text-align:center;color:#74839e;font-size:11px;margin-top:9px}
+.section{margin-top:46px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:15px}.section h2{font-size:23px;margin:0}.section-head p{color:var(--muted);margin:3px 0 0;font-size:13px}.search{max-width:340px;width:100%;background:#101a2c;border:1px solid var(--line);border-radius:11px;padding:11px 13px;color:white}.categories{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}.categories button{padding:8px 13px;font-size:12px;color:#bac7e0}.categories button.active{background:#7188ff;color:white}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:13px}.tool{padding:18px}.tool .tag{color:#9eafff;font-size:11px;font-weight:800}.tool h3{margin:7px 0;font-size:17px}.tool p{color:var(--muted);font-size:13px;min-height:40px}.tool a{color:#aab8ff;text-decoration:none;font-weight:800;font-size:13px}
+.auth-wrap{max-width:440px;margin:35px auto;padding:25px}.auth-wrap h2{margin:0 0 5px}.auth-wrap p{color:var(--muted);font-size:13px;margin:0 0 18px}.field{display:grid;gap:6px;margin:12px 0}.field label{color:#bac7dc;font-size:12px;font-weight:700}.field input,.field select,.field textarea{width:100%;padding:12px;border:1px solid #30415e;border-radius:10px;background:#0a1221;color:white}.auth-buttons{display:grid;gap:9px;margin-top:17px}.status{min-height:20px;color:#aab8d0;font-size:12px;margin-top:12px}.admin{margin-top:35px;padding:22px}.admin-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}.admin h3{margin-top:0}.manage-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:13px}.manage-row button{padding:7px 10px;font-size:11px}footer{text-align:center;color:#65738d;padding:35px 15px;font-size:12px}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.sidebar{position:static}.history{max-height:170px}.chat-panel{min-height:590px}.messages{max-height:55vh}.admin-grid{grid-template-columns:1fr}}
+@media(max-width:560px){header{padding:0 14px;height:64px}.logo{font-size:20px}.user-label{display:none}main{padding:18px 12px 45px}.hero{padding:28px 5px 18px}h1{letter-spacing:-1.8px}.layout{gap:12px}.chat-top{padding:13px}.messages{padding:15px;min-height:360px}.message{max-width:94%}.composer{padding:11px}.send{min-width:66px;padding:10px}.section-head{align-items:stretch;flex-direction:column}.search{max-width:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">RAMIZ <span>AI.</span></div>
+  <div class="header-right">
+    <span class="user-label" id="userLabel">Qonaq rejimi</span>
+    <button class="quiet" id="authOpen">Giriş / Qeydiyyat</button>
+    <button class="quiet hidden" id="logoutBtn">Çıxış</button>
+    <button class="primary hidden" id="adminOpen">Admin</button>
+  </div>
+</header>
+<main>
+  <section class="hero">
+    <div class="eyebrow"><span class="dot"></span> RAMIZ AI • AĞILLI KÖMƏKÇİ</div>
+    <h1>Fikirlərini <span>gerçəkləşdir.</span></h1>
+    <p class="sub">Sual ver, öyrən, yaz, kodlaşdır. RAMIZ AI gündəlik işlərində sənə kömək etsin.</p>
+  </section>
+
+  <section id="authPanel" class="panel auth-wrap hidden">
+    <h2>Hesabına daxil ol</h2>
+    <p>Yeni hesab yarat və söhbətlərini şəxsi profilində saxla.</p>
+    <form id="authForm">
+      <div class="field"><label for="displayName">Ad (qeydiyyat zamanı)</label><input id="displayName" maxlength="40" placeholder="Adın"></div>
+      <div class="field"><label for="email">E-poçt</label><input id="email" type="email" autocomplete="email" required placeholder="email@example.com"></div>
+      <div class="field"><label for="password">Parol</label><input id="password" type="password" minlength="8" autocomplete="current-password" required placeholder="Ən azı 8 simvol"></div>
+      <div class="auth-buttons">
+        <button class="primary" type="submit" id="emailLogin">Daxil ol</button>
+        <button class="quiet" type="button" id="registerBtn">Yeni hesab yarat</button>
+        <button class="quiet" type="button" id="googleBtn">Google ilə davam et</button>
+      </div>
+    </form>
+    <div class="status" id="authStatus" role="status"></div>
+  </section>
+
+  <section class="layout" id="appLayout">
+    <aside class="panel sidebar">
+      <div class="side-title">Şəxsi məkan</div>
+      <div class="side-actions">
+        <button class="primary" id="newChat">＋ Yeni söhbət</button>
+        <button id="showAuth" class="quiet">Hesab / Profil</button>
+      </div>
+      <div class="side-title" style="margin-top:22px">Söhbət tarixçəsi</div>
+      <div class="history" id="history"><div class="status">Tarixçə üçün giriş et.</div></div>
+    </aside>
+    <section class="panel chat-panel">
+      <div class="chat-top"><div><strong>RAMIZ AI Chat</strong><small id="chatSubtitle">Sənin AI köməkçin hazırdır</small></div><span class="eyebrow">ONLINE</span></div>
+      <div class="messages" id="messages">
+        <div class="welcome" id="welcome">
+          <div class="welcome-icon">✦</div>
+          <h2>Salam! Mən RAMIZ AI.</h2>
+          <p>Sənə nə barədə kömək edim? Başlamaq üçün aşağıdakılardan birini seç.</p>
+          <div class="suggestions">
+            <button data-prompt="Mənə maraqlı bir proqramlaşdırma layihəsi təklif et.">Layihə fikri</button>
+            <button data-prompt="Bu gün dərs oxumaq üçün sadə plan hazırla.">Dərs planı</button>
+            <button data-prompt="Mənə Python proqramlaşdırmasını sadə izah et.">Python öyrən</button>
+          </div>
+        </div>
+      </div>
+      <div class="typing hidden" id="typing">RAMIZ AI cavab hazırlayır...</div>
+      <form class="composer" id="chatForm">
+        <div class="composer-inner"><textarea id="prompt" rows="1" maxlength="4000" placeholder="RAMIZ AI-a mesaj yaz..." required></textarea><button class="primary send" id="sendBtn" type="submit">Göndər ↑</button></div>
+        <div class="hint">RAMIZ AI səhv edə bilər. Vacib məlumatları yoxla.</div>
+      </form>
+    </section>
+  </section>
+
+  <section class="section" id="toolsSection">
+    <div class="section-head"><div><h2>AI alətləri</h2><p>Faydalı süni intellekt xidmətlərini kəşf et.</p></div><input class="search" id="search" placeholder="Alət axtar..."></div>
+    <div class="categories" id="categories">
+      <button class="active" data-cat="Hamısı">Hamısı</button><button data-cat="Mətn">Mətn</button><button data-cat="Şəkil">Şəkil</button><button data-cat="Video">Video</button><button data-cat="Səs">Səs</button><button data-cat="Kod">Kod</button><button data-cat="Digər">Digər</button>
+    </div>
+    <div class="grid" id="tools"><div class="status">Alətlər yüklənir...</div></div>
+  </section>
+
+  <section class="panel admin hidden" id="adminPanel">
+    <div class="section-head"><div><h2>İdarəetmə paneli</h2><p>Yalnız admin hesabı üçün görünür.</p></div><span class="eyebrow">ADMIN</span></div>
+    <div class="admin-grid">
+      <div><h3>Yeni AI aləti əlavə et</h3>
+        <form id="toolForm">
+          <div class="field"><label>Alətin adı</label><input id="toolName" required maxlength="70"></div>
+          <div class="field"><label>Kateqoriya</label><select id="toolCategory"><option>Mətn</option><option>Şəkil</option><option>Video</option><option>Səs</option><option>Kod</option><option>Digər</option></select></div>
+          <div class="field"><label>Sayt linki</label><input id="toolUrl" type="url" required placeholder="https://example.com"></div>
+          <div class="field"><label>Açıqlama</label><textarea id="toolDescription" required maxlength="300"></textarea></div>
+          <button class="primary" type="submit">Aləti əlavə et</button>
+        </form><div class="status" id="adminStatus"></div>
+      </div>
+      <div><h3>Alətləri idarə et</h3><div id="manageTools"></div><h3 style="margin-top:25px">İstifadəçilər</h3><div id="manageUsers" class="status">Yüklənir...</div></div>
+    </div>
+  </section>
+</main>
+<footer>© 2026 RAMIZ AI — Ramiz tərəfindən hazırlanıb.</footer>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, GoogleAuthProvider, signInWithPopup, updateProfile, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+import { getFirestore, collection, addDoc, getDocs, doc, getDoc, deleteDoc, setDoc, updateDoc, query, orderBy, limit, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyAFQJODIxnr-4HvD6SWDXbpbYzdzOT6k3o",
+  authDomain: "ramiz-ai.firebaseapp.com",
+  projectId: "ramiz-ai",
+  storageBucket: "ramiz-ai.firebasestorage.app",
+  messagingSenderId: "983296931679",
+  appId: "1:983296931679:web:c1c595b63388522762e8ea",
+  measurementId: "G-JWE2T71GDM"
+};
+const app = initializeApp(firebaseConfig), auth = getAuth(app), db = getFirestore(app);
+const $ = id => document.getElementById(id);
+let currentUser = null, admin = false, currentChatId = null, chatMessages = [], allTools = [], category = "Hamısı", sending = false;
+
+function safeUrl(value){try{const u=new URL(value);return ["https:","http:"].includes(u.protocol)?u.href:null}catch{return null}}
+function showAuth(){ $("authPanel").classList.toggle("hidden"); $("authPanel").scrollIntoView({behavior:"smooth",block:"center"}); }
+$("authOpen").addEventListener("click",showAuth); $("showAuth").addEventListener("click",showAuth);
+$("adminOpen").addEventListener("click",()=>{$("adminPanel").classList.toggle("hidden");$("adminPanel").scrollIntoView({behavior:"smooth"});});
+$("logoutBtn").addEventListener("click",()=>signOut(auth));
+$("newChat").addEventListener("click",()=>newChat());
+$("messages").addEventListener("click",e=>{const b=e.target.closest("[data-prompt]");if(b){$("prompt").value=b.dataset.prompt;$("prompt").focus();}});
+$("categories").addEventListener("click",e=>{if(!e.target.matches("button[data-cat]"))return;category=e.target.dataset.cat;document.querySelectorAll("#categories button").forEach(b=>b.classList.toggle("active",b===e.target));renderTools();});
+$("search").addEventListener("input",renderTools);
+
+function setAuthStatus(text){$("authStatus").textContent=text}
+$("authForm").addEventListener("submit",async e=>{e.preventDefault();setAuthStatus("Giriş yoxlanılır...");try{await signInWithEmailAndPassword(auth,$("email").value.trim(),$("password").value)}catch(err){setAuthStatus(friendlyAuthError(err))}});
+$("registerBtn").addEventListener("click",async()=>{const name=$("displayName").value.trim();if(!name){setAuthStatus("Qeydiyyat üçün adını yaz.");return}setAuthStatus("Hesab yaradılır...");try{const cred=await createUserWithEmailAndPassword(auth,$("email").value.trim(),$("password").value);await updateProfile(cred.user,{displayName:name});await setDoc(doc(db,"users",cred.user.uid),{displayName:name,email:cred.user.email,createdAt:serverTimestamp()});setAuthStatus("Hesab yaradıldı!")}catch(err){setAuthStatus(friendlyAuthError(err))}});
+$("googleBtn").addEventListener("click",async()=>{setAuthStatus("Google açılır...");try{const cred=await signInWithPopup(auth,new GoogleAuthProvider());const ref=doc(db,"users",cred.user.uid);const snap=await getDoc(ref);if(!snap.exists())await setDoc(ref,{displayName:cred.user.displayName||"İstifadəçi",email:cred.user.email||"",createdAt:serverTimestamp()})}catch(err){setAuthStatus(friendlyAuthError(err))}});
+function friendlyAuthError(err){const code=err.code||"";if(code.includes("email-already-in-use"))return "Bu e-poçt artıq qeydiyyatdan keçib. Daxil ol.";if(code.includes("weak-password"))return "Parol ən azı 8 simvol olmalıdır.";if(code.includes("invalid-credential")||code.includes("wrong-password"))return "E-poçt və ya parol yanlışdır.";if(code.includes("popup-closed"))return "Google pəncərəsi bağlandı.";return "Xəta: "+(err.message||"Yenidən yoxla.")}
+
+onAuthStateChanged(auth,async user=>{
+  currentUser=user;admin=false;currentChatId=null;chatMessages=[];
+  $("adminPanel").classList.add("hidden");$("authPanel").classList.add("hidden");
+  $("authOpen").classList.toggle("hidden",!!user);$("logoutBtn").classList.toggle("hidden",!user);
+  $("userLabel").textContent=user?(user.displayName||user.email||"İstifadəçi"):"Qonaq rejimi";
+  $("history").innerHTML='<div class="status">Yüklənir...</div>';
+  if(user){
+    try{
+      const a=await getDoc(doc(db,"admins",user.uid));
+      admin=a.exists()&&a.data().enabled===true;
+      const p=doc(db,"users",user.uid), ps=await getDoc(p);
+      if(!ps.exists())await setDoc(p,{displayName:user.displayName||"İstifadəçi",email:user.email||"",createdAt:serverTimestamp()});
+      if(admin)$("adminOpen").classList.remove("hidden");else $("adminOpen").classList.add("hidden");
+      await loadHistory();
+      if(admin){$("adminPanel").classList.remove("hidden");await loadManageUsers();}
+    }catch(err){$("history").textContent="Profil yüklənmədi: "+err.message}
+  }else{
+    $("adminOpen").classList.add("hidden");$("history").innerHTML='<div class="status">Söhbət tarixçəsini saxlamaq üçün giriş et.</div>';
+    renderWelcome();
+  }
+  loadTools();
+});
+
+function renderWelcome(){ $("messages").innerHTML='<div class="welcome" id="welcome"><div class="welcome-icon">✦</div><h2>Salam! Mən RAMIZ AI.</h2><p>Sənə nə barədə kömək edim? Başlamaq üçün aşağıdakılardan birini seç.</p><div class="suggestions"><button data-prompt="Mənə maraqlı bir proqramlaşdırma layihəsi təklif et.">Layihə fikri</button><button data-prompt="Bu gün dərs oxumaq üçün sadə plan hazırla.">Dərs planı</button><button data-prompt="Mənə Python proqramlaşdırmasını sadə izah et.">Python öyrən</button></div></div>'}
+function addMessage(role,content){const wrap=document.createElement("div");wrap.className="message "+role;const label=document.createElement("div");label.className="role";label.textContent=role==="user"?"Sən":"RAMIZ AI";const p=document.createElement("p");p.textContent=content;wrap.append(label,p);$("messages").append(wrap);$("messages").scrollTop=$("messages").scrollHeight}
+function newChat(){currentChatId=null;chatMessages=[];renderWelcome();$("chatSubtitle").textContent="Yeni söhbət";document.querySelectorAll(".history button").forEach(b=>b.classList.remove("selected"))}
+async function loadHistory(){if(!currentUser)return;try{const q=query(collection(db,"users",currentUser.uid,"conversations"),orderBy("updatedAt","desc"),limit(30));const snap=await getDocs(q);$("history").replaceChildren();if(snap.empty){$("history").textContent="Hələ söhbət yoxdur.";return}snap.forEach(d=>{const b=document.createElement("button");b.textContent=d.data().title||"Yeni söhbət";b.dataset.id=d.id;b.className=d.id===currentChatId?"selected":"";b.addEventListener("click",()=>openChat(d.id,b));$("history").append(b)})}catch(e){$("history").textContent="Tarixçə yüklənmədi."}}
+async function openChat(id,button){if(!currentUser)return;currentChatId=id;document.querySelectorAll(".history button").forEach(b=>b.classList.toggle("selected",b===button));$("messages").replaceChildren();chatMessages=[];try{const q=query(collection(db,"users",currentUser.uid,"conversations",id,"messages"),orderBy("createdAt","asc"),limit(100));const snap=await getDocs(q);snap.forEach(d=>{const m=d.data();if(["user","assistant"].includes(m.role)&&typeof m.content==="string"){chatMessages.push({role:m.role,content:m.content});addMessage(m.role,m.content)}});$("chatSubtitle").textContent=button.textContent;if(!chatMessages.length)renderWelcome()}catch(e){addMessage("assistant","Söhbəti yükləmək mümkün olmadı: "+e.message)}}
+async function ensureChat(firstMessage){if(currentChatId)return currentChatId;const ref=await addDoc(collection(db,"users",currentUser.uid,"conversations"),{title:firstMessage.slice(0,48)+(firstMessage.length>48?"…":""),createdAt:serverTimestamp(),updatedAt:serverTimestamp()});currentChatId=ref.id;$("chatSubtitle").textContent=firstMessage.slice(0,48);return ref.id}
+async function saveMessage(role,content){const id=await ensureChat(content);await addDoc(collection(db,"users",currentUser.uid,"conversations",id,"messages"),{role,content,createdAt:serverTimestamp()});await updateDoc(doc(db,"users",currentUser.uid,"conversations",id),{updatedAt:serverTimestamp()})}
+
+$("chatForm").addEventListener("submit",async e=>{
+  e.preventDefault();if(sending)return;
+  if(!currentUser){showAuth();setAuthStatus("AI söhbəti və tarixçəni istifadə etmək üçün hesabına daxil ol.");return}
+  const text=$("prompt").value.trim();if(!text)return;
+  sending=true;$("sendBtn").disabled=true;$("typing").classList.remove("hidden");$("prompt").value="";
+  if($("welcome"))$("messages").replaceChildren();
+  addMessage("user",text);chatMessages.push({role:"user",content:text});
+  try{
+    await saveMessage("user",text);
+    const token=await currentUser.getIdToken();
+    const response=await fetch("/api/chat",{method:"POST",headers:{"content-type":"application/json","authorization":"Bearer "+token},body:JSON.stringify({messages:chatMessages.slice(-12)})});
+    const data=await response.json();
+    if(!response.ok)throw new Error(data.error||"AI sorğusu uğursuz oldu.");
+    addMessage("assistant",data.answer);chatMessages.push({role:"assistant",content:data.answer});
+    await saveMessage("assistant",data.answer);await loadHistory();
+  }catch(err){addMessage("assistant","Xəta: "+err.message)}
+  finally{$("typing").classList.add("hidden");$("sendBtn").disabled=false;sending=false;$("prompt").focus()}
+});
+
+async function loadTools(){try{const snap=await getDocs(collection(db,"tools"));allTools=snap.docs.map(d=>({id:d.id,...d.data()}));renderTools();if(admin)renderManage()}catch(e){$("tools").textContent="Alətləri yükləmək mümkün olmadı. Firestore Rules qaydalarını yoxla."}}
+function renderTools(){const term=$("search").value.toLowerCase();const list=allTools.filter(t=>(category==="Hamısı"||t.category===category)&&((t.name||"").toLowerCase().includes(term)||(t.description||"").toLowerCase().includes(term)));$("tools").replaceChildren();if(!list.length){$("tools").textContent="Hələlik uyğun alət yoxdur.";return}list.forEach(t=>{const card=document.createElement("article");card.className="panel tool";const tag=document.createElement("div");tag.className="tag";tag.textContent=t.category||"Digər";const h=document.createElement("h3");h.textContent=t.name||"Adsız alət";const p=document.createElement("p");p.textContent=t.description||"";card.append(tag,h,p);const url=safeUrl(t.url);if(url){const a=document.createElement("a");a.href=url;a.target="_blank";a.rel="noopener noreferrer";a.textContent="Sayta keç →";card.append(a)}$("tools").append(card)})}
+function renderManage(){$("manageTools").replaceChildren();allTools.forEach(t=>{const row=document.createElement("div");row.className="manage-row";const name=document.createElement("span");name.textContent=t.name||"Adsız";const del=document.createElement("button");del.className="danger";del.textContent="Sil";del.addEventListener("click",async()=>{if(!admin||!confirm("Bu alət silinsin?"))return;try{await deleteDoc(doc(db,"tools",t.id));await loadTools()}catch(e){$("adminStatus").textContent=e.message}});row.append(name,del);$("manageTools").append(row)})}
+$("toolForm").addEventListener("submit",async e=>{e.preventDefault();if(!admin)return;const url=safeUrl($("toolUrl").value.trim());if(!url){$("adminStatus").textContent="Düzgün https:// linki yaz.";return}try{await addDoc(collection(db,"tools"),{name:$("toolName").value.trim(),category:$("toolCategory").value,url,description:$("toolDescription").value.trim(),createdAt:serverTimestamp()});e.target.reset();$("adminStatus").textContent="Alət əlavə edildi.";await loadTools()}catch(err){$("adminStatus").textContent="Xəta: "+err.message}});
+async function loadManageUsers(){if(!admin)return;try{const snap=await getDocs(query(collection(db,"users"),limit(40)));$("manageUsers").replaceChildren();if(snap.empty){$("manageUsers").textContent="Hələ istifadəçi yoxdur.";return}snap.forEach(d=>{const row=document.createElement("div");row.className="manage-row";const name=document.createElement("span");name.textContent=(d.data().displayName||"İstifadəçi")+" · "+(d.data().email||"");row.append(name);$("manageUsers").append(row)})}catch(e){$("manageUsers").textContent="İstifadəçilər yüklənmədi: "+e.message}}
+</script>
+</body>
+</html>
