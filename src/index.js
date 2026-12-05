@@ -64,6 +64,47 @@ export default {
         return json({ error: "AI hazırda cavab verə bilmir. Bir az sonra yenidən yoxla." }, 502);
       }
     }
+    if (url.pathname === "/api/trends") {
+      if (request.method !== "GET") return json({ error: "Method not allowed" }, 405, { allow: "GET" });
+      const cacheKey = new Request(url.origin + "/api/trends?feed=reddit-hot-v1");
+      try {
+        const cached = await caches.default.match(cacheKey);
+        if (cached) return cached;
+      } catch {}
+      const boards = ["memes", "dankmemes", "wholesomememes", "me_irl"];
+      const results = await Promise.allSettled(boards.map(async board => {
+        const response = await fetch("https://www.reddit.com/r/" + board + "/hot.json?limit=12&raw_json=1", {
+          headers: { "accept": "application/json", "user-agent": "RAMIZVERSE-TrendRadar/1.0" },
+          cf: { cacheTtl: 300, cacheEverything: true }
+        });
+        if (!response.ok) throw new Error("Reddit feed unavailable");
+        const data = await response.json();
+        return (data?.data?.children || []).map(item => item?.data).filter(post =>
+          post && post.title && !post.over_18 && !post.stickied && !post.is_video && post.permalink
+        ).map(post => ({
+          id: String(post.id || post.permalink),
+          title: String(post.title).slice(0, 180),
+          subreddit: String(post.subreddit || board),
+          score: Number(post.score || 0),
+          comments: Number(post.num_comments || 0),
+          created: Number(post.created_utc || 0),
+          url: "https://www.reddit.com" + post.permalink,
+          flair: String(post.link_flair_text || "")
+        }));
+      }));
+      const posts = results.flatMap(r => r.status === "fulfilled" ? r.value : []);
+      const unique = [...new Map(posts.map(p => [p.id, p])).values()]
+        .sort((a, b) => b.score - a.score).slice(0, 36);
+      const payload = json({
+        updatedAt: new Date().toISOString(),
+        source: "Reddit public hot feeds",
+        live: unique.length > 0,
+        posts: unique,
+        unavailable: results.filter(r => r.status === "rejected").length
+      }, unique.length ? 200 : 503, { "cache-control": "public, max-age=300" });
+      try { await caches.default.put(cacheKey, payload.clone()); } catch {}
+      return payload;
+    }
     if (url.pathname === "/api/azn-rates") {
       if (request.method !== "GET") return json({ error: "Method not allowed" }, 405, { allow: "GET" });
       const today = new Date();
