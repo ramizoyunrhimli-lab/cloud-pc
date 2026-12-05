@@ -1,36 +1,32 @@
-# RAMIZ AI
+# RAMIZ HUB
 
-RAMIZ AI is a Firebase-backed AI tools directory and chat website deployed on Cloudflare Workers.
+RAMIZ HUB is an Azerbaijani daily-use portal. It is no longer an AI chatbot or AI tools directory.
 
-## Included
+## Features
 
-- Email/password and Google sign-in
-- Private user profiles and per-user conversation history in Firestore
-- Cloudflare Workers AI chat endpoint; Firebase ID tokens are cryptographically verified by the Worker
-- Admin-only tool creation/deletion and admin visibility
-- Public AI tools directory
+- Live weather by city search or optional browser location
+- Reference currency conversion using Frankfurter
+- Focus timer
+- Calculator, discount calculator, unit converter, and text tools
+- Reaction test, memory matching game, and general-knowledge quiz
+- Daily facts, small goals, and useful links
+- Responsive dark interface; no account or sign-in required
+
+## Data sources
+
+- Weather: Open-Meteo Forecast and Geocoding APIs. Free non-commercial use; attribution is shown in the interface. See https://open-meteo.com/
+- Exchange rates: Frankfurter API. These are reference rates, not bank buy/sell prices. See https://frankfurter.dev/
+
+The portal does not ask visitors to create accounts. Text utilities work locally in the browser. Reaction best score is stored in local browser storage.
 
 ## Cloudflare deployment
 
-The Worker configuration is in `wrangler.toml`. It serves static assets from `public/`, routes `/api/*` through `src/index.js`, and declares the Workers AI binding named `AI`.
+The Worker serves static assets from `public/`. The only Worker route is `/api/health`; the old AI endpoint and AI binding have been removed. Deploy with:
 
-The GitHub-connected Cloudflare deployment should use:
-- Build command: none
-- Deploy command: `npx wrangler deploy`
-- Root directory: repository root
+```sh
+npx wrangler deploy
+```
 
-Workers AI model: `@cf/google/gemma-4-26b-a4b-it`.
+## Privacy
 
-## Firebase setup
-
-Project ID: `ramiz-ai`.
-
-Enable Email/Password and Google providers in Firebase Authentication. Paste `firestore.rules` into Firebase Console → Firestore Database → Rules and publish.
-
-Keep the existing admin document at `admins/{your-auth-uid}` with Boolean field `enabled: true`. Clients cannot create, list, update, or delete admin documents.
-
-## Important
-
-The Firebase browser configuration is public client configuration, not a service-account secret. Never commit private API keys, service-account JSON, or Cloudflare API tokens.
-
-The Worker has a basic per-isolate rate limit. For a large public launch, add a durable global rate limiter and abuse monitoring. Workers AI usage may be subject to account limits or charges; check the current Cloudflare plan before public promotion.
+No Firebase authentication, Firestore, AI chat, or user tracking is used by the new site. Weather and currency requests go to their respective public API providers when a visitor uses those features.
