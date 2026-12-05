@@ -9,3 +9,8 @@ run_worker_first = ["/api/*"]
 
 [ai]
 binding = "AI"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "ramizverse-game"
+database_id = "7cb3b035-c6d3-4226-a4c1-e2e49c103e44"
