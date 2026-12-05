@@ -114,14 +114,19 @@ export default {
         return json({ error: "Mesaj tapılmadı." }, 400);
       }
 
-      const messages = body.messages.slice(-12).map(message => {
-        if (!message || !["user", "assistant"].includes(message.role) || typeof message.content !== "string") {
-          throw new Error("Mesaj formatı düzgün deyil.");
-        }
-        const content = message.content.trim();
-        if (!content || content.length > 4000) throw new Error("Mesaj boşdur və ya çox uzundur.");
-        return { role: message.role, content };
-      });
+      let messages;
+      try {
+        messages = body.messages.slice(-12).map(message => {
+          if (!message || !["user", "assistant"].includes(message.role) || typeof message.content !== "string") {
+            throw new Error("Mesaj formatı düzgün deyil.");
+          }
+          const content = message.content.trim();
+          if (!content || content.length > 4000) throw new Error("Mesaj boşdur və ya çox uzundur.");
+          return { role: message.role, content };
+        });
+      } catch (error) {
+        return json({ error: error.message || "Mesaj formatı düzgün deyil." }, 400);
+      }
 
       if (messages[messages.length - 1].role !== "user") {
         return json({ error: "Son mesaj istifadəçidən gəlməlidir." }, 400);
