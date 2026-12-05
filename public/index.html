@@ -3,202 +3,151 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#080d19">
-<title>RAMIZ AI — Sənin ağıllı köməkçin</title>
+<meta name="theme-color" content="#0b1020">
+<meta name="description" content="RAMIZ HUB — gündəlik faydalı alətlər, hava, valyuta, viktorinalar və mini oyunlar.">
+<title>RAMIZ HUB — Hər gün işinə yarayan mərkəz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#080d19;--panel:#101a2c;--panel2:#15223a;--line:#263651;--text:#f4f7ff;--muted:#9aa9c4;--blue:#7188ff;--cyan:#58d5d0;--danger:#ff7187}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#1b2d55 0,transparent 50%),var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,Arial,sans-serif;min-height:100vh}
-button,input,textarea,select{font:inherit}button{border:0;cursor:pointer;border-radius:11px;padding:11px 15px;font-weight:700;color:white;background:var(--panel2);transition:.18s}button:hover{filter:brightness(1.18);transform:translateY(-1px)}button:disabled{opacity:.55;cursor:not-allowed;transform:none}.primary{background:linear-gradient(135deg,#657cff,#8b69ef)}.quiet{border:1px solid var(--line);background:#111b2d}.danger{background:#542637;color:#ffdce3}.hidden{display:none!important}
-header{height:72px;padding:0 max(22px,calc((100vw - 1320px)/2));display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff12;background:#080d19dd;backdrop-filter:blur(16px);position:sticky;top:0;z-index:10}
-.logo{font-size:23px;font-weight:950;letter-spacing:-1px}.logo span{color:#8fa1ff}.header-right{display:flex;gap:9px;align-items:center}.user-label{color:var(--muted);font-size:13px;max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-main{max-width:1320px;margin:0 auto;padding:34px 22px 70px}.hero{text-align:center;padding:40px 10px 30px}.eyebrow{display:inline-flex;gap:8px;align-items:center;color:#b8c4ff;background:#7188ff18;border:1px solid #7188ff44;padding:7px 13px;border-radius:999px;font-size:12px;font-weight:800;letter-spacing:.7px}.dot{width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px var(--cyan)}h1{font-size:clamp(38px,7vw,68px);line-height:1.05;letter-spacing:-2.8px;margin:20px 0 12px}h1 span{background:linear-gradient(90deg,#8ca1ff,#64d8d2);background-clip:text;color:transparent}.sub{color:var(--muted);font-size:16px;margin:0 auto;max-width:640px}
-.layout{display:grid;grid-template-columns:270px minmax(0,1fr);gap:18px;align-items:start;margin-top:28px}.panel{background:linear-gradient(160deg,#111c30,#0e1728);border:1px solid var(--line);border-radius:18px;box-shadow:0 16px 45px #0002}.sidebar{padding:16px;position:sticky;top:90px}.side-title{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;font-weight:800;margin:6px 8px 12px}.side-actions{display:grid;gap:8px}.side-actions button{text-align:left}.history{display:grid;gap:6px;margin-top:13px;max-height:380px;overflow:auto}.history button{font-weight:500;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:transparent;color:#c6d0e5;padding:9px}.history button.selected,.history button:hover{background:#7188ff20;color:white}.chat-panel{min-height:650px;display:flex;flex-direction:column;overflow:hidden}.chat-top{padding:17px 21px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}.chat-top strong{font-size:15px}.chat-top small{display:block;color:var(--muted);font-size:12px}.messages{padding:25px;display:flex;flex-direction:column;gap:17px;min-height:430px;max-height:62vh;overflow:auto}.welcome{margin:auto;text-align:center;max-width:480px;padding:30px 10px}.welcome-icon{width:64px;height:64px;margin:0 auto 18px;border-radius:20px;display:grid;place-items:center;font-size:28px;background:linear-gradient(135deg,#7188ff44,#58d5d022);border:1px solid #7188ff55}.welcome h2{font-size:25px;margin:0 0 8px}.welcome p{color:var(--muted);margin:0}.suggestions{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:20px}.suggestions button{font-size:12px;color:#cbd5ed;border:1px solid var(--line);background:#111d31}.message{max-width:min(82%,760px);padding:13px 16px;border-radius:15px;white-space:pre-wrap;overflow-wrap:anywhere}.message.user{align-self:flex-end;background:linear-gradient(135deg,#344b8d,#4c4386);border-bottom-right-radius:5px}.message.assistant{align-self:flex-start;background:#17243a;border:1px solid #2a3a57;border-bottom-left-radius:5px}.message .role{font-size:10px;text-transform:uppercase;letter-spacing:1px;color:#9eafff;font-weight:900;margin-bottom:5px}.message p{margin:0}.typing{color:var(--muted);font-size:13px;padding:0 25px 12px}.composer{padding:16px 19px 19px;border-top:1px solid var(--line)}.composer-inner{display:flex;gap:10px;align-items:flex-end;background:#0a1221;border:1px solid #30415e;border-radius:15px;padding:9px}.composer textarea{flex:1;resize:vertical;min-height:48px;max-height:140px;background:transparent;border:0;outline:0;color:white;padding:10px}.composer textarea::placeholder{color:#7585a2}.send{min-width:90px;min-height:45px}.hint{text-align:center;color:#74839e;font-size:11px;margin-top:9px}
-.section{margin-top:46px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:15px}.section h2{font-size:23px;margin:0}.section-head p{color:var(--muted);margin:3px 0 0;font-size:13px}.search{max-width:340px;width:100%;background:#101a2c;border:1px solid var(--line);border-radius:11px;padding:11px 13px;color:white}.categories{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}.categories button{padding:8px 13px;font-size:12px;color:#bac7e0}.categories button.active{background:#7188ff;color:white}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:13px}.tool{padding:18px}.tool .tag{color:#9eafff;font-size:11px;font-weight:800}.tool h3{margin:7px 0;font-size:17px}.tool p{color:var(--muted);font-size:13px;min-height:40px}.tool a{color:#aab8ff;text-decoration:none;font-weight:800;font-size:13px}
-.auth-wrap{max-width:440px;margin:35px auto;padding:25px}.auth-wrap h2{margin:0 0 5px}.auth-wrap p{color:var(--muted);font-size:13px;margin:0 0 18px}.field{display:grid;gap:6px;margin:12px 0}.field label{color:#bac7dc;font-size:12px;font-weight:700}.field input,.field select,.field textarea{width:100%;padding:12px;border:1px solid #30415e;border-radius:10px;background:#0a1221;color:white}.auth-buttons{display:grid;gap:9px;margin-top:17px}.status{min-height:20px;color:#aab8d0;font-size:12px;margin-top:12px}.admin{margin-top:35px;padding:22px}.admin-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}.admin h3{margin-top:0}.manage-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:13px}.manage-row button{padding:7px 10px;font-size:11px}footer{text-align:center;color:#65738d;padding:35px 15px;font-size:12px}
-@media(max-width:850px){.layout{grid-template-columns:1fr}.sidebar{position:static}.history{max-height:170px}.chat-panel{min-height:590px}.messages{max-height:55vh}.admin-grid{grid-template-columns:1fr}}
-@media(max-width:560px){header{padding:0 14px;height:64px}.logo{font-size:20px}.user-label{display:none}main{padding:18px 12px 45px}.hero{padding:28px 5px 18px}h1{letter-spacing:-1.8px}.layout{gap:12px}.chat-top{padding:13px}.messages{padding:15px;min-height:360px}.message{max-width:94%}.composer{padding:11px}.send{min-width:66px;padding:10px}.section-head{align-items:stretch;flex-direction:column}.search{max-width:none}}
+:root{color-scheme:dark;--bg:#090e1b;--panel:#111a2d;--panel2:#17233a;--line:#263550;--text:#f4f7ff;--muted:#98a8c2;--a:#8b9cff;--b:#57d8c8;--orange:#ffbd75;--pink:#ff83a5;--shadow:0 22px 60px #0004}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 12% -10%,#25376a66,transparent 35%),radial-gradient(ellipse at 90% 10%,#12645a22,transparent 30%),var(--bg);color:var(--text);font:15px/1.55 "DM Sans",system-ui,sans-serif;min-height:100vh}button,input,select{font:inherit}button{cursor:pointer;border:0;color:inherit}.wrap{max-width:1240px;margin:auto;padding:0 22px}.topbar{height:74px;border-bottom:1px solid #ffffff12;background:#090e1bdd;backdrop-filter:blur(18px);position:sticky;top:0;z-index:30}.topinner{height:100%;display:flex;align-items:center;justify-content:space-between}.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:white;font:700 22px "Space Grotesk",sans-serif;letter-spacing:-1px}.brandmark{width:37px;height:37px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(140deg,var(--a),#5b67d9);box-shadow:0 7px 25px #7188ff55;font-size:20px}.brand em{font-style:normal;color:var(--b)}.nav{display:flex;gap:5px;align-items:center}.nav a{color:#b9c5da;text-decoration:none;font-size:13px;font-weight:700;padding:9px 12px;border-radius:10px}.nav a:hover{background:#ffffff0d;color:white}.topright{display:flex;gap:8px}.btn{border-radius:11px;padding:10px 14px;font-weight:800;font-size:13px;background:var(--panel2);border:1px solid var(--line);transition:.2s}.btn:hover{transform:translateY(-2px);filter:brightness(1.15)}.btn.primary{background:linear-gradient(120deg,#7388ff,#7168df);border:0}.btn.mint{background:linear-gradient(120deg,#28a99c,#218b86);border:0}.hero{padding:70px 0 35px;display:grid;grid-template-columns:1.1fr .9fr;gap:35px;align-items:center}.pill{display:inline-flex;align-items:center;gap:8px;border:1px solid #7c91ff55;background:#7188ff18;color:#c6d0ff;padding:7px 12px;border-radius:99px;font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase}.pulse{width:7px;height:7px;background:var(--b);border-radius:50%;box-shadow:0 0 13px var(--b)}h1,h2,h3,p{margin-top:0}h1{font:700 clamp(40px,6vw,68px)/1.02 "Space Grotesk",sans-serif;letter-spacing:-3.2px;margin:18px 0}.gradient{background:linear-gradient(90deg,#a5b2ff,#67e1d0);background-clip:text;color:transparent}.hero p{color:var(--muted);font-size:16px;max-width:540px}.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}.hero-art{min-height:270px;position:relative;display:grid;place-items:center}.orb{width:235px;height:235px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#c2cbff,#6c80ed 35%,#263c91 70%,#131d45);box-shadow:0 0 85px #7188ff55,inset -20px -20px 45px #111a55;position:relative;animation:float 6s ease-in-out infinite}.orb:before,.orb:after{content:"";position:absolute;border:1px solid #aab8ff66;border-radius:50%;inset:-22px;transform:rotate(-24deg) scaleY(.35)}.orb:after{inset:-45px;transform:rotate(48deg) scaleY(.27)}.orbit{position:absolute;width:330px;height:115px;border:1px solid #8d9eff55;border-radius:50%;transform:rotate(-25deg)}.spark{position:absolute;font-size:25px;color:var(--b);text-shadow:0 0 22px var(--b)}.spark.s1{top:18%;right:15%}.spark.s2{bottom:17%;left:13%;color:var(--orange)}@keyframes float{50%{transform:translateY(-13px)}}.section{padding:34px 0 20px;scroll-margin-top:85px}.sectionhead{display:flex;align-items:end;justify-content:space-between;gap:18px;margin-bottom:17px}.eyebrow{color:var(--b);font-size:11px;font-weight:900;letter-spacing:1.5px;text-transform:uppercase}.sectionhead h2{font:700 28px "Space Grotesk",sans-serif;letter-spacing:-.8px;margin:5px 0 0}.sectionhead p{color:var(--muted);font-size:13px;margin:4px 0 0}.grid{display:grid;gap:14px}.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}.grid.four{grid-template-columns:repeat(4,minmax(0,1fr))}.card{background:linear-gradient(155deg,#141f34,#101829);border:1px solid var(--line);border-radius:19px;padding:20px;box-shadow:var(--shadow);min-width:0}.cardhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}.cardhead h3{font-size:16px;margin:0}.iconbox{width:38px;height:38px;display:grid;place-items:center;border-radius:12px;background:#8294ff20;color:#bdc8ff;font-size:19px}.muted{color:var(--muted)}.small{font-size:12px}.weather{min-height:230px;background:linear-gradient(130deg,#263d77,#18264b 65%,#17233a);border-color:#657fe055;position:relative;overflow:hidden}.weather:after{content:"";position:absolute;width:190px;height:190px;border-radius:50%;background:#94a8ff15;right:-65px;top:-80px}.weather .cardhead{position:relative;z-index:1}.weather-main{display:flex;align-items:center;justify-content:space-between;gap:15px;position:relative;z-index:1}.temp{font:700 57px "Space Grotesk";letter-spacing:-3px}.weather-icon{font-size:55px;filter:drop-shadow(0 8px 15px #0005)}.weather-bottom{display:flex;gap:18px;flex-wrap:wrap;color:#d0d9f2;font-size:12px;margin-top:12px}.inlineform{display:flex;gap:7px}.inlineform input,.field input,.field select{min-width:0;width:100%;background:#0b1322;color:white;border:1px solid #34445f;border-radius:10px;padding:10px 12px;outline:none}.inlineform input:focus,.field input:focus,.field select:focus{border-color:var(--a)}.inlineform .btn{white-space:nowrap}.rate-value{font:700 29px "Space Grotesk";margin:5px 0}.rate-row{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid #ffffff10}.rate-row:last-child{border:0}.converter{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:end;margin-top:12px}.field{display:grid;gap:5px}.field label{font-size:11px;color:var(--muted);font-weight:800}.swap{height:40px;width:40px;border-radius:12px;background:#7188ff22;color:#c7d0ff}.result{font:700 21px "Space Grotesk";color:var(--b);margin-top:10px}.tooltabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}.tab{padding:8px 12px;border-radius:10px;background:#101a2b;border:1px solid var(--line);font-size:12px;font-weight:800;color:#bdc8dc}.tab.active{background:#7288ff;color:white;border-color:#7288ff}.toolpane{display:none}.toolpane.active{display:block}.calcgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.calcdisplay{grid-column:1/-1;background:#08111f;border:1px solid var(--line);border-radius:12px;padding:15px;text-align:right;font:600 28px "Space Grotesk";min-height:62px;overflow:hidden}.calcgrid button{padding:14px 5px;border-radius:10px;background:#1a2942;font-weight:800}.calcgrid button.op{background:#334477;color:#dce2ff}.calcgrid button.equal{background:linear-gradient(120deg,#7188ff,#7168df)}.quizquestion{font-size:18px;font-weight:800;margin:10px 0 16px}.answers{display:grid;grid-template-columns:1fr 1fr;gap:9px}.answer{padding:12px;border-radius:11px;background:#17243a;border:1px solid var(--line);text-align:left;font-weight:700}.answer:hover{border-color:var(--a)}.answer.correct{background:#145a4b;border-color:#35b99e}.answer.wrong{background:#5a2738;border-color:#ff7187}.progress{height:6px;background:#27344a;border-radius:10px;overflow:hidden;margin:10px 0}.progress span{display:block;height:100%;background:linear-gradient(90deg,var(--a),var(--b));width:0;transition:width .3s}.gamecard{min-height:190px;display:flex;flex-direction:column}.gamecard .gameicon{font-size:30px;margin-bottom:10px}.gamecard h3{margin:0 0 5px}.gamecard p{color:var(--muted);font-size:12px;flex:1}.reactionzone{height:145px;border-radius:14px;background:#1b2941;display:grid;place-items:center;text-align:center;padding:15px;font-weight:800;cursor:pointer;user-select:none;border:1px solid var(--line)}.reactionzone.wait{background:#8b5b22}.reactionzone.go{background:#14745f}.reactionzone.done{background:#263a68}.memorygrid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.memorycard{height:58px;border-radius:10px;background:#23365a;font-size:23px;font-weight:800}.memorycard.open,.memorycard.matched{background:#145a4b}.memorycard.matched{opacity:.6}.fact{font:600 19px/1.45 "Space Grotesk";margin:12px 0}.factsource{font-size:11px;color:var(--muted)}.linkgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.quicklink{display:flex;align-items:center;gap:11px;padding:14px;border:1px solid var(--line);border-radius:14px;background:#111b2e;text-decoration:none;color:white;font-weight:800;font-size:13px}.quicklink:hover{border-color:#8093ff;transform:translateY(-2px)}.quicklink span{font-size:20px}.footer{margin-top:60px;border-top:1px solid #ffffff14;padding:28px 0 40px;color:#74839c;font-size:12px}.footerinner{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#eaf0ff;color:#111a2d;padding:11px 16px;border-radius:12px;font-weight:800;font-size:13px;transition:.25s;z-index:50}.toast.show{opacity:1;transform:translate(-50%,0)}.hidden{display:none!important}
+@media(max-width:900px){.nav{display:none}.hero{grid-template-columns:1fr .7fr}.grid.four{grid-template-columns:repeat(2,1fr)}.grid.three{grid-template-columns:repeat(2,1fr)}}@media(max-width:650px){.wrap{padding:0 14px}.topbar{height:64px}.hero{padding:44px 0 22px;grid-template-columns:1fr}.hero-art{min-height:190px;grid-row:1}.orb{width:150px;height:150px}.orbit{width:230px;height:80px}.hero-copy{text-align:center}.hero-copy p{margin:auto}.hero-actions{justify-content:center}h1{font-size:43px;letter-spacing:-2px}.section{padding-top:26px}.sectionhead{align-items:start;flex-direction:column}.grid.two,.grid.three,.grid.four{grid-template-columns:1fr}.card{padding:16px}.linkgrid{grid-template-columns:repeat(2,1fr)}.temp{font-size:48px}.converter{grid-template-columns:1fr 36px 1fr}.answers{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
-<header>
-  <div class="logo">RAMIZ <span>AI.</span></div>
-  <div class="header-right">
-    <span class="user-label" id="userLabel">Qonaq rejimi</span>
-    <button class="quiet" id="authOpen">Giriş / Qeydiyyat</button>
-    <button class="quiet hidden" id="logoutBtn">Çıxış</button>
-    <button class="primary hidden" id="adminOpen">Admin</button>
-  </div>
-</header>
-<main>
-  <section class="hero">
-    <div class="eyebrow"><span class="dot"></span> RAMIZ AI • AĞILLI KÖMƏKÇİ</div>
-    <h1>Fikirlərini <span>gerçəkləşdir.</span></h1>
-    <p class="sub">Sual ver, öyrən, yaz, kodlaşdır. RAMIZ AI gündəlik işlərində sənə kömək etsin.</p>
-  </section>
-
-  <section id="authPanel" class="panel auth-wrap hidden">
-    <h2>Hesabına daxil ol</h2>
-    <p>Yeni hesab yarat və söhbətlərini şəxsi profilində saxla.</p>
-    <form id="authForm">
-      <div class="field"><label for="displayName">Ad (qeydiyyat zamanı)</label><input id="displayName" maxlength="40" placeholder="Adın"></div>
-      <div class="field"><label for="email">E-poçt</label><input id="email" type="email" autocomplete="email" required placeholder="email@example.com"></div>
-      <div class="field"><label for="password">Parol</label><input id="password" type="password" minlength="8" autocomplete="current-password" required placeholder="Ən azı 8 simvol"></div>
-      <div class="auth-buttons">
-        <button class="primary" type="submit" id="emailLogin">Daxil ol</button>
-        <button class="quiet" type="button" id="registerBtn">Yeni hesab yarat</button>
-        <button class="quiet" type="button" id="googleBtn">Google ilə davam et</button>
-      </div>
-    </form>
-    <div class="status" id="authStatus" role="status"></div>
-  </section>
-
-  <section class="layout" id="appLayout">
-    <aside class="panel sidebar">
-      <div class="side-title">Şəxsi məkan</div>
-      <div class="side-actions">
-        <button class="primary" id="newChat">＋ Yeni söhbət</button>
-        <button id="showAuth" class="quiet">Hesab / Profil</button>
-      </div>
-      <div class="side-title" style="margin-top:22px">Söhbət tarixçəsi</div>
-      <div class="history" id="history"><div class="status">Tarixçə üçün giriş et.</div></div>
-    </aside>
-    <section class="panel chat-panel">
-      <div class="chat-top"><div><strong>RAMIZ AI Chat</strong><small id="chatSubtitle">Sənin AI köməkçin hazırdır</small></div><span class="eyebrow">ONLINE</span></div>
-      <div class="messages" id="messages">
-        <div class="welcome" id="welcome">
-          <div class="welcome-icon">✦</div>
-          <h2>Salam! Mən RAMIZ AI.</h2>
-          <p>Sənə nə barədə kömək edim? Başlamaq üçün aşağıdakılardan birini seç.</p>
-          <div class="suggestions">
-            <button data-prompt="Mənə maraqlı bir proqramlaşdırma layihəsi təklif et.">Layihə fikri</button>
-            <button data-prompt="Bu gün dərs oxumaq üçün sadə plan hazırla.">Dərs planı</button>
-            <button data-prompt="Mənə Python proqramlaşdırmasını sadə izah et.">Python öyrən</button>
-          </div>
-        </div>
-      </div>
-      <div class="typing hidden" id="typing">RAMIZ AI cavab hazırlayır...</div>
-      <form class="composer" id="chatForm">
-        <div class="composer-inner"><textarea id="prompt" rows="1" maxlength="4000" placeholder="RAMIZ AI-a mesaj yaz..." required></textarea><button class="primary send" id="sendBtn" type="submit">Göndər ↑</button></div>
-        <div class="hint">RAMIZ AI səhv edə bilər. Vacib məlumatları yoxla.</div>
-      </form>
-    </section>
-  </section>
-
-  <section class="section" id="toolsSection">
-    <div class="section-head"><div><h2>AI alətləri</h2><p>Faydalı süni intellekt xidmətlərini kəşf et.</p></div><input class="search" id="search" placeholder="Alət axtar..."></div>
-    <div class="categories" id="categories">
-      <button class="active" data-cat="Hamısı">Hamısı</button><button data-cat="Mətn">Mətn</button><button data-cat="Şəkil">Şəkil</button><button data-cat="Video">Video</button><button data-cat="Səs">Səs</button><button data-cat="Kod">Kod</button><button data-cat="Digər">Digər</button>
-    </div>
-    <div class="grid" id="tools"><div class="status">Alətlər yüklənir...</div></div>
-  </section>
-
-  <section class="panel admin hidden" id="adminPanel">
-    <div class="section-head"><div><h2>İdarəetmə paneli</h2><p>Yalnız admin hesabı üçün görünür.</p></div><span class="eyebrow">ADMIN</span></div>
-    <div class="admin-grid">
-      <div><h3>Yeni AI aləti əlavə et</h3>
-        <form id="toolForm">
-          <div class="field"><label>Alətin adı</label><input id="toolName" required maxlength="70"></div>
-          <div class="field"><label>Kateqoriya</label><select id="toolCategory"><option>Mətn</option><option>Şəkil</option><option>Video</option><option>Səs</option><option>Kod</option><option>Digər</option></select></div>
-          <div class="field"><label>Sayt linki</label><input id="toolUrl" type="url" required placeholder="https://example.com"></div>
-          <div class="field"><label>Açıqlama</label><textarea id="toolDescription" required maxlength="300"></textarea></div>
-          <button class="primary" type="submit">Aləti əlavə et</button>
-        </form><div class="status" id="adminStatus"></div>
-      </div>
-      <div><h3>Alətləri idarə et</h3><div id="manageTools"></div><h3 style="margin-top:25px">İstifadəçilər</h3><div id="manageUsers" class="status">Yüklənir...</div></div>
-    </div>
-  </section>
+<header class="topbar"><div class="wrap topinner">
+<a class="brand" href="#"><span class="brandmark">R</span>RAMIZ <em>HUB</em></a>
+<nav class="nav"><a href="#live">Canlı məlumat</a><a href="#tools">Alətlər</a><a href="#play">Oyunlar</a><a href="#discover">Kəşf et</a></nav>
+<div class="topright"><button class="btn" id="themeBtn" title="Görünüşü dəyiş">◐</button><a class="btn primary" href="#tools" style="text-decoration:none">Başla ↗</a></div>
+</div></header>
+<main class="wrap">
+<section class="hero">
+<div class="hero-copy">
+<div class="pill"><span class="pulse"></span> HƏR GÜN İŞİNƏ YARAYAN MƏRKƏZ</div>
+<h1>Günün daha <span class="gradient">ağıllı</span> keçsin.</h1>
+<p>Hava necə olacaq, valyuta neçədir, nə qədər qənaət edirsən? Hesabla, öyrən, yarış və maraqlı şeylər kəşf et — hamısı bir yerdə.</p>
+<div class="hero-actions"><a class="btn primary" href="#live" style="text-decoration:none">Gündə başla ↓</a><a class="btn" href="#play" style="text-decoration:none">Bir az əylən 🎮</a></div>
+</div>
+<div class="hero-art"><div class="orbit"></div><div class="orb"></div><div class="spark s1">✦</div><div class="spark s2">✧</div></div>
+</section>
+<section class="section" id="live">
+<div class="sectionhead"><div><div class="eyebrow">İNDİ NƏ BAŞ VERİR?</div><h2>Canlı məlumatlar</h2><p>Gündəlik qərarlar üçün lazım olan məlumatlar.</p></div><span class="muted small" id="clock">--:--</span></div>
+<div class="grid three">
+<article class="card weather">
+<div class="cardhead"><div><div class="eyebrow" style="color:#d4ddff">HAVA</div><h3 id="weatherCity">Bakı, Azərbaycan</h3></div><div class="iconbox">☀</div></div>
+<div class="weather-main"><div><div class="temp" id="temperature">--°</div><div id="weatherDesc">Məlumat yüklənir...</div></div><div class="weather-icon" id="weatherIcon">🌤️</div></div>
+<div class="weather-bottom"><span id="feels">Hiss olunur: --°</span><span id="wind">Külək: -- km/s</span></div>
+<div class="inlineform" style="margin-top:13px"><input id="cityInput" placeholder="Şəhər axtar..." aria-label="Şəhər adı"><button class="btn" id="citySearch">Axtar</button><button class="btn" id="geoBtn" title="Məkanımı tap">⌖</button></div>
+<div class="small" style="margin-top:8px;color:#c0cbed">Mənbə: Open-Meteo</div>
+</article>
+<article class="card">
+<div class="cardhead"><div><div class="eyebrow">VALYUTA</div><h3>Valyuta çevirici</h3></div><div class="iconbox">⇄</div></div>
+<div class="rate-value" id="rateStatus">Məzənnə yüklənir...</div>
+<div class="small muted" id="rateDate">Gündəlik istinad məzənnələri</div>
+<div class="converter">
+<div class="field"><label>MƏBLƏĞ</label><input id="amount" type="number" min="0" step="any" value="100"></div>
+<div style="padding-bottom:5px"></div>
+<div class="field"><label>VALYUTA</label><select id="fromCurrency"><option>USD</option><option>EUR</option><option>TRY</option><option>GBP</option></select></div>
+</div>
+<div class="converter" style="margin-top:8px">
+<div class="field"><label>NƏTİCƏ</label><div class="result" id="converted">—</div></div>
+<div style="padding-bottom:5px"></div>
+<div class="field"><label>ÇEVİR</label><select id="toCurrency"><option>EUR</option><option>USD</option><option>TRY</option><option>GBP</option></select></div>
+</div>
+<p class="small muted" style="margin:12px 0 0">İstinad məzənnəsidir; bank alış-satış qiyməti deyil. Mənbə: Frankfurter.</p>
+</article>
+<article class="card">
+<div class="cardhead"><div><div class="eyebrow">GÜNÜN RİTMİ</div><h3>Fokus taymeri</h3></div><div class="iconbox">◷</div></div>
+<div class="temp" id="timerDisplay" style="font-size:47px">25:00</div>
+<p class="muted small" id="timerLabel">25 dəqiqə fokus, sonra qısa fasilə.</p>
+<div class="inlineform"><button class="btn primary" id="timerStart">Başlat</button><button class="btn" id="timerReset">Sıfırla</button><select id="timerMode" style="background:#0b1322;color:white;border:1px solid #34445f;border-radius:10px;padding:8px"><option value="25">25 dəq</option><option value="15">15 dəq</option><option value="5">5 dəq fasilə</option></select></div>
+</article>
+</div>
+</section>
+<section class="section" id="tools">
+<div class="sectionhead"><div><div class="eyebrow">SADƏ, SÜRƏTLİ, LAZIMLI</div><h2>Gündəlik alətlər</h2><p>Kiçik hesablar üçün ayrıca proqram axtarmağa ehtiyac yoxdur.</p></div></div>
+<div class="tooltabs"><button class="tab active" data-tab="calculator">Kalkulyator</button><button class="tab" data-tab="discount">Endirim hesabla</button><button class="tab" data-tab="unit">Ölçü çevirici</button><button class="tab" data-tab="text">Mətn alətləri</button></div>
+<div class="card toolpane active" id="pane-calculator">
+<div class="grid two"><div><div class="cardhead"><h3>Sadə kalkulyator</h3><span class="muted small">Klaviatura da işləyir</span></div><div class="calcgrid" id="calcGrid"><div class="calcdisplay" id="calcDisplay">0</div><button data-v="C">C</button><button data-v="(">(</button><button data-v=")">)</button><button class="op" data-v="/">÷</button><button data-v="7">7</button><button data-v="8">8</button><button data-v="9">9</button><button class="op" data-v="*">×</button><button data-v="4">4</button><button data-v="5">5</button><button data-v="6">6</button><button class="op" data-v="-">−</button><button data-v="1">1</button><button data-v="2">2</button><button data-v="3">3</button><button class="op" data-v="+">+</button><button data-v="0">0</button><button data-v=".">.</button><button data-v="back">⌫</button><button class="equal" data-v="=">=</button></div></div><div><div class="cardhead"><h3>Hesab tarixçəsi</h3><button class="btn" id="clearCalcHistory">Təmizlə</button></div><div id="calcHistory" class="muted small">Hələ hesab yoxdur.</div></div></div>
+</div>
+<div class="card toolpane" id="pane-discount">
+<div class="grid three"><div class="field"><label>İLK QİYMƏT</label><input type="number" id="price" placeholder="Məsələn, 80"></div><div class="field"><label>ENDİRİM (%)</label><input type="number" id="discount" placeholder="Məsələn, 25"></div><div class="field"><label>YENİ QİYMƏT</label><div class="result" id="discountResult">—</div></div></div><p class="muted small" id="savingText">Endirimdən sonra nə qədər ödəyəcəyini hesabla.</p></div>
+<div class="card toolpane" id="pane-unit">
+<div class="grid three"><div class="field"><label>DƏYƏR</label><input id="unitValue" type="number" value="1"></div><div class="field"><label>ÇEVİRMƏ</label><select id="unitType"><option value="km-mi">Kilometr → Mil</option><option value="mi-km">Mil → Kilometr</option><option value="kg-lb">Kiloqram → Funt</option><option value="lb-kg">Funt → Kiloqram</option><option value="c-f">Selsi → Farenheyt</option><option value="f-c">Farenheyt → Selsi</option><option value="cm-inch">Santimetr → Düym</option><option value="inch-cm">Düym → Santimetr</option><option value="l-gal">Litr → ABŞ qallonu</option></select></div><div class="field"><label>NƏTİCƏ</label><div class="result" id="unitResult">1.609</div></div></div></div>
+<div class="card toolpane" id="pane-text">
+<div class="grid two"><div class="field"><label>MƏTNİN</label><textarea id="textInput" rows="5" style="background:#0b1322;color:white;border:1px solid #34445f;border-radius:10px;padding:12px;resize:vertical" placeholder="Mətni bura yaz..."></textarea><div class="small muted" id="textStats">0 söz · 0 simvol</div></div><div><div class="cardhead"><h3>Mətn əməliyyatları</h3></div><div class="grid two"><button class="btn" id="upperBtn">BÖYÜK HƏRF</button><button class="btn" id="lowerBtn">kiçik hərf</button><button class="btn" id="copyText">Kopyala</button><button class="btn" id="clearText">Təmizlə</button></div><p class="small muted" style="margin-top:14px">Mətn yalnız brauzerində işlənir, serverə göndərilmir.</p></div></div></div>
+</section>
+<section class="section" id="play">
+<div class="sectionhead"><div><div class="eyebrow">BİRAZ ƏYLƏNCƏ</div><h2>Beyin və refleks oyunları</h2><p>Özünü yoxla, nəticəni yaxşılaşdır.</p></div></div>
+<div class="grid three">
+<article class="card gamecard"><div class="gameicon">⚡</div><h3>Reaksiya testi</h3><p>Ekran yaşıl olanda mümkün qədər tez kliklə. Erkən klik etsən, cəhd yenidən başlayacaq.</p><div class="reactionzone" id="reactionZone">Başlamaq üçün kliklə</div><div class="small muted" id="reactionBest" style="margin-top:9px">Ən yaxşı: —</div></article>
+<article class="card gamecard"><div class="gameicon">🧠</div><h3>Yaddaş oyunu</h3><p>Eyni şəkilləri tap. Bütün cütləri mümkün qədər az gedişlə aç.</p><div class="memorygrid" id="memoryGrid"></div><div class="inlineform" style="margin-top:10px"><button class="btn" id="memoryStart">Yenidən başla</button><span class="small muted" id="memoryMoves">Gediş: 0</span></div></article>
+<article class="card gamecard"><div class="gameicon">🏆</div><h3>Günün viktorinası</h3><p>Ümumi biliklərini sına. Hər düzgün cavab bir xal qazandırır.</p><div class="progress"><span id="quizProgress"></span></div><div class="quizquestion" id="quizQuestion">Hazırsan?</div><div class="answers" id="quizAnswers"></div><div class="inlineform" style="margin-top:10px"><button class="btn primary" id="quizStart">Viktorinaya başla</button><span class="small muted" id="quizScore">0 / 5</span></div></article>
+</div>
+</section>
+<section class="section" id="discover">
+<div class="sectionhead"><div><div class="eyebrow">BU GÜN NƏ ÖYRƏNƏK?</div><h2>Kəşf guşəsi</h2><p>Qısa faktlar və faydalı keçidlər.</p></div><button class="btn" id="newFact">Başqa fakt ↻</button></div>
+<div class="grid two">
+<article class="card"><div class="cardhead"><h3>Günün maraqlı faktı</h3><div class="iconbox">✦</div></div><div class="fact" id="factText">Ahtapotların üç ürəyi var və qanları mavi rəngdədir.</div><div class="factsource" id="factIndex">Fakt 1 / 12 · Əyləncəli bilik</div></article>
+<article class="card"><div class="cardhead"><h3>Kiçik məqsəd</h3><div class="iconbox">✓</div></div><div class="fact" id="goalText">Bu gün yeni bir şey öyrən və onu bir nəfərə izah et.</div><button class="btn mint" id="doneGoal">Etmişəm ✓</button><div class="small muted" id="goalStatus" style="margin-top:9px">Kiçik addımlar böyük nəticə yaradır.</div></article>
+</div>
+<div class="section" style="padding-top:22px"><div class="card"><div class="cardhead"><h3>Sürətli keçidlər</h3><span class="muted small">Faydalı saytlar</span></div><div class="linkgrid"><a class="quicklink" href="https://www.wikipedia.org/" target="_blank" rel="noopener"><span>📚</span>Wikipedia</a><a class="quicklink" href="https://www.openstreetmap.org/" target="_blank" rel="noopener"><span>🗺️</span>Xəritə</a><a class="quicklink" href="https://www.timeanddate.com/" target="_blank" rel="noopener"><span>🕒</span>Vaxt və tarix</a><a class="quicklink" href="https://www.khanacademy.org/" target="_blank" rel="noopener"><span>🎓</span>Öyrən</a></div></div></div>
+</section>
 </main>
-<footer>© 2026 RAMIZ AI — Ramiz tərəfindən hazırlanıb.</footer>
-
-<script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
-import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, GoogleAuthProvider, signInWithPopup, updateProfile, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
-import { getFirestore, collection, addDoc, getDocs, doc, getDoc, deleteDoc, setDoc, updateDoc, query, orderBy, limit, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
-
-const firebaseConfig = {
-  apiKey: "AIzaSyAFQJODIxnr-4HvD6SWDXbpbYzdzOT6k3o",
-  authDomain: "ramiz-ai.firebaseapp.com",
-  projectId: "ramiz-ai",
-  storageBucket: "ramiz-ai.firebasestorage.app",
-  messagingSenderId: "983296931679",
-  appId: "1:983296931679:web:c1c595b63388522762e8ea",
-  measurementId: "G-JWE2T71GDM"
-};
-const app = initializeApp(firebaseConfig), auth = getAuth(app), db = getFirestore(app);
-const $ = id => document.getElementById(id);
-let currentUser = null, admin = false, currentChatId = null, chatMessages = [], allTools = [], category = "Hamısı", sending = false;
-
-function safeUrl(value){try{const u=new URL(value);return ["https:","http:"].includes(u.protocol)?u.href:null}catch{return null}}
-function showAuth(){ $("authPanel").classList.toggle("hidden"); $("authPanel").scrollIntoView({behavior:"smooth",block:"center"}); }
-$("authOpen").addEventListener("click",showAuth); $("showAuth").addEventListener("click",showAuth);
-$("adminOpen").addEventListener("click",()=>{$("adminPanel").classList.toggle("hidden");$("adminPanel").scrollIntoView({behavior:"smooth"});});
-$("logoutBtn").addEventListener("click",()=>signOut(auth));
-$("newChat").addEventListener("click",()=>newChat());
-$("messages").addEventListener("click",e=>{const b=e.target.closest("[data-prompt]");if(b){$("prompt").value=b.dataset.prompt;$("prompt").focus();}});
-$("categories").addEventListener("click",e=>{if(!e.target.matches("button[data-cat]"))return;category=e.target.dataset.cat;document.querySelectorAll("#categories button").forEach(b=>b.classList.toggle("active",b===e.target));renderTools();});
-$("search").addEventListener("input",renderTools);
-
-function setAuthStatus(text){$("authStatus").textContent=text}
-$("authForm").addEventListener("submit",async e=>{e.preventDefault();setAuthStatus("Giriş yoxlanılır...");try{await signInWithEmailAndPassword(auth,$("email").value.trim(),$("password").value)}catch(err){setAuthStatus(friendlyAuthError(err))}});
-$("registerBtn").addEventListener("click",async()=>{const name=$("displayName").value.trim();if(!name){setAuthStatus("Qeydiyyat üçün adını yaz.");return}setAuthStatus("Hesab yaradılır...");try{const cred=await createUserWithEmailAndPassword(auth,$("email").value.trim(),$("password").value);await updateProfile(cred.user,{displayName:name});await setDoc(doc(db,"users",cred.user.uid),{displayName:name,email:cred.user.email,createdAt:serverTimestamp()});setAuthStatus("Hesab yaradıldı!")}catch(err){setAuthStatus(friendlyAuthError(err))}});
-$("googleBtn").addEventListener("click",async()=>{setAuthStatus("Google açılır...");try{const cred=await signInWithPopup(auth,new GoogleAuthProvider());const ref=doc(db,"users",cred.user.uid);const snap=await getDoc(ref);if(!snap.exists())await setDoc(ref,{displayName:cred.user.displayName||"İstifadəçi",email:cred.user.email||"",createdAt:serverTimestamp()})}catch(err){setAuthStatus(friendlyAuthError(err))}});
-function friendlyAuthError(err){const code=err.code||"";if(code.includes("email-already-in-use"))return "Bu e-poçt artıq qeydiyyatdan keçib. Daxil ol.";if(code.includes("weak-password"))return "Parol ən azı 8 simvol olmalıdır.";if(code.includes("invalid-credential")||code.includes("wrong-password"))return "E-poçt və ya parol yanlışdır.";if(code.includes("popup-closed"))return "Google pəncərəsi bağlandı.";return "Xəta: "+(err.message||"Yenidən yoxla.")}
-
-onAuthStateChanged(auth,async user=>{
-  currentUser=user;admin=false;currentChatId=null;chatMessages=[];
-  $("adminPanel").classList.add("hidden");$("authPanel").classList.add("hidden");
-  $("authOpen").classList.toggle("hidden",!!user);$("logoutBtn").classList.toggle("hidden",!user);
-  $("userLabel").textContent=user?(user.displayName||user.email||"İstifadəçi"):"Qonaq rejimi";
-  $("history").innerHTML='<div class="status">Yüklənir...</div>';
-  if(user){
-    try{
-      const a=await getDoc(doc(db,"admins",user.uid));
-      admin=a.exists()&&a.data().enabled===true;
-      const p=doc(db,"users",user.uid), ps=await getDoc(p);
-      if(!ps.exists())await setDoc(p,{displayName:user.displayName||"İstifadəçi",email:user.email||"",createdAt:serverTimestamp()});
-      if(admin)$("adminOpen").classList.remove("hidden");else $("adminOpen").classList.add("hidden");
-      await loadHistory();
-      if(admin){$("adminPanel").classList.remove("hidden");await loadManageUsers();}
-    }catch(err){$("history").textContent="Profil yüklənmədi: "+err.message}
-  }else{
-    $("adminOpen").classList.add("hidden");$("history").innerHTML='<div class="status">Söhbət tarixçəsini saxlamaq üçün giriş et.</div>';
-    renderWelcome();
-  }
-  loadTools();
-});
-
-function renderWelcome(){ $("messages").innerHTML='<div class="welcome" id="welcome"><div class="welcome-icon">✦</div><h2>Salam! Mən RAMIZ AI.</h2><p>Sənə nə barədə kömək edim? Başlamaq üçün aşağıdakılardan birini seç.</p><div class="suggestions"><button data-prompt="Mənə maraqlı bir proqramlaşdırma layihəsi təklif et.">Layihə fikri</button><button data-prompt="Bu gün dərs oxumaq üçün sadə plan hazırla.">Dərs planı</button><button data-prompt="Mənə Python proqramlaşdırmasını sadə izah et.">Python öyrən</button></div></div>'}
-function addMessage(role,content){const wrap=document.createElement("div");wrap.className="message "+role;const label=document.createElement("div");label.className="role";label.textContent=role==="user"?"Sən":"RAMIZ AI";const p=document.createElement("p");p.textContent=content;wrap.append(label,p);$("messages").append(wrap);$("messages").scrollTop=$("messages").scrollHeight}
-function newChat(){currentChatId=null;chatMessages=[];renderWelcome();$("chatSubtitle").textContent="Yeni söhbət";document.querySelectorAll(".history button").forEach(b=>b.classList.remove("selected"))}
-async function loadHistory(){if(!currentUser)return;try{const q=query(collection(db,"users",currentUser.uid,"conversations"),orderBy("updatedAt","desc"),limit(30));const snap=await getDocs(q);$("history").replaceChildren();if(snap.empty){$("history").textContent="Hələ söhbət yoxdur.";return}snap.forEach(d=>{const b=document.createElement("button");b.textContent=d.data().title||"Yeni söhbət";b.dataset.id=d.id;b.className=d.id===currentChatId?"selected":"";b.addEventListener("click",()=>openChat(d.id,b));$("history").append(b)})}catch(e){$("history").textContent="Tarixçə yüklənmədi."}}
-async function openChat(id,button){if(!currentUser)return;currentChatId=id;document.querySelectorAll(".history button").forEach(b=>b.classList.toggle("selected",b===button));$("messages").replaceChildren();chatMessages=[];try{const q=query(collection(db,"users",currentUser.uid,"conversations",id,"messages"),orderBy("createdAt","asc"),limit(100));const snap=await getDocs(q);snap.forEach(d=>{const m=d.data();if(["user","assistant"].includes(m.role)&&typeof m.content==="string"){chatMessages.push({role:m.role,content:m.content});addMessage(m.role,m.content)}});$("chatSubtitle").textContent=button.textContent;if(!chatMessages.length)renderWelcome()}catch(e){addMessage("assistant","Söhbəti yükləmək mümkün olmadı: "+e.message)}}
-async function ensureChat(firstMessage){if(currentChatId)return currentChatId;const ref=await addDoc(collection(db,"users",currentUser.uid,"conversations"),{title:firstMessage.slice(0,48)+(firstMessage.length>48?"…":""),createdAt:serverTimestamp(),updatedAt:serverTimestamp()});currentChatId=ref.id;$("chatSubtitle").textContent=firstMessage.slice(0,48);return ref.id}
-async function saveMessage(role,content){const id=await ensureChat(content);await addDoc(collection(db,"users",currentUser.uid,"conversations",id,"messages"),{role,content,createdAt:serverTimestamp()});await updateDoc(doc(db,"users",currentUser.uid,"conversations",id),{updatedAt:serverTimestamp()})}
-
-$("chatForm").addEventListener("submit",async e=>{
-  e.preventDefault();if(sending)return;
-  if(!currentUser){showAuth();setAuthStatus("AI söhbəti və tarixçəni istifadə etmək üçün hesabına daxil ol.");return}
-  const text=$("prompt").value.trim();if(!text)return;
-  sending=true;$("sendBtn").disabled=true;$("typing").classList.remove("hidden");$("prompt").value="";
-  if($("welcome"))$("messages").replaceChildren();
-  addMessage("user",text);chatMessages.push({role:"user",content:text});
-  try{
-    await saveMessage("user",text);
-    const token=await currentUser.getIdToken();
-    const response=await fetch("/api/chat",{method:"POST",headers:{"content-type":"application/json","authorization":"Bearer "+token},body:JSON.stringify({messages:chatMessages.slice(-12)})});
-    const data=await response.json();
-    if(!response.ok)throw new Error(data.error||"AI sorğusu uğursuz oldu.");
-    addMessage("assistant",data.answer);chatMessages.push({role:"assistant",content:data.answer});
-    await saveMessage("assistant",data.answer);await loadHistory();
-  }catch(err){addMessage("assistant","Xəta: "+err.message)}
-  finally{$("typing").classList.add("hidden");$("sendBtn").disabled=false;sending=false;$("prompt").focus()}
-});
-
-async function loadTools(){try{const snap=await getDocs(collection(db,"tools"));allTools=snap.docs.map(d=>({id:d.id,...d.data()}));renderTools();if(admin)renderManage()}catch(e){$("tools").textContent="Alətləri yükləmək mümkün olmadı. Firestore Rules qaydalarını yoxla."}}
-function renderTools(){const term=$("search").value.toLowerCase();const list=allTools.filter(t=>(category==="Hamısı"||t.category===category)&&((t.name||"").toLowerCase().includes(term)||(t.description||"").toLowerCase().includes(term)));$("tools").replaceChildren();if(!list.length){$("tools").textContent="Hələlik uyğun alət yoxdur.";return}list.forEach(t=>{const card=document.createElement("article");card.className="panel tool";const tag=document.createElement("div");tag.className="tag";tag.textContent=t.category||"Digər";const h=document.createElement("h3");h.textContent=t.name||"Adsız alət";const p=document.createElement("p");p.textContent=t.description||"";card.append(tag,h,p);const url=safeUrl(t.url);if(url){const a=document.createElement("a");a.href=url;a.target="_blank";a.rel="noopener noreferrer";a.textContent="Sayta keç →";card.append(a)}$("tools").append(card)})}
-function renderManage(){$("manageTools").replaceChildren();allTools.forEach(t=>{const row=document.createElement("div");row.className="manage-row";const name=document.createElement("span");name.textContent=t.name||"Adsız";const del=document.createElement("button");del.className="danger";del.textContent="Sil";del.addEventListener("click",async()=>{if(!admin||!confirm("Bu alət silinsin?"))return;try{await deleteDoc(doc(db,"tools",t.id));await loadTools()}catch(e){$("adminStatus").textContent=e.message}});row.append(name,del);$("manageTools").append(row)})}
-$("toolForm").addEventListener("submit",async e=>{e.preventDefault();if(!admin)return;const url=safeUrl($("toolUrl").value.trim());if(!url){$("adminStatus").textContent="Düzgün https:// linki yaz.";return}try{await addDoc(collection(db,"tools"),{name:$("toolName").value.trim(),category:$("toolCategory").value,url,description:$("toolDescription").value.trim(),createdAt:serverTimestamp()});e.target.reset();$("adminStatus").textContent="Alət əlavə edildi.";await loadTools()}catch(err){$("adminStatus").textContent="Xəta: "+err.message}});
-async function loadManageUsers(){if(!admin)return;try{const snap=await getDocs(query(collection(db,"users"),limit(40)));$("manageUsers").replaceChildren();if(snap.empty){$("manageUsers").textContent="Hələ istifadəçi yoxdur.";return}snap.forEach(d=>{const row=document.createElement("div");row.className="manage-row";const name=document.createElement("span");name.textContent=(d.data().displayName||"İstifadəçi")+" · "+(d.data().email||"");row.append(name);$("manageUsers").append(row)})}catch(e){$("manageUsers").textContent="İstifadəçilər yüklənmədi: "+e.message}}
+<footer class="footer"><div class="wrap footerinner"><div><strong style="color:#dce4ff">RAMIZ HUB</strong> · Gündəlik rəqəmsal mərkəzin.</div><div>Hava: Open-Meteo · Valyuta: Frankfurter · Bəzi məlumatlar istinad xarakterlidir.</div><div>© <span id="year"></span> RAMIZ HUB</div></div></footer>
+<div class="toast" id="toast"></div>
+<script>
+const $=id=>document.getElementById(id);
+const toast=(message)=>{const t=$("toast");t.textContent=message;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2200)};
+$("year").textContent=new Date().getFullYear();
+function clock(){const d=new Date();$("clock").textContent=d.toLocaleDateString("az-AZ",{weekday:"long",day:"numeric",month:"long"})+" · "+d.toLocaleTimeString("az-AZ",{hour:"2-digit",minute:"2-digit"})}
+clock();setInterval(clock,1000);
+$("themeBtn").addEventListener("click",()=>{document.body.classList.toggle("light");if(document.body.classList.contains("light")){document.body.style.filter="brightness(1.17)";toast("Parlaq görünüş aktivdir")}else{document.body.style.filter="";toast("Tünd görünüş aktivdir")}});
+const weatherCodes={0:["Açıq hava","☀️"],1:["Əsasən açıq","🌤️"],2:["Qismən buludlu","⛅"],3:["Buludlu","☁️"],45:["Dumanlı","🌫️"],48:["Dumanlı","🌫️"],51:["Yüngül çiskin","🌦️"],53:["Çiskin","🌦️"],55:["Güclü çiskin","🌧️"],61:["Yüngül yağış","🌦️"],63:["Yağış","🌧️"],65:["Güclü yağış","🌧️"],71:["Yüngül qar","🌨️"],73:["Qar","❄️"],75:["Güclü qar","❄️"],80:["Yağış keçidləri","🌦️"],81:["Yağış","🌧️"],82:["Güclü yağış","⛈️"],95:["Şimşəkli hava","⛈️"],96:["Dolu ehtimalı","⛈️"],99:["Güclü şimşək","⛈️"]};
+async function loadWeather(lat,lon,name){$("weatherDesc").textContent="Yüklənir...";try{const u="https://api.open-meteo.com/v1/forecast?latitude="+lat+"&longitude="+lon+"&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m&timezone=auto";const r=await fetch(u);if(!r.ok)throw Error("Hava məlumatı alınmadı");const d=await r.json(),c=d.current,desc=weatherCodes[c.weather_code]||["Hava məlumatı","🌤️"];$("weatherCity").textContent=name;$("temperature").textContent=Math.round(c.temperature_2m)+"°";$("weatherDesc").textContent=desc[0];$("weatherIcon").textContent=desc[1];$("feels").textContent="Hiss olunur: "+Math.round(c.apparent_temperature)+"°";$("wind").textContent="Külək: "+Math.round(c.wind_speed_10m)+" km/s"}catch(e){$("weatherDesc").textContent="Hava məlumatı hazırda əlçatan deyil."}}
+async function searchCity(name){if(!name.trim())return;try{$("citySearch").disabled=true;const r=await fetch("https://geocoding-api.open-meteo.com/v1/search?name="+encodeURIComponent(name)+"&count=1&language=az&format=json");const d=await r.json();if(!d.results||!d.results.length)throw Error("Şəhər tapılmadı");const x=d.results[0];await loadWeather(x.latitude,x.longitude,[x.name,x.country].filter(Boolean).join(", "))}catch(e){toast(e.message)}finally{$("citySearch").disabled=false}}
+loadWeather(40.4093,49.8671,"Bakı, Azərbaycan");
+$("citySearch").addEventListener("click",()=>searchCity($("cityInput").value));
+$("cityInput").addEventListener("keydown",e=>{if(e.key==="Enter")searchCity($("cityInput").value)});
+$("geoBtn").addEventListener("click",()=>{if(!navigator.geolocation){toast("Brauzer məkan təyinini dəstəkləmir");return}navigator.geolocation.getCurrentPosition(p=>loadWeather(p.coords.latitude,p.coords.longitude,"Mənim məkanım"),()=>toast("Məkan icazəsi verilmədi."),{timeout:9000})});
+let rates={};
+async function loadRates(){try{const r=await fetch("https://api.frankfurter.dev/v2/rates?base=USD&quotes=EUR,TRY,GBP");if(!r.ok)throw Error();const a=await r.json();a.forEach(x=>rates[x.quote]=x.rate);rates.USD=1;$("rateStatus").textContent="1 USD = "+Number(rates.EUR).toFixed(3)+" EUR";$("rateDate").textContent="Məlumat tarixi: "+(a[0]?.date||"son yenilənmə");convertMoney()}catch(e){$("rateStatus").textContent="Məzənnə yüklənmədi";$("rateDate").textContent="İnternet bağlantısını yoxla."}}
+function convertMoney(){const from=$("fromCurrency").value,to=$("toCurrency").value,amount=Number($("amount").value);if(!Number.isFinite(amount)||!rates[from]||!rates[to]){$("converted").textContent="—";return}const v=amount/rates[from]*rates[to];$("converted").textContent=v.toLocaleString("az-AZ",{maximumFractionDigits:4})+" "+to}
+loadRates();["amount","fromCurrency","toCurrency"].forEach(id=>$(id).addEventListener("input",convertMoney));
+document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll(".toolpane").forEach(x=>x.classList.toggle("active",x.id==="pane-"+b.dataset.tab))}));
+let calc="";let calcHistory=[];
+function showCalc(){$("calcDisplay").textContent=calc||"0"}
+function calcInput(v){if(v==="C")calc="";else if(v==="back")calc=calc.slice(0,-1);else if(v==="="){try{if(!/^[0-9+\-*/().\s]+$/.test(calc))throw Error();const result=Function('"use strict";return ('+calc+')')();if(!Number.isFinite(result))throw Error();calcHistory.unshift(calc+" = "+Number(result.toFixed(8)));calcHistory=calcHistory.slice(0,5);$("calcHistory").innerHTML=calcHistory.map(x=>"<div style='padding:8px 0;border-bottom:1px solid #ffffff12'>"+x+"</div>").join("");calc=String(Number(result.toFixed(8)))}catch(e){toast("Hesablama mümkün olmadı");calc=""}}else if(calc.length<30)calc+=v;showCalc()}
+$("calcGrid").addEventListener("click",e=>{const b=e.target.closest("button[data-v]");if(b)calcInput(b.dataset.v)});
+$("clearCalcHistory").addEventListener("click",()=>{calcHistory=[];$("calcHistory").textContent="Hələ hesab yoxdur."});
+$("price").addEventListener("input",discountCalc);$("discount").addEventListener("input",discountCalc);
+function discountCalc(){const p=Number($("price").value),d=Number($("discount").value);if($("price").value===""||$("discount").value===""||p<0||d<0||d>100){$("discountResult").textContent="—";$("savingText").textContent="0–100 arası endirim faizi daxil et.";return}const n=p*(1-d/100);$("discountResult").textContent=n.toFixed(2);$("savingText").textContent="Qənaət: "+(p-n).toFixed(2)+" · Endirimdən sonra ödəyəcəyin məbləğ."}
+function unitCalc(){const v=Number($("unitValue").value),t=$("unitType").value;const f={"km-mi":x=>x*.621371,"mi-km":x=>x*1.60934,"kg-lb":x=>x*2.20462,"lb-kg":x=>x*.453592,"c-f":x=>x*9/5+32,"f-c":x=>(x-32)*5/9,"cm-inch":x=>x/2.54,"inch-cm":x=>x*2.54,"l-gal":x=>x*.264172};$("unitResult").textContent=Number.isFinite(v)?f[t](v).toLocaleString("az-AZ",{maximumFractionDigits:4}):"—"}
+$("unitValue").addEventListener("input",unitCalc);$("unitType").addEventListener("change",unitCalc);unitCalc();
+$("textInput").addEventListener("input",()=>{const t=$("textInput").value;$("textStats").textContent=(t.trim()?t.trim().split(/\s+/).length:0)+" söz · "+t.length+" simvol"});
+$("upperBtn").addEventListener("click",()=>$("textInput").value=$("textInput").value.toLocaleUpperCase("az"));$("lowerBtn").addEventListener("click",()=>$("textInput").value=$("textInput").value.toLocaleLowerCase("az"));
+$("copyText").addEventListener("click",async()=>{try{await navigator.clipboard.writeText($("textInput").value);toast("Mətn kopyalandı")}catch(e){toast("Kopyalama icazəsi yoxdur")}});$("clearText").addEventListener("click",()=>{$("textInput").value="";$("textInput").dispatchEvent(new Event("input"))});
+let timerSeconds=1500,timerInterval=null;
+function drawTimer(){$("timerDisplay").textContent=String(Math.floor(timerSeconds/60)).padStart(2,"0")+":"+String(timerSeconds%60).padStart(2,"0")}
+$("timerMode").addEventListener("change",()=>{clearInterval(timerInterval);timerInterval=null;timerSeconds=Number($("timerMode").value)*60;$("timerStart").textContent="Başlat";drawTimer()});
+$("timerStart").addEventListener("click",()=>{if(timerInterval){clearInterval(timerInterval);timerInterval=null;$("timerStart").textContent="Davam et";return}if(timerSeconds<=0)timerSeconds=Number($("timerMode").value)*60;$("timerStart").textContent="Dayandır";timerInterval=setInterval(()=>{timerSeconds--;drawTimer();if(timerSeconds<=0){clearInterval(timerInterval);timerInterval=null;$("timerStart").textContent="Yenidən başla";toast("Vaxt tamamlandı! Kiçik fasilə ver.")}},1000)});
+$("timerReset").addEventListener("click",()=>{clearInterval(timerInterval);timerInterval=null;timerSeconds=Number($("timerMode").value)*60;$("timerStart").textContent="Başlat";drawTimer()});
+let reactionState="idle",reactionTimeout=null,reactionStart=0;
+const best=Number(localStorage.getItem("hubReactionBest")||0);$("reactionBest").textContent=best?"Ən yaxşı: "+best+" ms":"Ən yaxşı: —";
+$("reactionZone").addEventListener("click",()=>{const z=$("reactionZone");if(reactionState==="idle"||reactionState==="done"){reactionState="wait";z.className="reactionzone wait";z.textContent="Yaşıl olana qədər gözlə...";reactionTimeout=setTimeout(()=>{if(reactionState==="wait"){reactionState="go";reactionStart=performance.now();z.className="reactionzone go";z.textContent="İNDİ! KLIK ET!"}},1200+Math.random()*3000)}else if(reactionState==="wait"){clearTimeout(reactionTimeout);reactionState="done";z.className="reactionzone done";z.textContent="Tələsdin! Yenidən başla."}else if(reactionState==="go"){const ms=Math.round(performance.now()-reactionStart);reactionState="done";z.className="reactionzone done";z.textContent=ms+" ms — "+(ms<220?"Əla refleks!":"Yaxşı nəticə!")+" Yenidən yoxla.";const old=Number(localStorage.getItem("hubReactionBest")||0);if(!old||ms<old){localStorage.setItem("hubReactionBest",ms);$("reactionBest").textContent="Ən yaxşı: "+ms+" ms"}}});
+const emojis=["🍉","🚀","🎧","🌈","🐼","⚽","🍕","🌟"];let memoryDeck=[],memoryOpen=[],memoryMatched=[],memoryMoves=0;
+function startMemory(){memoryDeck=[...emojis,...emojis].sort(()=>Math.random()-.5);memoryOpen=[];memoryMatched=[];memoryMoves=0;$("memoryMoves").textContent="Gediş: 0";$("memoryGrid").replaceChildren();memoryDeck.forEach((em,i)=>{const b=document.createElement("button");b.className="memorycard";b.textContent="?";b.dataset.i=i;b.addEventListener("click",()=>flipMemory(i,b));$("memoryGrid").append(b)})}
+function flipMemory(i,b){if(memoryOpen.length===2||memoryMatched.includes(i)||memoryOpen.includes(i))return;b.textContent=memoryDeck[i];b.classList.add("open");memoryOpen.push(i);if(memoryOpen.length===2){memoryMoves++;$("memoryMoves").textContent="Gediş: "+memoryMoves;const [a,c]=memoryOpen;if(memoryDeck[a]===memoryDeck[c]){memoryMatched.push(a,c);[a,c].forEach(n=>$("memoryGrid").children[n].classList.add("matched"));memoryOpen=[];if(memoryMatched.length===memoryDeck.length)toast("Əla! "+memoryMoves+" gedişlə bitirdin.")}else setTimeout(()=>{[a,c].forEach(n=>{const x=$("memoryGrid").children[n];x.textContent="?";x.classList.remove("open")});memoryOpen=[]},700)}}
+$("memoryStart").addEventListener("click",startMemory);startMemory();
+const questions=[["Azərbaycanın paytaxtı hansıdır?",["Gəncə","Bakı","Şuşa","Şəki"],1],["Su hansı temperaturda (dəniz səviyyəsində) qaynayır?",["50°C","90°C","100°C","120°C"],2],["Günəş sistemində ən böyük planet hansıdır?",["Mars","Saturn","Yer","Yupiter"],3],["Bir saat neçə dəqiqədir?",["30","45","60","90"],2],["Bitkilər fotosintez zamanı əsasən hansı qazı udur?",["Oksigen","Karbon qazı","Azot","Hidrogen"],1],["Azərbaycanın pul vahidi nədir?",["Lari","Manat","Lirə","Rubl"],1],["İşığın vakuumda sürəti təxminən nə qədərdir?",["300 km/s","3 000 km/s","30 000 km/s","300 000 km/s"],3],["İnsan bədənində qanı dövr etdirən orqan hansıdır?",["Ağciyər","Beyin","Ürək","Mədə"],2]];
+let quizList=[],quizAt=0,quizPoints=0;
+function startQuiz(){quizList=[...questions].sort(()=>Math.random()-.5).slice(0,5);quizAt=0;quizPoints=0;showQuestion()}
+function showQuestion(){if(quizAt>=quizList.length){$("quizQuestion").textContent="Bitdi! Nəticən: "+quizPoints+"/5";$("quizAnswers").replaceChildren();$("quizProgress").style.width="100%";$("quizScore").textContent=quizPoints+" / 5";$("quizStart").textContent="Yenidən oyna";return}const q=quizList[quizAt];$("quizQuestion").textContent=(quizAt+1)+". "+q[0];$("quizAnswers").replaceChildren();q[1].forEach((ans,i)=>{const b=document.createElement("button");b.className="answer";b.textContent=ans;b.addEventListener("click",()=>{if($("quizAnswers").dataset.answered)return;$("quizAnswers").dataset.answered="1";if(i===q[2]){b.classList.add("correct");quizPoints++}else{$("quizAnswers").children[q[2]].classList.add("correct");b.classList.add("wrong")}$("quizScore").textContent=quizPoints+" / 5";setTimeout(()=>{quizAt++;$("quizAnswers").dataset.answered="";showQuestion()},800)});$("quizAnswers").append(b)});$("quizProgress").style.width=(quizAt/5*100)+"%"}
+$("quizStart").addEventListener("click",startQuiz);
+const facts=["Ahtapotların üç ürəyi var və qanları mavi rəngdədir.","Bal arıları bir-birinə rəqs edərək qida mənbəyinin yerini bildirir.","Venera öz oxu ətrafında çox yavaş fırlanır; bir günü bir ilindən uzundur.","İnsan bədənindəki ən böyük orqan dəridir.","Köpəkbalıqları ağaclardan daha qədim canlı qrupudur.","Banan botanika baxımından giləmeyvə sayılır.","Dünyanın ən böyük okeanı Sakit okeandır.","Koalaların barmaq izləri insan izlərinə çox bənzəyir.","İşıq Günəşdən Yerə təxminən 8 dəqiqəyə çatır.","Antarktidada daimi yaşayan yerli əhali yoxdur.","Su donanda genişlənir, buna görə buz suyun üzündə üzür.","Arılar ultrabənövşəyi işığı görə bilir."];
+let factIndex=0;function nextFact(){factIndex=(factIndex+1)%facts.length;$("factText").textContent=facts[factIndex];$("factIndex").textContent="Fakt "+(factIndex+1)+" / "+facts.length+" · Əyləncəli bilik"}$("newFact").addEventListener("click",nextFact);
+const goals=["Bu gün yeni bir şey öyrən və onu bir nəfərə izah et.","10 dəqiqə kitab oxu və bir maraqlı fikir seç.","İş masasını və ya telefonundakı faylları səliqəyə sal.","Bir dostuna faydalı bir məlumat göndər.","Bu gün 15 dəqiqə diqqətini yayındırmadan çalış.","Öyrəndiyin bir mövzudan özünə 3 sual hazırla."];let goalIndex=new Date().getDate()%goals.length;$("goalText").textContent=goals[goalIndex];$("doneGoal").addEventListener("click",()=>{$("goalStatus").textContent="Əla! Bugünkü məqsəd tamamlandı. ✓";$("doneGoal").disabled=true;$("doneGoal").textContent="Tamamlandı"});
 </script>
 </body>
 </html>
