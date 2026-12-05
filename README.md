@@ -1,31 +1,28 @@
-# RAMIZ HUB
+# RAMIZVERSE
 
-RAMIZ HUB is an Azerbaijani daily-use portal. It is no longer an AI chatbot or AI tools directory.
+A responsive Azerbaijani digital hub with AI Studio, games, useful tools, live weather, Central Bank currency data, discovery cards, and a local guest profile.
+
+## AI
+
+- Cloudflare Workers AI model: `@cf/zai-org/glm-4.7-flash`
+- The model runs through the Worker binding; no browser-side API key is exposed.
+- The free Workers AI allocation is subject to Cloudflare's daily limits.
+- `/api/chat` validates requests, restricts message sizes, and applies a basic per-isolate rate limit.
 
 ## Features
 
-- Live weather by city search or optional browser location
-- Azerbaijani manat exchange converter using official Central Bank of Azerbaijan XML rates, with a Frankfurter fallback
-- Focus timer
-- Calculator, discount calculator, unit converter, and text tools
-- Reaction test, memory matching game, and general-knowledge quiz
-- Daily facts, small goals, and useful links
-- Responsive dark interface; no account or sign-in required
+- AI modes: general, study helper, writing, coding, and idea generation
+- Reaction test, memory match, quiz, and number guessing
+- Calculator, discount calculator, unit conversion, and text utilities
+- Weather via Open-Meteo
+- AZN reference rates via Central Bank of Azerbaijan XML
+- Guest profile statistics stored in local browser storage
+- Responsive layout for desktop and mobile
 
-## Data sources
+## Deploy
 
-- Weather: Open-Meteo Forecast and Geocoding APIs. Free non-commercial use; attribution is shown in the interface. See https://open-meteo.com/
-- AZN exchange rates: Central Bank of Azerbaijan official currency XML feed, served through the Worker endpoint. See https://www.cbar.az/currency/rates
-- Fallback exchange rates: Frankfurter API. These are reference rates, not bank buy/sell prices. See https://frankfurter.dev/
+Run `npx wrangler deploy` from the project root. Ensure Workers AI is enabled for the Cloudflare account and the `AI` binding exists. The `wrangler.toml` file declares it.
 
-## Cloudflare deployment
+## Privacy and limitations
 
-The Worker serves static assets from `public/` and exposes `/api/health` and `/api/azn-rates`. The old AI endpoint and AI binding have been removed. Deploy with:
-
-```sh
-npx wrangler deploy
-```
-
-## Privacy
-
-No Firebase authentication, Firestore, AI chat, or user tracking is used by the new site. Text utilities work locally in the browser. Weather and currency requests go to their respective public API providers when a visitor uses those features.
+No account or login is required. Guest statistics are stored locally in the browser. Chat requests are sent to Cloudflare Workers AI and are not saved by this app. Do not enter passwords, payment information, or other sensitive data. The in-memory rate limiter is a basic abuse guard, not a global production-grade limiter.
