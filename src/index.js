@@ -32,7 +32,7 @@ function cookieValue(request, name) {
 }
 function b64url(bytes) {
   let s = ""; for (const b of new Uint8Array(bytes)) s += String.fromCharCode(b);
-  return btoa(s).replace(/\\+/g,"-").replace(/\\//g,"_").replace(/=+$/,"");
+  return btoa(s).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
 }
 async function hashText(value) {
   const data = new TextEncoder().encode(value);
