@@ -149,8 +149,28 @@ export default {
       const instruction = SYSTEMS[mode] + " Şəxsi məlumat, şifrə və gizli açar istəmə. Təhlükəli və yaşa uyğun olmayan istəkləri təhlükəsiz şəkildə yönləndir.";
       const conversation = messages.map(m => (m.role === "assistant" ? "RAMIZ AI: " : "İSTİFADƏÇİ: ") + m.content).join("\n\n");
       try {
-        // Provider priority: Gemini first, then explicitly configured OpenAI, then Cloudflare AI.
+        // Provider priority: OpenAI GPT first, then Gemini, then Cloudflare AI.
         // Paid providers are never called unless their server-side secret is configured.
+        if (env.OPENAI_API_KEY) {
+          const upstream = await fetch("https://api.openai.com/v1/responses", {
+            method: "POST",
+            headers: { "content-type": "application/json", "authorization": "Bearer " + env.OPENAI_API_KEY },
+            body: JSON.stringify({
+              model: "gpt-6.2-astra",
+              instructions: instruction,
+              input: messages.map(m => ({ role: m.role, content: m.content })),
+              max_output_tokens: 900
+            })
+          });
+          const data = await upstream.json().catch(() => ({}));
+          const reply = data.output_text || (data.output || []).flatMap(item => item.content || []).filter(c => c.type === "output_text").map(c => c.text).join("\n");
+          if (!upstream.ok) {
+            const detail = data.error?.message || "OpenAI API sorğusu uğursuz oldu.";
+            return json({ error: "OpenAI API xətası: " + String(detail).slice(0, 220) }, 502);
+          }
+          if (!reply) return json({ error: "OpenAI boş cavab qaytardı." }, 502);
+          return json({ reply: String(reply), model: "OpenAI GPT" });
+        }
         if (env.GEMINI_API_KEY) {
           const upstream = await fetch("https://generativelanguage.googleapis.com/v1beta/interactions", {
             method: "POST",
@@ -171,26 +191,6 @@ export default {
           }
           if (!reply) return json({ error: "Gemini boş cavab qaytardı." }, 502);
           return json({ reply: String(reply), model: "Gemini 4 Hydrogen" });
-        }
-        if (env.OPENAI_API_KEY) {
-          const upstream = await fetch("https://api.openai.com/v1/responses", {
-            method: "POST",
-            headers: { "content-type": "application/json", "authorization": "Bearer " + env.OPENAI_API_KEY },
-            body: JSON.stringify({
-              model: "gpt-6.2-astra",
-              instructions: instruction,
-              input: messages.map(m => ({ role: m.role, content: m.content })),
-              max_output_tokens: 900
-            })
-          });
-          const data = await upstream.json().catch(() => ({}));
-          const reply = data.output_text || (data.output || []).flatMap(item => item.content || []).filter(c => c.type === "output_text").map(c => c.text).join("\n");
-          if (!upstream.ok) {
-            const detail = data.error?.message || "OpenAI API sorğusu uğursuz oldu.";
-            return json({ error: "OpenAI API xətası: " + String(detail).slice(0, 220) }, 502);
-          }
-          if (!reply) return json({ error: "OpenAI boş cavab qaytardı." }, 502);
-          return json({ reply: String(reply), model: "OpenAI GPT" });
         }
         if (!env.AI) return json({ error: "AI üçün Gemini API açarı əlavə edilməyib və Cloudflare AI aktiv deyil." }, 503);
         const result = await env.AI.run(MODEL, {
