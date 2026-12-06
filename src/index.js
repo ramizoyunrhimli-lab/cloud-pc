@@ -68,7 +68,7 @@ async function gameUser(request, env) {
   const token=cookieValue(request,"rv_game_session");
   if(!token || token.length>160)return null;
   const tokenHash=await hashText(token);
-  return await env.DB.prepare("SELECT u.id,u.username,u.score,s.id AS session_id FROM game_sessions s JOIN game_users u ON u.id=s.user_id WHERE s.token_hash=? AND s.expires_at>?").bind(tokenHash,Date.now()).first();
+  return await env.DB.prepare("SELECT u.id,u.username,COALESCE(u.display_name,u.username) AS display_name,u.is_guest,u.score,u.created_at,s.id AS session_id FROM game_sessions s JOIN game_users u ON u.id=s.user_id WHERE s.token_hash=? AND s.expires_at>?").bind(tokenHash,Date.now()).first();
 }
 async function gameApi(request, env, url) {
   if(!sameOrigin(request,url))return json({error:"Sorğu mənbəyi qəbul edilmir."},403);
@@ -78,11 +78,25 @@ async function gameApi(request, env, url) {
   const bucket=(path.endsWith("/register") || path.endsWith("/login")) ? "auth" : ((path.endsWith("/start") || path.endsWith("/score")) ? "play" : "read");
   if(!gameRateLimit(ip,bucket))return json({error:"Çox sorğu göndərildi. Bir az gözlə və yenidən yoxla."},429,{"retry-after":"60"});
   if(path==="/api/game/leaderboard" && method==="GET"){
-    const rows=await env.DB.prepare("SELECT username,score FROM game_users WHERE score>0 ORDER BY score DESC, username COLLATE NOCASE ASC LIMIT 100").all();
+    const rows=await env.DB.prepare("SELECT COALESCE(display_name,username) AS username,is_guest,score FROM game_users WHERE score>0 ORDER BY score DESC,created_at ASC,id ASC LIMIT 100").all();
     const me=await gameUser(request,env);
     let rank=null;
-    if(me){const row=await env.DB.prepare("SELECT COUNT(*) AS n FROM game_users WHERE score>? OR (score=? AND username COLLATE NOCASE < ?)").bind(me.score,me.score,me.username).first();rank=Number(row?.n||0)+1;}
-    return json({top:rows.results||[],me:me?{username:me.username,score:me.score,rank}:null});
+    if(me){const row=await env.DB.prepare("SELECT COUNT(*) AS n FROM game_users WHERE score>? OR (score=? AND (created_at<? OR (created_at=? AND id<?)))").bind(me.score,me.score,me.created_at,me.created_at,me.id).first();rank=Number(row?.n||0)+1;}
+    return json({top:rows.results||[],me:me?{username:me.display_name,score:me.score,rank,is_guest:Boolean(me.is_guest)}:null});
+  }
+  if(path==="/api/game/guest" && method==="POST"){
+    let body;try{const raw=await request.text();if(raw.length>500)return json({error:"Sorğu çox uzundur."},413);body=JSON.parse(raw)}catch{return json({error:"Yanlış oyunçu adı."},400)}
+    const displayName=String(body.username||"").trim();
+    if(!/^[A-Za-z0-9_]{3,16}$/.test(displayName))return json({error:"Oyunçu adı 3–16 simvol olmalı, yalnız hərf, rəqəm və _ istifadə etməlidir."},400);
+    const id=crypto.randomUUID(),internalName="guest_"+id.replace(/-/g,"");
+    const salt=b64url(crypto.getRandomValues(new Uint8Array(16)));
+    const passHash=await hashText(b64url(crypto.getRandomValues(new Uint8Array(32))));
+    const now=Date.now();
+    await env.DB.prepare("INSERT INTO game_users(id,username,password_hash,salt,score,created_at,display_name,is_guest) VALUES(?,?,?,?,0,?,?,1)").bind(id,internalName,passHash,salt,now,displayName).run();
+    const token=b64url(crypto.getRandomValues(new Uint8Array(32))),tokenHash=await hashText(token),expires=now+30*24*60*60*1000;
+    await env.DB.prepare("DELETE FROM game_sessions WHERE expires_at<=?").bind(now).run();
+    await env.DB.prepare("INSERT INTO game_sessions(id,user_id,token_hash,expires_at,last_score_at) VALUES(?,?,?,?,0)").bind(crypto.randomUUID(),id,tokenHash,expires).run();
+    return json({ok:true,user:{username:displayName,score:0,is_guest:true}},200,{"set-cookie":"rv_game_session="+encodeURIComponent(token)+"; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=2592000"});
   }
   if(path==="/api/game/register" && method==="POST" || path==="/api/game/login" && method==="POST"){
     let body;try{const raw=await request.text();if(raw.length>1000)return json({error:"Sorğu çox uzundur."},413);body=JSON.parse(raw)}catch{return json({error:"Yanlış məlumat."},400)}
@@ -94,10 +108,10 @@ async function gameApi(request, env, url) {
     if(path.endsWith("register")){
       const salt=b64url(crypto.getRandomValues(new Uint8Array(16)));
       const passHash=await passwordHash(password,salt);
-      try{const id=crypto.randomUUID();await env.DB.prepare("INSERT INTO game_users(id,username,password_hash,salt,score,created_at) VALUES(?,?,?,?,0,?)").bind(id,username,passHash,salt,Date.now()).run();user={id,username,score:0};}
+      try{const id=crypto.randomUUID();await env.DB.prepare("INSERT INTO game_users(id,username,password_hash,salt,score,created_at,display_name,is_guest) VALUES(?,?,?,?,0,?,NULL,0)").bind(id,username,passHash,salt,Date.now()).run();user={id,username,score:0};}
       catch(error){const message=String(error?.message||error);if(/UNIQUE constraint failed:\s*game_users\.username/i.test(message))return json({error:"Bu oyun adı artıq istifadə olunur. Başqa ad seç."},409);console.error("RAMIZVERSE_REGISTER_INSERT_ERROR",error?.stack||error);return json({error:"Qeydiyyat zamanı server bazaya məlumat yaza bilmədi. Xəta jurnalı yoxlanmalıdır."},500)}
     }else{
-      user=await env.DB.prepare("SELECT id,username,password_hash,salt,score FROM game_users WHERE username=? COLLATE NOCASE").bind(username).first();
+      user=await env.DB.prepare("SELECT id,username,password_hash,salt,score FROM game_users WHERE username=? COLLATE NOCASE AND is_guest=0").bind(username).first();
       if(!user)return json({error:"Oyun adı və ya şifrə yanlışdır."},401);
       const attempt=await passwordHash(password,user.salt);
       if(attempt!==user.password_hash)return json({error:"Oyun adı və ya şifrə yanlışdır."},401);
@@ -105,13 +119,13 @@ async function gameApi(request, env, url) {
     const token=b64url(crypto.getRandomValues(new Uint8Array(32))), tokenHash=await hashText(token), expires=Date.now()+30*24*60*60*1000;
     await env.DB.prepare("DELETE FROM game_sessions WHERE expires_at<=?").bind(Date.now()).run();
     await env.DB.prepare("INSERT INTO game_sessions(id,user_id,token_hash,expires_at,last_score_at) VALUES(?,?,?,?,0)").bind(crypto.randomUUID(),user.id,tokenHash,expires).run();
-    return json({ok:true,user:{username:user.username,score:Number(user.score||0)},rank:null},200,{"set-cookie":"rv_game_session="+encodeURIComponent(token)+"; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=2592000"});
+    return json({ok:true,user:{username:user.username,score:Number(user.score||0),is_guest:false},rank:null},200,{"set-cookie":"rv_game_session="+encodeURIComponent(token)+"; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=2592000"});
   }
   if(path==="/api/game/me" && method==="GET"){
     const user=await gameUser(request,env);
     if(!user)return json({user:null});
-    const row=await env.DB.prepare("SELECT COUNT(*) AS n FROM game_users WHERE score>? OR (score=? AND username COLLATE NOCASE < ?)").bind(user.score,user.score,user.username).first();
-    return json({user:{username:user.username,score:user.score,rank:Number(row?.n||0)+1}});
+    const row=await env.DB.prepare("SELECT COUNT(*) AS n FROM game_users WHERE score>? OR (score=? AND (created_at<? OR (created_at=? AND id<?)))").bind(user.score,user.score,user.created_at,user.created_at,user.id).first();
+    return json({user:{username:user.display_name,score:user.score,rank:Number(row?.n||0)+1,is_guest:Boolean(user.is_guest)}});
   }
   if(path==="/api/game/start" && method==="POST"){
     const user=await gameUser(request,env);
@@ -143,7 +157,7 @@ async function gameApi(request, env, url) {
       env.DB.prepare("UPDATE game_sessions SET last_score_at=? WHERE id=?").bind(now,user.session_id)
     ]);
     const fresh=await env.DB.prepare("SELECT score FROM game_users WHERE id=?").bind(user.id).first();
-    const rank=await env.DB.prepare("SELECT COUNT(*) AS n FROM game_users WHERE score>? OR (score=? AND username COLLATE NOCASE < ?)").bind(fresh.score,fresh.score,user.username).first();
+    const rank=await env.DB.prepare("SELECT COUNT(*) AS n FROM game_users WHERE score>? OR (score=? AND (created_at<? OR (created_at=? AND id<?)))").bind(fresh.score,fresh.score,user.created_at,user.created_at,user.id).first();
     return json({ok:true,score:fresh.score,rank:Number(rank?.n||0)+1});
   }
   return json({error:"Method not allowed."},405);
