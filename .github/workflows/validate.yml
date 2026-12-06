@@ -1,0 +1,31 @@
+name: Validate site
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check Worker syntax
+        run: |
+          cp src/index.js /tmp/worker.mjs
+          node --check /tmp/worker.mjs
+      - name: Check browser JavaScript syntax
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs');
+          const html = fs.readFileSync('public/index.html', 'utf8');
+          const scripts = [...html.matchAll(/<script(?:\\s[^>]*)?>([\\s\\S]*?)<\\/script>/gi)];
+          if (!scripts.length) throw new Error('No inline script found in public/index.html');
+          fs.writeFileSync('/tmp/site.js', scripts.at(-1)[1]);
+          NODE
+          node --check /tmp/site.js
