@@ -160,7 +160,11 @@ export default {
         return json({ error: "Oyun serverində daxili xəta baş verdi. Bir az sonra yenidən yoxla." }, 500);
       }
     }
-    if (url.pathname === "/api/health") return json({ ok: true, service: "RAMIZVERSE", ai: Boolean(env.AI) });
+    if (url.pathname === "/api/health") {
+      let database = false;
+      try { if (env.DB) { await env.DB.prepare("SELECT 1 AS ok").first(); database = true; } } catch {}
+      return json({ ok: true, service: "RAMIZVERSE", ai: Boolean(env.AI), database });
+    }
     if (url.pathname === "/api/chat") {
       if (request.method !== "POST") return json({ error: "Yalnız POST sorğusu qəbul edilir." }, 405, { allow: "POST" });
       const origin = request.headers.get("origin");
