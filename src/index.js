@@ -147,7 +147,7 @@ export default {
       })).filter(m => m.content.trim());
       if (!messages.length || messages[messages.length - 1].role !== "user") return json({ error: "Son mesaj istifadəçidən olmalıdır." }, 400);
       const instruction = SYSTEMS[mode] + " Şəxsi məlumat, şifrə və gizli açar istəmə. Təhlükəli və yaşa uyğun olmayan istəkləri təhlükəsiz şəkildə yönləndir.";
-      const conversation = messages.map(m => (m.role === "assistant" ? "RAMIZ AI: " : "İSTİFADƏÇİ: ") + m.content).join("\\n\\n");
+      const conversation = messages.map(m => (m.role === "assistant" ? "RAMIZ AI: " : "İSTİFADƏÇİ: ") + m.content).join("\n\n");
       try {
         // Provider priority: Gemini first, then explicitly configured OpenAI, then Cloudflare AI.
         // Paid providers are never called unless their server-side secret is configured.
@@ -164,7 +164,7 @@ export default {
             })
           });
           const data = await upstream.json().catch(() => ({}));
-          const reply = data.output_text || (data.steps || []).filter(s => s.type === "model_output").flatMap(s => s.content || []).filter(c => c.type === "text").map(c => c.text).join("\\n");
+          const reply = data.output_text || (data.steps || []).filter(s => s.type === "model_output").flatMap(s => s.content || []).filter(c => c.type === "text").map(c => c.text).join("\n");
           if (!upstream.ok) {
             const detail = data.error?.message || "Gemini API sorğusu uğursuz oldu.";
             return json({ error: "Gemini API xətası: " + String(detail).slice(0, 220) }, 502);
@@ -184,7 +184,7 @@ export default {
             })
           });
           const data = await upstream.json().catch(() => ({}));
-          const reply = data.output_text || (data.output || []).flatMap(item => item.content || []).filter(c => c.type === "output_text").map(c => c.text).join("\\n");
+          const reply = data.output_text || (data.output || []).flatMap(item => item.content || []).filter(c => c.type === "output_text").map(c => c.text).join("\n");
           if (!upstream.ok) {
             const detail = data.error?.message || "OpenAI API sorğusu uğursuz oldu.";
             return json({ error: "OpenAI API xətası: " + String(detail).slice(0, 220) }, 502);
