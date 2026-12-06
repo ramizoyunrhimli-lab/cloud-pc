@@ -154,9 +154,9 @@ export default {
         if (env.GEMINI_API_KEY) {
           const upstream = await fetch("https://generativelanguage.googleapis.com/v1beta/interactions", {
             method: "POST",
-            headers: { "content-type": "application/json", "x-goog-api-key": env.GEMINI_API_KEY },
+            headers: { "content-type": "application/json", "x-goog-api-key": env.GEMINI_API_KEY, "Api-Revision": "2026-05-20" },
             body: JSON.stringify({
-              model: "gemini-3.8-flash",
+              model: "gemini-4-hydrogen",
               system_instruction: instruction,
               input: conversation,
               store: false,
@@ -170,7 +170,7 @@ export default {
             return json({ error: "Gemini API xətası: " + String(detail).slice(0, 220) }, 502);
           }
           if (!reply) return json({ error: "Gemini boş cavab qaytardı." }, 502);
-          return json({ reply: String(reply), model: "Gemini 3.8 Flash" });
+          return json({ reply: String(reply), model: "Gemini 4 Hydrogen" });
         }
         if (env.OPENAI_API_KEY) {
           const upstream = await fetch("https://api.openai.com/v1/responses", {
