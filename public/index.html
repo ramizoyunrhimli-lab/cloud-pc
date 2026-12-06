@@ -284,7 +284,7 @@ function bugSetStatus(t){$("bugGameStatus").textContent=t}
 function bugDrawBoard(top,me){
  const root=$("bugBoard");root.replaceChildren();
  if(!top.length){root.textContent="Hələ xal toplayan yoxdur. İlk oyunçu sən ola bilərsən!";return}
- top.forEach((p,i)=>{const row=document.createElement("div");row.className="bug-board-row"+(me&&p.username===me.username?" me":"");const rank=document.createElement("strong");rank.textContent="#"+(i+1);const name=document.createElement("span");name.textContent=p.username;const score=document.createElement("span");score.textContent=Number(p.score).toLocaleString("az-AZ")+" xal";row.append(rank,name,score);root.append(row)});
+ top.forEach((p,i)=>{const row=document.createElement("div");row.className="bug-board-row"+(me&&p.username===me.username?" me":"");const rank=document.createElement("strong");rank.textContent="#"+(i+1);const name=document.createElement("span");name.textContent=p.username+(p.is_guest?" · qonaq":"");const score=document.createElement("span");score.textContent=Number(p.score).toLocaleString("az-AZ")+" xal";row.append(rank,name,score);root.append(row)});
 }
 async function bugRefresh(){
  try{const [board,profile]=await Promise.all([bugApi("/api/game/leaderboard"),bugApi("/api/game/me")]);bugUser=profile.user||null;bugDrawBoard(board.top||[],bugUser);$("bugBoardStatus").textContent="Canlı qlobal sıralama · TOP 100";bugRenderAccount();renderProfileAccount()}
