@@ -1,4 +1,5 @@
-const MODEL = "@cf/zai-org/glm-4.7-flash";
+const PRIMARY_MODEL = "@cf/openai/gpt-oss-120b";
+const FALLBACK_MODEL = "@cf/zai-org/glm-4.7-flash";
 const RATE = new Map();
 const SYSTEMS = {
   general: "Sən RAMIZVERSE daxilində çalışan faydalı, dürüst, təhlükəsiz və mehriban köməkçisən. İstifadəçinin dilində cavab ver. Azərbaycan dilində sadə və aydın yaz.",
@@ -149,58 +150,32 @@ export default {
       const instruction = SYSTEMS[mode] + " Şəxsi məlumat, şifrə və gizli açar istəmə. Təhlükəli və yaşa uyğun olmayan istəkləri təhlükəsiz şəkildə yönləndir.";
       const conversation = messages.map(m => (m.role === "assistant" ? "RAMIZ AI: " : "İSTİFADƏÇİ: ") + m.content).join("\n\n");
       try {
-        // Provider priority: OpenAI GPT first, then Gemini, then Cloudflare AI.
-        // Paid providers are never called unless their server-side secret is configured.
-        if (env.OPENAI_API_KEY) {
-          const upstream = await fetch("https://api.openai.com/v1/responses", {
-            method: "POST",
-            headers: { "content-type": "application/json", "authorization": "Bearer " + env.OPENAI_API_KEY },
-            body: JSON.stringify({
-              model: "gpt-6.2-astra",
-              instructions: instruction,
-              input: messages.map(m => ({ role: m.role, content: m.content })),
-              max_output_tokens: 900
-            })
-          });
-          const data = await upstream.json().catch(() => ({}));
-          const reply = data.output_text || (data.output || []).flatMap(item => item.content || []).filter(c => c.type === "output_text").map(c => c.text).join("\n");
-          if (!upstream.ok) {
-            const detail = data.error?.message || "OpenAI API sorğusu uğursuz oldu.";
-            return json({ error: "OpenAI API xətası: " + String(detail).slice(0, 220) }, 502);
-          }
-          if (!reply) return json({ error: "OpenAI boş cavab qaytardı." }, 502);
-          return json({ reply: String(reply), model: "OpenAI GPT" });
-        }
-        if (env.GEMINI_API_KEY) {
-          const upstream = await fetch("https://generativelanguage.googleapis.com/v1beta/interactions", {
-            method: "POST",
-            headers: { "content-type": "application/json", "x-goog-api-key": env.GEMINI_API_KEY, "Api-Revision": "2026-05-20" },
-            body: JSON.stringify({
-              model: "gemini-4-hydrogen",
-              system_instruction: instruction,
-              input: conversation,
-              store: false,
-              generation_config: { max_output_tokens: 900 }
-            })
-          });
-          const data = await upstream.json().catch(() => ({}));
-          const reply = data.output_text || (data.steps || []).filter(s => s.type === "model_output").flatMap(s => s.content || []).filter(c => c.type === "text").map(c => c.text).join("\n");
-          if (!upstream.ok) {
-            const detail = data.error?.message || "Gemini API sorğusu uğursuz oldu.";
-            return json({ error: "Gemini API xətası: " + String(detail).slice(0, 220) }, 502);
-          }
-          if (!reply) return json({ error: "Gemini boş cavab qaytardı." }, 502);
-          return json({ reply: String(reply), model: "Gemini 4 Hydrogen" });
-        }
-        if (!env.AI) return json({ error: "AI üçün Gemini API açarı əlavə edilməyib və Cloudflare AI aktiv deyil." }, 503);
-        const result = await env.AI.run(MODEL, {
+        // Open-weight model hosted by Cloudflare Workers AI; GLM is the fallback.
+        if (!env.AI) return json({ error: "Cloudflare Workers AI binding (AI) qoşulmayıb." }, 503);
+        const options = {
           messages: [{ role: "system", content: instruction }, ...messages],
           max_tokens: 900,
           temperature: 0.65
-        });
-        const reply = result?.response || result?.result || result?.choices?.[0]?.message?.content || "";
-        if (!reply) return json({ error: "Model boş cavab qaytardı. Bir az sonra yenidən yoxla." }, 502);
-        return json({ reply: String(reply), model: "GLM-4.7 Flash (Cloudflare)" });
+        };
+        let primaryFailure = "";
+        try {
+          const result = await env.AI.run(PRIMARY_MODEL, options);
+          const reply = result?.response || result?.result || result?.choices?.[0]?.message?.content || "";
+          if (reply) return json({ reply: String(reply), model: "OpenAI gpt-oss-120b (Cloudflare Workers AI)" });
+          primaryFailure = "model boş cavab qaytardı";
+        } catch (error) {
+          primaryFailure = String(error?.message || "naməlum xəta").slice(0, 140);
+        }
+        try {
+          const result = await env.AI.run(FALLBACK_MODEL, options);
+          const reply = result?.response || result?.result || result?.choices?.[0]?.message?.content || "";
+          if (!reply) throw new Error("boş cavab");
+          return json({ reply: String(reply), model: "GLM-4.7 Flash (ehtiyat model)" });
+        } catch (error) {
+          return json({
+            error: "GPT-OSS və ehtiyat GLM modeli cavab vermədi. GPT-OSS: " + primaryFailure + "; GLM: " + String(error?.message || "naməlum xəta").slice(0, 140)
+          }, 502);
+        }
       } catch (error) {
         return json({ error: "AI xidməti xətası: " + String(error?.message || "naməlum xəta").slice(0, 180) }, 502);
       }
