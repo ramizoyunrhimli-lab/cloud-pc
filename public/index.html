@@ -18,6 +18,8 @@
 .bug-arena-hint{color:#e5c99b;font-size:13px;text-align:center;padding:15px}.bug-target{position:absolute;width:122px;height:122px;padding:0;border:3px solid #f2c16a;border-radius:18px;overflow:hidden;cursor:crosshair;box-shadow:0 8px 24px #0009;transition:left .12s,top .12s;touch-action:manipulation;background:#171717}.bug-target img{width:100%;height:100%;object-fit:cover;display:block}.bug-game-actions{align-items:center;margin-top:12px}.bug-photo-credit{margin-top:10px}.bug-photo-credit a{color:#d8b777}
 .bug-side{display:grid;gap:12px;align-content:start}.bug-account,.bug-leaderboard{padding:14px;background:#0d1524}.bug-account input{width:100%;margin:5px 0 10px;background:#0b1322;color:white;border:1px solid #34445f;border-radius:10px;padding:11px}.bug-account .actions{gap:7px}.bug-board-list{max-height:260px;overflow:auto;margin-top:8px}.bug-board-row{display:grid;grid-template-columns:30px 1fr auto;gap:8px;align-items:center;padding:8px 5px;border-bottom:1px solid #ffffff12;font-size:12px}.bug-board-row strong{color:#f4ca7c}.bug-board-row.me{background:#6c552c33;border-radius:8px}.bug-board-row span:last-child{font-variant-numeric:tabular-nums;color:#f4ca7c}.bug-game-card [hidden]{display:none!important}
 @media(max-width:800px){.bug-game-layout{grid-template-columns:1fr}.bug-game-head{flex-wrap:wrap}.bug-arena{height:260px}.bug-target{width:100px;height:100px}}
+
+.music-card{margin-top:18px;border:1px solid #53e0d055;background:radial-gradient(ellipse at 90% 0%,#53e0d018,transparent 45%),linear-gradient(145deg,#151e33,#101728)}.music-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:9px;align-items:end}.music-card audio{width:100%;margin-top:14px;accent-color:#8b7cff}.music-status{font-size:11px;color:var(--muted);margin-top:8px}@media(max-width:600px){.music-row{grid-template-columns:1fr}}
 </style></head>
 <body>
 <div class="app">
@@ -40,6 +42,8 @@
 <div class="content">
 <section class="page active" id="page-home">
 <div class="hero"><div class="hero-copy"><span class="pill"><i class="dot"></i> SƏNİN RƏQƏMSAL KainATIN</span><h1>Adi dünyadan<br><span class="grad">bir addım o tərəfə.</span></h1><p>Öyrən, yarat, oyna və kəşf et. Süni intellektdən gündəlik alətlərə qədər hər şey bir məkanda.</p><div class="actions"><button class="btn primary" data-goto="ai">AI Studio-ya keç ↗</button><button class="btn" data-goto="games">Oyunlara bax</button></div></div><div class="hero-art"></div></div>
+<div class="card music-card"><div class="cardhead"><div><div class="eyebrow">RAMIZVERSE MUSIC</div><h3 style="font:700 21px 'Space Grotesk';margin:5px 0">Öz musiqini aç 🎧</h3><p class="tiny muted">Audio faylının linkini yapışdır və dinlə.</p></div><span class="pill">MP3 · WAV · OGG</span></div><div class="music-row"><div class="field"><label for="musicUrl">MUSİQİ LİNKİ</label><input id="musicUrl" type="url" placeholder="https://example.com/music.mp3" autocomplete="url"></div><button class="btn primary" id="musicLoad" type="button">▶ Çal</button></div><audio id="musicAudio" controls preload="none"></audio><div class="music-status" id="musicStatus" aria-live="polite">Birbaşa audio fayl linki daxil et. YouTube səhifə linkləri burada işləməyə bilər.</div></div>
+
 <div class="section"><div class="sectionhead"><div><div class="eyebrow">SƏNİN ÜÇÜN HAZIRLANIB</div><h2>Kainatı kəşf et</h2><p>Bir toxunuşla istədiyin bölməyə keç.</p></div><span class="tiny muted" id="today"></span></div>
 <div class="grid g3">
 <button class="tile" data-goto="ai"><span class="tileicon">✧</span><span><h3>AI Studio</h3><p>Sual ver, mətn yarat, kodu anla və dərsə hazırlaş.</p></span></button>
@@ -347,6 +351,12 @@ $("accountLogin").addEventListener("click",()=>accountAuth("login"));
 $("accountLogout").addEventListener("click",async()=>{try{await bugApi("/api/game/logout",{});}catch(e){}bugUser=null;await bugRefresh();$("accountMessage").textContent="Hesabdan çıxıldı.";});
 
 
+
+const musicUrlInput=$("musicUrl"),musicAudio=$("musicAudio"),musicStatus=$("musicStatus");
+try{musicUrlInput.value=localStorage.getItem("rvMusicUrl")||""}catch{}
+$("musicLoad").addEventListener("click",async()=>{const raw=musicUrlInput.value.trim();if(!raw){toast("Əvvəl musiqi linkini yapışdır.");return}let url;try{url=new URL(raw);if(!["http:","https:"].includes(url.protocol))throw Error()}catch{musicStatus.textContent="Düzgün http:// və ya https:// linki daxil et.";return}musicAudio.pause();musicAudio.src=url.href;musicAudio.load();musicStatus.textContent="Musiqi yüklənir...";try{await musicAudio.play();musicStatus.textContent="İndi çalır. Səs səviyyəsini aşağıdakı paneldən dəyişə bilərsən.";try{localStorage.setItem("rvMusicUrl",url.href)}catch{}}catch(e){musicStatus.textContent="Bu linkdən audio oxunmadı. Birbaşa MP3, WAV və ya OGG fayl linkini yoxla.";toast("Musiqi linki açıla bilmədi.")}});
+musicAudio.addEventListener("error",()=>{musicStatus.textContent="Audio faylı açıla bilmədi. Linki və faylın paylaşım icazəsini yoxla."});
+musicAudio.addEventListener("playing",()=>{musicStatus.textContent="İndi çalır."});musicAudio.addEventListener("pause",()=>{if(musicAudio.currentTime>0&&!musicAudio.ended)musicStatus.textContent="Dayandırılıb."});
 aiCount=Number(localStorage.getItem("rvAiCount")||0);function updateStats(){$("statGames").textContent=localStorage.getItem("rvGames")||"0";$("statQuiz").textContent=localStorage.getItem("rvQuiz")||"0";$("statAI").textContent=aiCount}
 updateStats();
 </script></body></html>
