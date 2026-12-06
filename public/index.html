@@ -36,7 +36,7 @@
 <div class="sidebottom"><div class="navlabel">SƏNİN MƏKANIN</div><div class="profilemini"><div class="avatar">R</div><div><strong style="font-size:12px">Qonaq istifadəçi</strong><div class="tiny muted">Kainata xoş gəldin</div></div></div></div>
 </aside>
 <main class="main">
-<header class="topbar"><div class="crumb" id="crumb">RAMIZVERSE <span>/ Ana səhifə</span></div><div class="topactions"><span class="pill"><i class="dot"></i> Sistem aktivdir</span><button class="iconbtn" id="themeBtn" title="Görünüş">◐</button><button class="btn primary" data-goto="ai">AI ilə danış ↗</button></div></header>
+<header class="topbar"><div class="crumb" id="crumb">RAMIZVERSE <span>/ Ana səhifə</span></div><div class="topactions"><span class="pill" id="systemStatus" aria-live="polite"><i class="dot"></i> Sistem yoxlanılır...</span><button class="btn primary" data-goto="ai">AI ilə danış ↗</button></div></header>
 <div class="content">
 <section class="page active" id="page-home">
 <div class="hero"><div class="hero-copy"><span class="pill"><i class="dot"></i> SƏNİN RƏQƏMSAL KainATIN</span><h1>Adi dünyadan<br><span class="grad">bir addım o tərəfə.</span></h1><p>Öyrən, yarat, oyna və kəşf et. Süni intellektdən gündəlik alətlərə qədər hər şey bir məkanda.</p><div class="actions"><button class="btn primary" data-goto="ai">AI Studio-ya keç ↗</button><button class="btn" data-goto="games">Oyunlara bax</button></div></div><div class="hero-art"></div></div>
@@ -204,7 +204,21 @@ $("makeMeme").addEventListener("click",()=>{$("memeOutput").textContent=memeLine
 const pageNames={home:"Ana səhifə",ai:"AI Studio",games:"Game Zone",tools:"Ağıllı alətlər",discover:"Kəşf et",profile:"Mənim məkanım",memes:"Meme Radar"};
 function go(page){if(!pageNames[page])return;document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id==="page-"+page));document.querySelectorAll(".nav [data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===page));$("crumb").innerHTML="RAMIZVERSE <span>/ "+pageNames[page]+"</span>";window.scrollTo({top:0,behavior:"smooth"});if(page==="profile")updateStats()}
 document.querySelectorAll("[data-page]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.page)));document.querySelectorAll("[data-goto]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.goto)));
-$("themeBtn").addEventListener("click",()=>toast("Yeni görünüş seçimləri tezliklə əlavə ediləcək."));
+async function checkSystemStatus(){
+ const el=$("systemStatus");
+ try{
+  const r=await fetch("/api/health",{cache:"no-store"}),d=await r.json();
+  if(!r.ok||!d.ok)throw new Error("health check failed");
+  const dot=document.createElement("i");dot.className="dot";
+  const problems=[];if(!d.ai)problems.push("AI");if(!d.database)problems.push("D1");
+  if(problems.length){dot.style.background="#f27a9d";el.replaceChildren(dot,document.createTextNode(" Problem: "+problems.join(" / ")));}
+  else el.replaceChildren(dot,document.createTextNode(" Sistem aktivdir"));
+ }catch{
+  const dot=document.createElement("i");dot.className="dot";dot.style.background="#f27a9d";
+  el.replaceChildren(dot,document.createTextNode(" Server əlçatan deyil"));
+ }
+}
+checkSystemStatus();
 const weatherCodes={0:["Açıq hava","☀️"],1:["Əsasən açıq","🌤️"],2:["Qismən buludlu","⛅"],3:["Buludlu","☁️"],45:["Dumanlı","🌫️"],48:["Dumanlı","🌫️"],51:["Yüngül çiskin","🌦️"],53:["Çiskin","🌦️"],55:["Güclü çiskin","🌧️"],61:["Yüngül yağış","🌦️"],63:["Yağış","🌧️"],65:["Güclü yağış","🌧️"],71:["Yüngül qar","🌨️"],73:["Qar","❄️"],75:["Güclü qar","❄️"],80:["Yağış keçidləri","🌦️"],81:["Yağış","🌧️"],82:["Güclü yağış","⛈️"],95:["Şimşəkli hava","⛈️"],96:["Dolu ehtimalı","⛈️"],99:["Güclü şimşək","⛈️"]};
 async function loadWeather(lat,lon,name){$("weatherDesc").textContent="Yüklənir...";try{const r=await fetch("https://api.open-meteo.com/v1/forecast?latitude="+lat+"&longitude="+lon+"&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m&timezone=auto");if(!r.ok)throw Error();const c=(await r.json()).current,d=weatherCodes[c.weather_code]||["Hava məlumatı","🌤️"];$("weatherCity").textContent=name;$("temperature").textContent=Math.round(c.temperature_2m)+"°";$("weatherDesc").textContent=d[0];$("weatherIcon").textContent=d[1];$("feels").textContent="Hiss: "+Math.round(c.apparent_temperature)+"°";$("wind").textContent="Külək: "+Math.round(c.wind_speed_10m)+" km/s"}catch(e){$("weatherDesc").textContent="Hava məlumatı hazırda əlçatan deyil."}}
 async function searchCity(name){if(!name.trim())return;try{const r=await fetch("https://geocoding-api.open-meteo.com/v1/search?name="+encodeURIComponent(name)+"&count=1&language=az&format=json");const d=await r.json();if(!d.results?.length)throw Error("Şəhər tapılmadı");const x=d.results[0];await loadWeather(x.latitude,x.longitude,[x.name,x.country].filter(Boolean).join(", "))}catch(e){toast(e.message)}}
