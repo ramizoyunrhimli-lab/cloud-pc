@@ -8,7 +8,8 @@ RAMIZVERSE is an Azerbaijani-language web hub served by a Cloudflare Worker. The
 - Text chat through Cloudflare Workers AI
 - Image analysis through Qwen Vision (JPG, PNG, WEBP; limited upload size)
 - Game Zone: reaction test, memory game, quiz, number guessing, and Duktur Böcəyi
-- Game accounts and a global TOP 100 leaderboard stored in Cloudflare D1
+- Duktur Böcəyi supports quick guest play with a player name; account registration/login is in “Mənim məkanım”
+- Global TOP 100 leaderboard stored in Cloudflare D1
 - Meme Radar with local meme tools and a public Reddit trend feed
 - Calculator, discount calculator, unit conversion, text tools, and focus timer
 - Weather via Open-Meteo
@@ -48,7 +49,7 @@ From the repository root:
 npx wrangler deploy
 ```
 
-The Worker needs the `AI` binding and the `DB` D1 binding declared in `wrangler.toml`. Apply the SQL in `migrations/0001_game_accounts.sql` to the configured D1 database if the tables do not already exist.
+The Worker needs the `AI` binding and the `DB` D1 binding declared in `wrangler.toml`. Apply the migrations in order to the configured D1 database. For an existing database, apply `migrations/0002_guest_players.sql` once to add guest-player fields before deploying the new Worker.
 
 GitHub Actions runs JavaScript syntax checks for the Worker and the browser application on pushes to `main` and pull requests.
 
