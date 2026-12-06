@@ -123,7 +123,14 @@ async function gameApi(request, env, url) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
-    if (url.pathname.startsWith("/api/game/")) return gameApi(request, env, url);
+    if (url.pathname.startsWith("/api/game/")) {
+      try {
+        return await gameApi(request, env, url);
+      } catch (error) {
+        console.error("RAMIZVERSE_GAME_API_ERROR", error?.stack || error);
+        return json({ error: "Oyun serverində daxili xəta baş verdi. Bir az sonra yenidən yoxla." }, 500);
+      }
+    }
     if (url.pathname === "/api/health") return json({ ok: true, service: "RAMIZVERSE", ai: Boolean(env.AI) });
     if (url.pathname === "/api/chat") {
       if (request.method !== "POST") return json({ error: "Yalnız POST sorğusu qəbul edilir." }, 405, { allow: "POST" });
