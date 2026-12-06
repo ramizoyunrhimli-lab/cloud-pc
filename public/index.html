@@ -112,19 +112,18 @@
 <div class="bug-game-head"><div><div class="eyebrow">RAMIZVERSE ORIGINAL • REAL PHOTO CHALLENGE</div><h2>🪳 Duktur Böcəyi: Survival</h2><p class="tiny muted">30 saniyədə qaçan böcəyi tut, hər toxunuşa 10 xal qazan. Rekordunu qlobal TOP 100-ə yazdır.</p></div><div class="bug-scorebox"><span class="tiny muted">SƏNİN XALIN</span><strong id="bugScore">0</strong><span id="bugTime">30 saniyə</span></div></div>
 <div class="bug-game-layout">
 <div>
-<div class="bug-arena" id="bugArena"><div class="bug-arena-hint" id="bugArenaHint">Oyuna başlamaq üçün hesabına daxil ol</div><button class="bug-target" id="bugTarget" type="button" aria-label="Hamam böcəyini tut" hidden><img id="bugTargetImg" src="https://commons.wikimedia.org/wiki/Special:FilePath/Common_cockroach.jpg?width=500" alt="Həqiqi hamam böcəyi fotosu"></button></div>
-<div class="actions bug-game-actions"><button class="btn primary" id="bugStart" disabled>30 saniyəlik oyuna başla</button><span class="tiny muted" id="bugGameStatus">Əvvəl hesab yarat və ya daxil ol.</span></div>
+<div class="bug-arena" id="bugArena"><div class="bug-arena-hint" id="bugArenaHint">Oyunçu adını yaz və başla</div><button class="bug-target" id="bugTarget" type="button" aria-label="Hamam böcəyini tut" hidden><img id="bugTargetImg" src="https://commons.wikimedia.org/wiki/Special:FilePath/Common_cockroach.jpg?width=500" alt="Həqiqi hamam böcəyi fotosu"></button></div>
+<div class="actions bug-game-actions"><button class="btn primary" id="bugStart" disabled>30 saniyəlik oyuna başla</button><span class="tiny muted" id="bugGameStatus">Əvvəl oyunçu adını seç.</span></div>
 <div class="bug-photo-credit tiny muted">Həqiqi foto: Wikimedia Commons · CC0 — <a href="https://commons.wikimedia.org/wiki/File:Common_cockroach.jpg" target="_blank" rel="noopener">foto mənbəyi</a> · <a href="https://commons.wikimedia.org/wiki/File:Top_view_of_a_cockroach.jpg" target="_blank" rel="noopener">alternativ foto</a></div>
 </div>
 <div class="bug-side">
 <div class="bug-account card">
-<div class="cardhead"><h3>👤 Oyunçu hesabı</h3><span class="tiny muted" id="bugAccountState">Qonaq</span></div>
-<div id="bugAuthForms">
-<label class="tiny muted" for="bugUsername">Oyun adı (3–16 simvol)</label><input id="bugUsername" maxlength="16" autocomplete="username" placeholder="Məsələn: RamizPlayer">
-<label class="tiny muted" for="bugPassword">Şifrə (ən azı 10 simvol)</label><input id="bugPassword" type="password" maxlength="128" autocomplete="current-password" placeholder="Şifrən">
-<div class="actions"><button class="btn primary" id="bugLogin">Daxil ol</button><button class="btn" id="bugRegister">Hesab yarat</button></div>
-<p class="tiny muted">E-poçt və real ad istəmirik. Yalnız oyun adı və şifrə saxlanılır. Şifrən unikal olsun, başqa hesablarında istifadə etdiyin şifrəni yazma.</p></div>
-<div id="bugSignedIn" hidden><strong id="bugSignedName"></strong><p class="tiny muted" id="bugMyRank">Reytinq yüklənir...</p><button class="btn" id="bugLogout">Hesabdan çıx</button></div>
+<div class="cardhead"><h3>🎮 Oyunçu adı</h3><span class="tiny muted" id="bugAccountState">Ad seçilməyib</span></div>
+<div id="bugGuestForm">
+<label class="tiny muted" for="bugGuestName">Oyunda görünəcək ad (3–16 simvol)</label><input id="bugGuestName" maxlength="16" autocomplete="nickname" placeholder="Məsələn: RamizPlayer">
+<button class="btn primary" id="bugGuestPlay" type="button">Adımla oyna</button>
+<p class="tiny muted">Qeydiyyat və şifrə lazım deyil. Sadəcə adını yaz və oyna.</p></div>
+<div id="bugPlayerInfo" hidden><strong id="bugPlayerName"></strong><p class="tiny muted" id="bugMyRank">Reytinq yüklənir...</p><button class="btn" id="bugGuestChange" type="button">Oyunçu adını dəyiş</button></div>
 </div>
 <div class="bug-leaderboard card"><div class="cardhead"><h3>🌍 Qlobal TOP 100</h3><button class="btn small" id="bugRefresh">Yenilə</button></div><div class="tiny muted" id="bugBoardStatus">Qlobal reytinq üçün hesab bazası qoşulmalıdır.</div><div class="bug-board-list" id="bugBoard"><div class="tiny muted">Hələ nəticə yoxdur.</div></div></div>
 </div></div></div>
@@ -143,7 +142,19 @@
 <div class="card pane" id="pane-text"><div class="grid g2"><div class="field"><label>MƏTNİN</label><textarea id="textInput" rows="5" placeholder="Mətni bura yaz..."></textarea><div class="tiny muted" id="textStats">0 söz · 0 simvol</div></div><div><div class="grid g2"><button class="btn" id="upperBtn">BÖYÜK HƏRF</button><button class="btn" id="lowerBtn">kiçik hərf</button><button class="btn" id="copyText">Kopyala</button><button class="btn" id="clearText">Təmizlə</button></div><p class="tiny muted" style="margin-top:14px">Mətn yalnız brauzerində işlənir.</p></div></div></div>
 </section>
 <section class="page" id="page-discover"><div class="sectionhead"><div><div class="eyebrow">THE UNIVERSE IS YOURS</div><h2>Kəşf guşəsi</h2><p>Elm, kosmos, texnologiya və ilham.</p></div><button class="btn" id="discoverFact">Başqa fakt ↻</button></div><div class="grid g2"><div class="card"><div class="eyebrow">KOSMOS</div><div class="fact" id="discoverText">Kosmosda səslər adi şəkildə yayılmır, çünki səsin yayılması üçün mühit lazımdır.</div><p class="tiny muted">Günün maraqlı məlumatı</p></div><div class="card"><div class="eyebrow">FAYDALI KEÇİDLƏR</div><div class="linklist"><a href="https://www.wikipedia.org/" target="_blank" rel="noopener">📚 Wikipedia — bilik ensiklopediyası ↗</a><a href="https://www.khanacademy.org/" target="_blank" rel="noopener">🎓 Khan Academy — öyrən ↗</a><a href="https://www.openstreetmap.org/" target="_blank" rel="noopener">🗺️ OpenStreetMap — dünyanı gəz ↗</a><a href="https://www.nasa.gov/" target="_blank" rel="noopener">🚀 NASA — kosmosu araşdır ↗</a></div></div></div><div class="section"><div class="card"><div class="eyebrow">GÜNÜN TAPŞIRIĞI</div><div class="fact" id="goalText">Bu gün yeni bir şey öyrən və onu bir nəfərə izah et.</div><button class="btn mint" id="doneGoal">Tamamladım ✓</button><span class="tiny muted" id="goalStatus" style="margin-left:10px">Kiçik addımlar böyük nəticə yaradır.</span></div></div></section>
-<section class="page" id="page-profile"><div class="sectionhead"><div><div class="eyebrow">YOUR PERSONAL SPACE</div><h2>Mənim məkanım</h2><p>İrəliləyişini gör və özünə yeni hədəflər qoy.</p></div></div><div class="profilehero"><div class="bigavatar">R</div><div><h2 style="margin:0">Kainat səyyahı</h2><p class="tiny muted" style="margin:3px 0">Qonaq profil · Məlumatlar bu brauzerdə saxlanır.</p></div></div><div class="grid g3 section"><div class="quickstat"><span class="muted">Oynanmış oyunlar</span><strong id="statGames">0</strong></div><div class="quickstat"><span class="muted">Viktorina xalları</span><strong id="statQuiz">0</strong></div><div class="quickstat"><span class="muted">AI mesajları</span><strong id="statAI">0</strong></div></div><div class="section"><div class="sectionhead"><div><div class="eyebrow">NİŞANLAR</div><h2>Sənin nailiyyətlərin</h2></div></div><div class="badgegrid"><div class="badgeitem"><span>🚀</span><strong class="tiny">İlk addım</strong><div class="tiny muted">Sayta xoş gəldin</div></div><div class="badgeitem"><span>🧠</span><strong class="tiny">Düşünən beyin</strong><div class="tiny muted">Viktorinaya qatıl</div></div><div class="badgeitem"><span>⚡</span><strong class="tiny">Sürətli refleks</strong><div class="tiny muted">Reaksiya testi oyna</div></div></div></div><div class="section"><div class="card"><h3>Qeyd</h3><p class="tiny muted">Hesab yaratmaq tələb olunmur. Oyun nəticələri və bəzi seçimlər bu cihazın brauzerində saxlanır. Brauzer məlumatlarını təmizləsən, bu göstəricilər sıfırlana bilər.</p></div></div></section>
+<section class="page" id="page-profile"><div class="sectionhead"><div><div class="eyebrow">YOUR PERSONAL SPACE</div><h2>Mənim məkanım</h2><p>İrəliləyişini gör və özünə yeni hədəflər qoy.</p></div></div><div class="profilehero"><div class="bigavatar">R</div><div><h2 style="margin:0">Kainat səyyahı</h2><p class="tiny muted" style="margin:3px 0">RAMIZVERSE hesabın və oyunçu profilin.</p></div></div><div class="section"><div class="card">
+<div class="cardhead"><h3>👤 RAMIZVERSE hesabı</h3><span class="tiny muted" id="accountStatus">Qonaq</span></div>
+<div id="accountAuthForms">
+<p class="tiny muted">Hesab yaratmaq və ya mövcud hesabına daxil olmaq burada mümkündür. Bu, oyunçu adından ayrıdır.</p>
+<div class="grid g2">
+<div class="field"><label for="accountUsername">İSTİFADƏÇİ ADI</label><input id="accountUsername" maxlength="16" autocomplete="username" placeholder="3–16 simvol"></div>
+<div class="field"><label for="accountPassword">ŞİFRƏ</label><input id="accountPassword" type="password" maxlength="128" autocomplete="current-password" placeholder="Ən azı 10 simvol"></div>
+</div>
+<div class="actions"><button class="btn primary" id="accountLogin" type="button">Daxil ol</button><button class="btn" id="accountRegister" type="button">Hesab yarat</button></div>
+</div>
+<div id="accountSignedIn" hidden><strong id="accountSignedName"></strong><p class="tiny muted">Hesabına daxil olmusan.</p><button class="btn" id="accountLogout" type="button">Hesabdan çıx</button></div>
+<p class="tiny muted" id="accountMessage" aria-live="polite"></p>
+</div></div><div class="grid g3 section"><div class="quickstat"><span class="muted">Oynanmış oyunlar</span><strong id="statGames">0</strong></div><div class="quickstat"><span class="muted">Viktorina xalları</span><strong id="statQuiz">0</strong></div><div class="quickstat"><span class="muted">AI mesajları</span><strong id="statAI">0</strong></div></div><div class="section"><div class="sectionhead"><div><div class="eyebrow">NİŞANLAR</div><h2>Sənin nailiyyətlərin</h2></div></div><div class="badgegrid"><div class="badgeitem"><span>🚀</span><strong class="tiny">İlk addım</strong><div class="tiny muted">Sayta xoş gəldin</div></div><div class="badgeitem"><span>🧠</span><strong class="tiny">Düşünən beyin</strong><div class="tiny muted">Viktorinaya qatıl</div></div><div class="badgeitem"><span>⚡</span><strong class="tiny">Sürətli refleks</strong><div class="tiny muted">Reaksiya testi oyna</div></div></div></div><div class="section"><div class="card"><h3>Qeyd</h3><p class="tiny muted">Hesab yaratmaq tələb olunmur. Oyun nəticələri və bəzi seçimlər bu cihazın brauzerində saxlanır. Brauzer məlumatlarını təmizləsən, bu göstəricilər sıfırlana bilər.</p></div></div></section>
 <footer class="footer">© <span id="year"></span> RAMIZVERSE · Sənin rəqəmsal kainatın. <span style="float:right">Made to explore ✦</span></footer>
 </div></main></div><div class="toast" id="toast"></div>
 <script>
@@ -276,22 +287,28 @@ function bugDrawBoard(top,me){
  top.forEach((p,i)=>{const row=document.createElement("div");row.className="bug-board-row"+(me&&p.username===me.username?" me":"");const rank=document.createElement("strong");rank.textContent="#"+(i+1);const name=document.createElement("span");name.textContent=p.username;const score=document.createElement("span");score.textContent=Number(p.score).toLocaleString("az-AZ")+" xal";row.append(rank,name,score);root.append(row)});
 }
 async function bugRefresh(){
- try{const [board,profile]=await Promise.all([bugApi("/api/game/leaderboard"),bugApi("/api/game/me")]);bugUser=profile.user||null;bugDrawBoard(board.top||[],bugUser);$("bugBoardStatus").textContent="Canlı qlobal sıralama · TOP 100";bugRenderAccount();if(bugUser)$("bugMyRank").textContent="Sənin yerin: #"+bugUser.rank+" · Rekord: "+bugUser.score+" xal"}
- catch(e){$("bugBoardStatus").textContent=e.message;$("bugBoard").textContent="D1 hesab bazası qurulandan sonra qlobal siyahı açılacaq."}
+ try{const [board,profile]=await Promise.all([bugApi("/api/game/leaderboard"),bugApi("/api/game/me")]);bugUser=profile.user||null;bugDrawBoard(board.top||[],bugUser);$("bugBoardStatus").textContent="Canlı qlobal sıralama · TOP 100";bugRenderAccount();renderProfileAccount()}
+ catch(e){$("bugBoardStatus").textContent=e.message;$("bugBoard").textContent="D1 bazası əlçatan deyil. Server vəziyyətini yoxlamaq lazımdır."}
 }
 function bugRenderAccount(){
- $("bugAuthForms").hidden=!!bugUser;$("bugSignedIn").hidden=!bugUser;$("bugAccountState").textContent=bugUser?"Daxil olub":"Qonaq";
- if(bugUser){$("bugSignedName").textContent=bugUser.username;$("bugMyRank").textContent="Sənin yerin: #"+(bugUser.rank||"—")+" · Rekord: "+bugUser.score+" xal";$("bugStart").disabled=false;$("bugArenaHint").textContent="Başlamaq üçün düyməyə bas."}
- else{$("bugStart").disabled=true;$("bugArenaHint").textContent="Oyuna başlamaq üçün hesabına daxil ol."}
+ const hasPlayer=!!bugUser;
+ $("bugGuestForm").hidden=hasPlayer;$("bugPlayerInfo").hidden=!hasPlayer;
+ $("bugAccountState").textContent=!bugUser?"Ad seçilməyib":bugUser.is_guest?"Qonaq oyunçu":"Hesab oyunçusu";
+ if(bugUser){$("bugPlayerName").textContent=bugUser.username;$("bugMyRank").textContent="Sənin yerin: #"+(bugUser.rank||"—")+" · Rekord: "+bugUser.score+" xal";$("bugStart").disabled=false;$("bugArenaHint").textContent="Başlamaq üçün düyməyə bas."}
+ else{$("bugStart").disabled=true;$("bugArenaHint").textContent="Oyunçu adını yaz və başla."}
 }
-async function bugAuth(mode){
- const username=$("bugUsername").value.trim(),password=$("bugPassword").value;
- try{const d=await bugApi("/api/game/"+mode,{username,password});bugUser=d.user;bugUser.rank=d.rank;$("bugPassword").value="";bugRenderAccount();bugSetStatus("Xoş gəldin, "+bugUser.username+"!");await bugRefresh();toast(mode==="register"?"Hesab yaradıldı!":"Daxil oldun!")}
+async function bugCreateGuest(){
+ const username=$("bugGuestName").value.trim();
+ try{const d=await bugApi("/api/game/guest",{username});bugUser=d.user;bugRenderAccount();bugSetStatus("Xoş gəldin, "+bugUser.username+"!");await bugRefresh();toast("Oyunçu adı hazırdır!")}
  catch(e){toast(e.message);bugSetStatus(e.message)}
 }
-$("bugRegister").addEventListener("click",()=>bugAuth("register"));
-$("bugLogin").addEventListener("click",()=>bugAuth("login"));
-$("bugLogout").addEventListener("click",async()=>{if(bugClock){clearInterval(bugClock);bugClock=null}bugRound=false;$("bugTarget").hidden=true;$("bugArenaHint").hidden=false;try{await bugApi("/api/game/logout",{});}catch{}bugUser=null;bugRenderAccount();bugSetStatus("Hesabdan çıxıldı.");bugRefresh()});
+$("bugGuestPlay").addEventListener("click",bugCreateGuest);
+$("bugGuestName").addEventListener("keydown",e=>{if(e.key==="Enter")bugCreateGuest()});
+$("bugGuestChange").addEventListener("click",async()=>{
+ if(bugRound)return;
+ try{await bugApi("/api/game/logout",{});}catch{}
+ bugUser=null;bugRenderAccount();$("bugGuestName").value="";bugSetStatus("Yeni oyunçu adını yaz.");bugRefresh();
+});
 $("bugRefresh").addEventListener("click",bugRefresh);
 function bugMoveTarget(){
  const arena=$("bugArena"),target=$("bugTarget"),maxX=Math.max(0,arena.clientWidth-target.offsetWidth-12),maxY=Math.max(0,arena.clientHeight-target.offsetHeight-12);
@@ -314,6 +331,21 @@ $("bugStart").addEventListener("click",async()=>{
  bugClock=setInterval(()=>{bugSeconds--;$("bugTime").textContent=bugSeconds+" saniyə";if(bugSeconds<=0)bugEndRound()},1000);
 });
 bugRefresh();
+function renderProfileAccount(){
+ const signed=!!bugUser&&!bugUser.is_guest;
+ $("accountAuthForms").hidden=signed;$("accountSignedIn").hidden=!signed;
+ $("accountStatus").textContent=signed?"Daxil olub":bugUser?"Qonaq oyunçu":"Hesab yoxdur";
+ $("accountSignedName").textContent=signed?bugUser.username:"";
+}
+async function accountAuth(mode){
+ const username=$("accountUsername").value.trim(),password=$("accountPassword").value;
+ try{const d=await bugApi("/api/game/"+mode,{username,password});$("accountPassword").value="";await bugRefresh();$("accountMessage").textContent=mode==="register"?"Hesab yaradıldı.":"Hesaba daxil oldun.";toast(mode==="register"?"Hesab yaradıldı!":"Daxil oldun!")}
+ catch(e){$("accountMessage").textContent=e.message;toast(e.message)}
+}
+$("accountRegister").addEventListener("click",()=>accountAuth("register"));
+$("accountLogin").addEventListener("click",()=>accountAuth("login"));
+$("accountLogout").addEventListener("click",async()=>{try{await bugApi("/api/game/logout",{});}catch(e){}bugUser=null;await bugRefresh();$("accountMessage").textContent="Hesabdan çıxıldı.";});
+
 
 aiCount=Number(localStorage.getItem("rvAiCount")||0);function updateStats(){$("statGames").textContent=localStorage.getItem("rvGames")||"0";$("statQuiz").textContent=localStorage.getItem("rvQuiz")||"0";$("statAI").textContent=aiCount}
 updateStats();
