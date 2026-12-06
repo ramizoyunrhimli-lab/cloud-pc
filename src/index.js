@@ -95,7 +95,7 @@ async function gameApi(request, env, url) {
       const salt=b64url(crypto.getRandomValues(new Uint8Array(16)));
       const passHash=await passwordHash(password,salt);
       try{const id=crypto.randomUUID();await env.DB.prepare("INSERT INTO game_users(id,username,password_hash,salt,score,created_at) VALUES(?,?,?,?,0,?)").bind(id,username,passHash,salt,Date.now()).run();user={id,username,score:0};}
-      catch(error){const message=String(error?.message||error);if(/UNIQUE constraint failed:\\s*game_users\\.username/i.test(message))return json({error:"Bu oyun adı artıq istifadə olunur. Başqa ad seç."},409);console.error("RAMIZVERSE_REGISTER_INSERT_ERROR",error?.stack||error);return json({error:"Qeydiyyat zamanı server bazaya məlumat yaza bilmədi. Xəta jurnalı yoxlanmalıdır."},500)}
+      catch(error){const message=String(error?.message||error);if(/UNIQUE constraint failed:\s*game_users\.username/i.test(message))return json({error:"Bu oyun adı artıq istifadə olunur. Başqa ad seç."},409);console.error("RAMIZVERSE_REGISTER_INSERT_ERROR",error?.stack||error);return json({error:"Qeydiyyat zamanı server bazaya məlumat yaza bilmədi. Xəta jurnalı yoxlanmalıdır."},500)}
     }else{
       user=await env.DB.prepare("SELECT id,username,password_hash,salt,score FROM game_users WHERE username=? COLLATE NOCASE").bind(username).first();
       if(!user)return json({error:"Oyun adı və ya şifrə yanlışdır."},401);
