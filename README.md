@@ -24,7 +24,7 @@ RAMIZVERSE is an Azerbaijani-language web hub served by a Cloudflare Worker. The
 - D1 binding: `DB` → `ramizverse-game`
 - Workers AI binding: `AI`
 
-The root-level `index.html` is an older standalone RAMIZ AI prototype. The current Cloudflare Worker serves the `public/` directory, not that legacy root file.
+The root-level `index.html` redirects GitHub Pages visitors to the current Cloudflare Worker site. The current Worker serves the `public/` directory.
 
 ## AI models and usage
 
