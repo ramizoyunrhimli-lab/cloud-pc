@@ -133,7 +133,6 @@ export default {
       }
       const ip = request.headers.get("cf-connecting-ip") || "unknown";
       if (!rateLimit(ip)) return json({ error: "Çox tez-tez sorğu göndərilir. Bir dəqiqə sonra yoxla." }, 429);
-      if (!env.AI) return json({ error: "AI xidməti Cloudflare panelində aktiv edilməyib. AI binding yoxlanmalıdır." }, 503);
       let body;
       try {
         const raw = await request.text();
@@ -147,17 +146,63 @@ export default {
         content: typeof m?.content === "string" ? m.content.slice(0, 4000) : ""
       })).filter(m => m.content.trim());
       if (!messages.length || messages[messages.length - 1].role !== "user") return json({ error: "Son mesaj istifadəçidən olmalıdır." }, 400);
+      const instruction = SYSTEMS[mode] + " Şəxsi məlumat, şifrə və gizli açar istəmə. Təhlükəli və yaşa uyğun olmayan istəkləri təhlükəsiz şəkildə yönləndir.";
+      const conversation = messages.map(m => (m.role === "assistant" ? "RAMIZ AI: " : "İSTİFADƏÇİ: ") + m.content).join("\\n\\n");
       try {
+        // Provider priority: Gemini first, then explicitly configured OpenAI, then Cloudflare AI.
+        // Paid providers are never called unless their server-side secret is configured.
+        if (env.GEMINI_API_KEY) {
+          const upstream = await fetch("https://generativelanguage.googleapis.com/v1beta/interactions", {
+            method: "POST",
+            headers: { "content-type": "application/json", "x-goog-api-key": env.GEMINI_API_KEY },
+            body: JSON.stringify({
+              model: "gemini-3.8-flash",
+              system_instruction: instruction,
+              input: conversation,
+              store: false,
+              generation_config: { max_output_tokens: 900 }
+            })
+          });
+          const data = await upstream.json().catch(() => ({}));
+          const reply = data.output_text || (data.steps || []).filter(s => s.type === "model_output").flatMap(s => s.content || []).filter(c => c.type === "text").map(c => c.text).join("\\n");
+          if (!upstream.ok) {
+            const detail = data.error?.message || "Gemini API sorğusu uğursuz oldu.";
+            return json({ error: "Gemini API xətası: " + String(detail).slice(0, 220) }, 502);
+          }
+          if (!reply) return json({ error: "Gemini boş cavab qaytardı." }, 502);
+          return json({ reply: String(reply), model: "Gemini 3.8 Flash" });
+        }
+        if (env.OPENAI_API_KEY) {
+          const upstream = await fetch("https://api.openai.com/v1/responses", {
+            method: "POST",
+            headers: { "content-type": "application/json", "authorization": "Bearer " + env.OPENAI_API_KEY },
+            body: JSON.stringify({
+              model: "gpt-6.2-astra",
+              instructions: instruction,
+              input: messages.map(m => ({ role: m.role, content: m.content })),
+              max_output_tokens: 900
+            })
+          });
+          const data = await upstream.json().catch(() => ({}));
+          const reply = data.output_text || (data.output || []).flatMap(item => item.content || []).filter(c => c.type === "output_text").map(c => c.text).join("\\n");
+          if (!upstream.ok) {
+            const detail = data.error?.message || "OpenAI API sorğusu uğursuz oldu.";
+            return json({ error: "OpenAI API xətası: " + String(detail).slice(0, 220) }, 502);
+          }
+          if (!reply) return json({ error: "OpenAI boş cavab qaytardı." }, 502);
+          return json({ reply: String(reply), model: "OpenAI GPT" });
+        }
+        if (!env.AI) return json({ error: "AI üçün Gemini API açarı əlavə edilməyib və Cloudflare AI aktiv deyil." }, 503);
         const result = await env.AI.run(MODEL, {
-          messages: [{ role: "system", content: SYSTEMS[mode] + " Şəxsi məlumat, şifrə və gizli açar istəmə. Təhlükəli və yaşa uyğun olmayan istəkləri təhlükəsiz şəkildə yönləndir." }, ...messages],
+          messages: [{ role: "system", content: instruction }, ...messages],
           max_tokens: 900,
           temperature: 0.65
         });
         const reply = result?.response || result?.result || result?.choices?.[0]?.message?.content || "";
         if (!reply) return json({ error: "Model boş cavab qaytardı. Bir az sonra yenidən yoxla." }, 502);
-        return json({ reply: String(reply), model: "GLM-4.7 Flash" });
+        return json({ reply: String(reply), model: "GLM-4.7 Flash (Cloudflare)" });
       } catch (error) {
-        return json({ error: "AI hazırda cavab verə bilmir. Bir az sonra yenidən yoxla." }, 502);
+        return json({ error: "AI xidməti xətası: " + String(error?.message || "naməlum xəta").slice(0, 180) }, 502);
       }
     }
     if (url.pathname === "/api/trends") {
