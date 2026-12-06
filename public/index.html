@@ -277,7 +277,7 @@ async function bugAuth(mode){
 }
 $("bugRegister").addEventListener("click",()=>bugAuth("register"));
 $("bugLogin").addEventListener("click",()=>bugAuth("login"));
-$("bugLogout").addEventListener("click",async()=>{try{await bugApi("/api/game/logout",{});}catch{}bugUser=null;bugRenderAccount();bugSetStatus("Hesabdan çıxıldı.");bugRefresh()});
+$("bugLogout").addEventListener("click",async()=>{if(bugClock){clearInterval(bugClock);bugClock=null}bugRound=false;$("bugTarget").hidden=true;$("bugArenaHint").hidden=false;try{await bugApi("/api/game/logout",{});}catch{}bugUser=null;bugRenderAccount();bugSetStatus("Hesabdan çıxıldı.");bugRefresh()});
 $("bugRefresh").addEventListener("click",bugRefresh);
 function bugMoveTarget(){
  const arena=$("bugArena"),target=$("bugTarget"),maxX=Math.max(0,arena.clientWidth-target.offsetWidth-12),maxY=Math.max(0,arena.clientHeight-target.offsetHeight-12);
@@ -290,9 +290,13 @@ function bugEndRound(){
  $("bugStart").disabled=!bugUser;$("bugStart").textContent="Yenidən oyna";bugSetStatus("Nəticə qlobal cədvələ göndərilir...");
  bugApi("/api/game/score",{score:bugScore}).then(async d=>{bugSetStatus("Rekord: "+d.score+" xal · Qlobal yerin: #"+d.rank);await bugRefresh()}).catch(e=>bugSetStatus(e.message));
 }
-$("bugStart").addEventListener("click",()=>{
+$("bugStart").addEventListener("click",async()=>{
  if(!bugUser){bugSetStatus("Əvvəl hesabına daxil ol.");return}
- if(bugRound)return;bugRound=true;bugScore=0;bugSeconds=30;$("bugScore").textContent="0";$("bugTime").textContent="30 saniyə";$("bugArenaHint").hidden=true;$("bugTarget").hidden=false;$("bugStart").disabled=true;$("bugStart").textContent="Oyun gedir...";bugMoveTarget();bugSetStatus("Böcəyi tut! Hər klik +10 xal.");
+ if(bugRound)return;
+ $("bugStart").disabled=true;$("bugStart").textContent="Başladılır...";
+ try{await bugApi("/api/game/start",{});}
+ catch(e){$("bugStart").disabled=!bugUser;$("bugStart").textContent="Yenidən oyna";bugSetStatus(e.message);return}
+ bugRound=true;bugScore=0;bugSeconds=30;$("bugScore").textContent="0";$("bugTime").textContent="30 saniyə";$("bugArenaHint").hidden=true;$("bugTarget").hidden=false;$("bugStart").disabled=true;$("bugStart").textContent="Oyun gedir...";bugMoveTarget();bugSetStatus("Böcəyi tut! Hər klik +10 xal.");
  bugClock=setInterval(()=>{bugSeconds--;$("bugTime").textContent=bugSeconds+" saniyə";if(bugSeconds<=0)bugEndRound()},1000);
 });
 bugRefresh();
