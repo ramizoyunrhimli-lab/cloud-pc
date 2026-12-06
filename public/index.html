@@ -243,8 +243,13 @@ const bugPhotos=[
 ];
 async function bugApi(path,body){
  const r=await fetch(path,{method:body?"POST":"GET",credentials:"same-origin",headers:body?{"content-type":"application/json"}:{},body:body?JSON.stringify(body):undefined});
- const d=await r.json().catch(()=>({error:"Server cavabı oxunmadı."}));
- if(!r.ok)throw Error(d.error||"Server xətası.");return d;
+ const raw=await r.text();
+ let d;
+ try{d=JSON.parse(raw)}catch{
+   const detail=raw.trim().replace(/\s+/g," ").slice(0,180);
+   throw Error("Server JSON qaytarmadı (HTTP "+r.status+"). "+(detail||"Cavab boşdur."));
+ }
+ if(!r.ok)throw Error(d.error||("Server xətası (HTTP "+r.status+")."));return d;
 }
 function bugSetStatus(t){$("bugGameStatus").textContent=t}
 function bugDrawBoard(top,me){
