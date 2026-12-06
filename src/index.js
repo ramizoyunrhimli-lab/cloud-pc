@@ -75,7 +75,7 @@ async function gameApi(request, env, url) {
   if(!env.DB)return json({error:"Qlobal hesab sistemi hələ qoşulmayıb. Cloudflare-də DB D1 binding lazımdır."},503);
   const path=url.pathname, method=request.method;
   const ip=request.headers.get("cf-connecting-ip") || "unknown";
-  const bucket=(path.endsWith("/register") || path.endsWith("/login")) ? "auth" : ((path.endsWith("/start") || path.endsWith("/score")) ? "play" : "read");
+  const bucket=(path.endsWith("/register") || path.endsWith("/login") || path.endsWith("/guest")) ? "auth" : ((path.endsWith("/start") || path.endsWith("/score")) ? "play" : "read");
   if(!gameRateLimit(ip,bucket))return json({error:"Çox sorğu göndərildi. Bir az gözlə və yenidən yoxla."},429,{"retry-after":"60"});
   if(path==="/api/game/leaderboard" && method==="GET"){
     const rows=await env.DB.prepare("SELECT COALESCE(display_name,username) AS username,is_guest,score FROM game_users WHERE score>0 ORDER BY score DESC,created_at ASC,id ASC LIMIT 100").all();
