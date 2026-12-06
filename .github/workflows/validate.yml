@@ -19,6 +19,21 @@ jobs:
         run: |
           cp src/index.js /tmp/worker.mjs
           node --check /tmp/worker.mjs
+      - name: Check UI element references
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs');
+          const html = fs.readFileSync('public/index.html', 'utf8');
+          const ids = [...html.matchAll(/\\bid="([^"]+)"/g)].map(match => match[1]);
+          const counts = new Map();
+          for (const id of ids) counts.set(id, (counts.get(id) || 0) + 1);
+          const duplicates = [...counts].filter(([, count]) => count > 1).map(([id]) => id);
+          const references = [...html.matchAll(/\\$\\("([^"]+)"\\)/g)].map(match => match[1]);
+          const missing = [...new Set(references.filter(id => !counts.has(id)))];
+          if (duplicates.length || missing.length) {
+            throw new Error(JSON.stringify({ duplicates, missing }, null, 2));
+          }
+          NODE
       - name: Check browser JavaScript syntax
         run: |
           node <<'NODE'
