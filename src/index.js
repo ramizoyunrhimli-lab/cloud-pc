@@ -1,5 +1,5 @@
-const PRIMARY_MODEL = "@cf/openai/gpt-oss-120b";
-const FALLBACK_MODEL = "@cf/zai-org/glm-4.7-flash";
+const PRIMARY_MODEL = "@cf/zai-org/glm-4.7-flash";
+const VISION_MODEL = "@cf/qwen/qwen3.8-27b";
 const RATE = new Map();
 const SYSTEMS = {
   general: "Sən RAMIZVERSE daxilində çalışan faydalı, dürüst, təhlükəsiz və mehriban köməkçisən. İstifadəçinin dilində cavab ver. Azərbaycan dilində sadə və aydın yaz.",
@@ -134,47 +134,77 @@ export default {
       }
       const ip = request.headers.get("cf-connecting-ip") || "unknown";
       if (!rateLimit(ip)) return json({ error: "Çox tez-tez sorğu göndərilir. Bir dəqiqə sonra yoxla." }, 429);
+
       let body;
       try {
         const raw = await request.text();
-        if (raw.length > 24_000) return json({ error: "Mesaj çox uzundur." }, 413);
+        if (raw.length > 4_500_000) return json({ error: "Sorğu çox böyükdür. Daha kiçik şəkil seç (maksimum 3 MB)." }, 413);
         body = JSON.parse(raw);
-      } catch { return json({ error: "Sorğu JSON formatında olmalıdır." }, 400); }
+      } catch { return json({ error: "Sorğu JSON formatında oxunmadı. Səhifəni yenilə və yenidən yoxla." }, 400); }
+
       const mode = typeof body.mode === "string" && SYSTEMS[body.mode] ? body.mode : "general";
       if (!Array.isArray(body.messages) || body.messages.length < 1) return json({ error: "Mesaj tapılmadı." }, 400);
-      const messages = body.messages.slice(-12).map(m => ({
-        role: m?.role === "assistant" ? "assistant" : "user",
-        content: typeof m?.content === "string" ? m.content.slice(0, 4000) : ""
-      })).filter(m => m.content.trim());
+      if (!env.AI) return json({ error: "Cloudflare Workers AI binding (AI) qoşulmayıb." }, 503);
+
+      let imageCount = 0;
+      const messages = [];
+      for (const m of body.messages.slice(-12)) {
+        const role = m?.role === "assistant" ? "assistant" : "user";
+        const content = typeof m?.content === "string" ? m.content.slice(0, 4000) : "";
+        if (m?.image) {
+          imageCount++;
+          if (role !== "user" || imageCount > 1) return json({ error: "Bir sorğuda yalnız bir şəkil göndərilə bilər." }, 400);
+          const mimeType = String(m.image.mimeType || "");
+          const data = String(m.image.data || "");
+          if (!["image/jpeg", "image/png", "image/webp"].includes(mimeType)) return json({ error: "Yalnız JPG, PNG və WEBP şəkilləri qəbul edilir." }, 415);
+          if (!data || data.length > 4_000_000 || !/^[A-Za-z0-9+/]+={0,2}$/.test(data)) return json({ error: "Şəkil məlumatı yanlışdır və ya çox böyükdür." }, 413);
+          const binary = Uint8Array.from(atob(data), ch => ch.charCodeAt(0));
+          messages.push({
+            role,
+            content: [
+              { type: "text", text: content || "Bu şəkli diqqətlə analiz et və Azərbaycan dilində izah et." },
+              { type: "image", image: binary }
+            ]
+          });
+        } else if (content.trim()) {
+          messages.push({ role, content });
+        }
+      }
       if (!messages.length || messages[messages.length - 1].role !== "user") return json({ error: "Son mesaj istifadəçidən olmalıdır." }, 400);
-      const instruction = SYSTEMS[mode] + " Şəxsi məlumat, şifrə və gizli açar istəmə. Təhlükəli və yaşa uyğun olmayan istəkləri təhlükəsiz şəkildə yönləndir.";
-      const conversation = messages.map(m => (m.role === "assistant" ? "RAMIZ AI: " : "İSTİFADƏÇİ: ") + m.content).join("\n\n");
+
+      const instruction = SYSTEMS[mode] + " Şəxsi məlumat, şifrə və gizli açar istəmə. Təhlükəli və yaşa uyğun olmayan istəkləri təhlükəsiz şəkildə yönləndir. Şəkil göndərilibsə, yalnız görünən məlumatlara əsaslan, əmin olmadığın şeyi uydurma.";
+      const options = {
+        messages: [{ role: "system", content: instruction }, ...messages],
+        max_tokens: 900,
+        temperature: 0.55
+      };
+
       try {
-        // Open-weight model hosted by Cloudflare Workers AI; GLM is the fallback.
-        if (!env.AI) return json({ error: "Cloudflare Workers AI binding (AI) qoşulmayıb." }, 503);
-        const options = {
-          messages: [{ role: "system", content: instruction }, ...messages],
-          max_tokens: 900,
-          temperature: 0.65
-        };
+        if (imageCount) {
+          const result = await env.AI.run(VISION_MODEL, options);
+          const reply = result?.response || result?.result || result?.choices?.[0]?.message?.content || "";
+          if (!reply) return json({ error: "Şəkil modeli boş cavab qaytardı. Başqa şəkillə yenidən yoxla." }, 502);
+          return json({ reply: String(reply), model: "Qwen 3.8 27B Vision" });
+        }
+
         let primaryFailure = "";
         try {
           const result = await env.AI.run(PRIMARY_MODEL, options);
           const reply = result?.response || result?.result || result?.choices?.[0]?.message?.content || "";
-          if (reply) return json({ reply: String(reply), model: "OpenAI gpt-oss-120b (Cloudflare Workers AI)" });
+          if (reply) return json({ reply: String(reply), model: "GLM-4.7 Flash" });
           primaryFailure = "model boş cavab qaytardı";
         } catch (error) {
           primaryFailure = String(error?.message || "naməlum xəta").slice(0, 140);
         }
+
+        // Safe text-only fallback. Vision requests stay on the vision-capable model.
         try {
-          const result = await env.AI.run(FALLBACK_MODEL, options);
+          const result = await env.AI.run("@cf/openai/gpt-oss-120b", options);
           const reply = result?.response || result?.result || result?.choices?.[0]?.message?.content || "";
           if (!reply) throw new Error("boş cavab");
-          return json({ reply: String(reply), model: "GLM-4.7 Flash (ehtiyat model)" });
+          return json({ reply: String(reply), model: "GPT-OSS 120B (ehtiyat model)" });
         } catch (error) {
-          return json({
-            error: "GPT-OSS və ehtiyat GLM modeli cavab vermədi. GPT-OSS: " + primaryFailure + "; GLM: " + String(error?.message || "naməlum xəta").slice(0, 140)
-          }, 502);
+          return json({ error: "AI cavab vermədi. GLM: " + primaryFailure + "; ehtiyat model: " + String(error?.message || "naməlum xəta").slice(0, 140) }, 502);
         }
       } catch (error) {
         return json({ error: "AI xidməti xətası: " + String(error?.message || "naməlum xəta").slice(0, 180) }, 502);
