@@ -163,8 +163,89 @@ async function gameApi(request, env, url) {
   return json({error:"Method not allowed."},405);
 }
 
-export default {
-  async fetch(request, env) {
+
+function validIpAddress(value) {
+  if (typeof value !== "string" || value.length > 45) return false;
+  if (/^(?:\\d{1,3}\\.){3}\\d{1,3}$/.test(value)) return value.split(".").every(part => Number(part) >= 0 && Number(part) <= 255);
+  return value.includes(":") && /^[0-9a-f:]+$/i.test(value);
+}
+
+async function securityAdminApi(request, env, url) {
+  if (!env.ADMIN_TOKEN) return json({ error: "Admin təhlükəsizlik açarı hələ qurulmayıb." }, 503);
+  if (request.headers.get("origin")) {
+    try { if (new URL(request.headers.get("origin")).host !== url.host) return json({ error: "Sorğu mənbəyi qəbul edilmir." }, 403); }
+    catch { return json({ error: "Yanlış sorğu mənbəyi." }, 403); }
+  }
+  if (request.headers.get("authorization") !== "Bearer " + env.ADMIN_TOKEN) return json({ error: "Admin açarı yanlışdır." }, 401);
+  if (!env.DB) return json({ error: "D1 bazası qoşulmayıb." }, 503);
+  try {
+    if (url.pathname === "/api/admin/security" && request.method === "GET") {
+      const cutoff = Date.now() - 30 * 24 * 60 * 60 * 1000;
+      await env.DB.prepare("DELETE FROM security_events WHERE created_at < ?").bind(cutoff).run();
+      const [events, bans] = await Promise.all([
+        env.DB.prepare("SELECT id,ip,user_id,username,method,path,status,country,created_at FROM security_events ORDER BY created_at DESC LIMIT 200").all(),
+        env.DB.prepare("SELECT ip,reason,created_at,expires_at FROM blocked_ips WHERE expires_at > ? ORDER BY created_at DESC").bind(Date.now()).all()
+      ]);
+      return json({ events: events.results || [], bans: bans.results || [], retentionDays: 30 });
+    }
+    if (url.pathname === "/api/admin/ban" && request.method === "POST") {
+      const raw = await request.text();
+      if (raw.length > 1500) return json({ error: "Sorğu çox uzundur." }, 413);
+      let body; try { body = JSON.parse(raw); } catch { return json({ error: "Yanlış JSON." }, 400); }
+      const ip = String(body.ip || "").trim(), minutes = Number(body.minutes || 60);
+      const reason = String(body.reason || "Admin təhlükəsizlik bloklaması").trim().slice(0, 160);
+      if (!validIpAddress(ip)) return json({ error: "Düzgün IPv4 və ya IPv6 ünvanı daxil et." }, 400);
+      if (!Number.isInteger(minutes) || minutes < 1 || minutes > 43200) return json({ error: "Ban müddəti 1–43200 dəqiqə olmalıdır." }, 400);
+      const now = Date.now(), expires = now + minutes * 60000;
+      await env.DB.prepare("INSERT INTO blocked_ips(ip,reason,created_at,expires_at) VALUES(?,?,?,?) ON CONFLICT(ip) DO UPDATE SET reason=excluded.reason,created_at=excluded.created_at,expires_at=excluded.expires_at").bind(ip, reason, now, expires).run();
+      return json({ ok: true, ip, expiresAt: expires });
+    }
+    if (url.pathname === "/api/admin/ban" && request.method === "DELETE") {
+      const ip = String(url.searchParams.get("ip") || "").trim();
+      if (!validIpAddress(ip)) return json({ error: "Düzgün IP ünvanı daxil et." }, 400);
+      await env.DB.prepare("DELETE FROM blocked_ips WHERE ip=?").bind(ip).run();
+      return json({ ok: true, ip });
+    }
+    return json({ error: "Method not allowed." }, 405, { allow: "GET, POST, DELETE" });
+  } catch (error) {
+    console.error("RAMIZVERSE_SECURITY_ADMIN_ERROR", error?.stack || error);
+    return json({ error: "Təhlükəsizlik bazası hazır deyil. D1 migration tətbiq olunmalıdır." }, 503);
+  }
+}
+
+async function isSecurityIpBlocked(ip, env) {
+  if (!env.DB || !validIpAddress(ip)) return false;
+  try {
+    const row = await env.DB.prepare("SELECT expires_at FROM blocked_ips WHERE ip=?").bind(ip).first();
+    if (!row) return false;
+    if (Number(row.expires_at) <= Date.now()) {
+      await env.DB.prepare("DELETE FROM blocked_ips WHERE ip=?").bind(ip).run();
+      return false;
+    }
+    return true;
+  } catch { return false; }
+}
+
+async function logSecurityRequest(request, env, response) {
+  if (!env.DB) return;
+  const url = new URL(request.url);
+  if (url.pathname !== "/" && !url.pathname.startsWith("/api/")) return;
+  if (url.pathname.startsWith("/api/admin/")) return;
+  const ip = request.headers.get("cf-connecting-ip") || "";
+  if (!validIpAddress(ip)) return;
+  try {
+    let user = null;
+    if (url.pathname.startsWith("/api/game/") || url.pathname === "/") {
+      try { user = await gameUser(request, env); } catch {}
+    }
+    await env.DB.prepare("INSERT INTO security_events(id,ip,user_id,username,method,path,status,country,created_at) VALUES(?,?,?,?,?,?,?,?,?)")
+      .bind(crypto.randomUUID(), ip, user?.id || null, user?.username || null, request.method, url.pathname.slice(0,180), response.status, request.cf?.country || null, Date.now()).run();
+  } catch (error) {
+    console.warn("RAMIZVERSE_SECURITY_LOG_ERROR", String(error?.message || error).slice(0,160));
+  }
+}
+
+async function handleRequest(request, env) {
     const url = new URL(request.url);
     if (url.pathname.startsWith("/api/game/")) {
       try {
@@ -330,5 +411,25 @@ export default {
       return json({ error: "Mərkəzi Bankın məzənnə məlumatı hazırda əlçatan deyil." }, 503);
     }
     return env.ASSETS.fetch(request);
+}
+
+export default {
+  async fetch(request, env) {
+    const url = new URL(request.url);
+    if (url.pathname.startsWith("/api/admin/")) return securityAdminApi(request, env, url);
+    const ip = request.headers.get("cf-connecting-ip") || "";
+    if (url.pathname !== "/admin.html" && await isSecurityIpBlocked(ip, env)) {
+      const blocked = json({ error: "Bu IP ünvanından giriş müvəqqəti bloklanıb." }, 403);
+      await logSecurityRequest(request, env, blocked);
+      return blocked;
+    }
+    let response;
+    try { response = await handleRequest(request, env); }
+    catch (error) {
+      console.error("RAMIZVERSE_REQUEST_ERROR", error?.stack || error);
+      response = json({ error: "Server xətası. Bir az sonra yenidən yoxla." }, 500);
+    }
+    await logSecurityRequest(request, env, response);
+    return response;
   }
 };
