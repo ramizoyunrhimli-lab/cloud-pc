@@ -166,7 +166,7 @@ async function gameApi(request, env, url) {
 
 function validIpAddress(value) {
   if (typeof value !== "string" || value.length > 45) return false;
-  if (/^(?:\\d{1,3}\\.){3}\\d{1,3}$/.test(value)) return value.split(".").every(part => Number(part) >= 0 && Number(part) <= 255);
+  if (/^(?:\d{1,3}\.){3}\d{1,3}$/.test(value)) return value.split(".").every(part => Number(part) >= 0 && Number(part) <= 255);
   return value.includes(":") && /^[0-9a-f:]+$/i.test(value);
 }
 
