@@ -3,7 +3,7 @@ const VISION_MODEL = "@cf/qwen/qwen3.8-27b";
 const RATE = new Map();
 const GAME_RATE = new Map();
 const SYSTEMS = {
-  general: "Sən RAMIZVERSE daxilində çalışan faydalı, dürüst, təhlükəsiz və mehriban köməkçisən. İstifadəçinin dilində cavab ver. Azərbaycan dilində sadə və aydın yaz.",
+  general: "Sən NEXUS daxilində çalışan faydalı, dürüst, təhlükəsiz və mehriban köməkçisən. İstifadəçinin dilində cavab ver. Azərbaycan dilində sadə və aydın yaz.",
   study: "Sən səbirli müəllimsən. Mövzuları yaşa uyğun, sadə dildə, addım-addım izah et. Şagirdin özü düşünməsinə kömək et.",
   writer: "Sən peşəkar redaktorsan. İstifadəçinin istədiyi üslubda aydın, təbii və səliqəli mətnlər hazırla.",
   code: "Sən proqramlaşdırma mentorusan. Kodları təhlükəsiz və sadə izah et. Yeni başlayan üçün addım-addım nümunələr ver.",
@@ -109,7 +109,7 @@ async function gameApi(request, env, url) {
       const salt=b64url(crypto.getRandomValues(new Uint8Array(16)));
       const passHash=await passwordHash(password,salt);
       try{const id=crypto.randomUUID();await env.DB.prepare("INSERT INTO game_users(id,username,password_hash,salt,score,created_at,display_name,is_guest) VALUES(?,?,?,?,0,?,NULL,0)").bind(id,username,passHash,salt,Date.now()).run();user={id,username,score:0};}
-      catch(error){const message=String(error?.message||error);if(/UNIQUE constraint failed:\s*game_users\.username/i.test(message))return json({error:"Bu oyun adı artıq istifadə olunur. Başqa ad seç."},409);console.error("RAMIZVERSE_REGISTER_INSERT_ERROR",error?.stack||error);return json({error:"Qeydiyyat zamanı server bazaya məlumat yaza bilmədi. Xəta jurnalı yoxlanmalıdır."},500)}
+      catch(error){const message=String(error?.message||error);if(/UNIQUE constraint failed:\s*game_users\.username/i.test(message))return json({error:"Bu oyun adı artıq istifadə olunur. Başqa ad seç."},409);console.error("NEXUS_REGISTER_INSERT_ERROR",error?.stack||error);return json({error:"Qeydiyyat zamanı server bazaya məlumat yaza bilmədi. Xəta jurnalı yoxlanmalıdır."},500)}
     }else{
       user=await env.DB.prepare("SELECT id,username,password_hash,salt,score FROM game_users WHERE username=? COLLATE NOCASE AND is_guest=0").bind(username).first();
       if(!user)return json({error:"Oyun adı və ya şifrə yanlışdır."},401);
@@ -208,7 +208,7 @@ async function securityAdminApi(request, env, url) {
     }
     return json({ error: "Method not allowed." }, 405, { allow: "GET, POST, DELETE" });
   } catch (error) {
-    console.error("RAMIZVERSE_SECURITY_ADMIN_ERROR", error?.stack || error);
+    console.error("NEXUS_SECURITY_ADMIN_ERROR", error?.stack || error);
     return json({ error: "Təhlükəsizlik bazası hazır deyil. D1 migration tətbiq olunmalıdır." }, 503);
   }
 }
@@ -241,7 +241,7 @@ async function logSecurityRequest(request, env, response) {
     await env.DB.prepare("INSERT INTO security_events(id,ip,user_id,username,method,path,status,country,created_at) VALUES(?,?,?,?,?,?,?,?,?)")
       .bind(crypto.randomUUID(), ip, user?.id || null, user?.username || null, request.method, url.pathname.slice(0,180), response.status, request.cf?.country || null, Date.now()).run();
   } catch (error) {
-    console.warn("RAMIZVERSE_SECURITY_LOG_ERROR", String(error?.message || error).slice(0,160));
+    console.warn("NEXUS_SECURITY_LOG_ERROR", String(error?.message || error).slice(0,160));
   }
 }
 
@@ -251,14 +251,14 @@ async function handleRequest(request, env) {
       try {
         return await gameApi(request, env, url);
       } catch (error) {
-        console.error("RAMIZVERSE_GAME_API_ERROR", error?.stack || error);
+        console.error("NEXUS_GAME_API_ERROR", error?.stack || error);
         return json({ error: "Oyun serverində daxili xəta baş verdi. Bir az sonra yenidən yoxla." }, 500);
       }
     }
     if (url.pathname === "/api/health") {
       let database = false;
       try { if (env.DB) { await env.DB.prepare("SELECT 1 AS ok").first(); database = true; } } catch {}
-      return json({ ok: true, service: "RAMIZVERSE", ai: Boolean(env.AI), database });
+      return json({ ok: true, service: "NEXUS", ai: Boolean(env.AI), database });
     }
     if (url.pathname === "/api/chat") {
       if (request.method !== "POST") return json({ error: "Yalnız POST sorğusu qəbul edilir." }, 405, { allow: "POST" });
@@ -355,7 +355,7 @@ async function handleRequest(request, env) {
       const boards = ["memes", "dankmemes", "wholesomememes", "me_irl"];
       const results = await Promise.allSettled(boards.map(async board => {
         const response = await fetch("https://www.reddit.com/r/" + board + "/hot.json?limit=12&raw_json=1", {
-          headers: { "accept": "application/json", "user-agent": "RAMIZVERSE-TrendRadar/1.0" },
+          headers: { "accept": "application/json", "user-agent": "NEXUS-TrendRadar/1.0" },
           cf: { cacheTtl: 300, cacheEverything: true }
         });
         if (!response.ok) throw new Error("Reddit feed unavailable");
@@ -426,9 +426,17 @@ export default {
     let response;
     try { response = await handleRequest(request, env); }
     catch (error) {
-      console.error("RAMIZVERSE_REQUEST_ERROR", error?.stack || error);
+      console.error("NEXUS_REQUEST_ERROR", error?.stack || error);
       response = json({ error: "Server xətası. Bir az sonra yenidən yoxla." }, 500);
     }
+    const securedHeaders = new Headers(response.headers);
+    securedHeaders.set("X-Content-Type-Options", "nosniff");
+    securedHeaders.set("X-Frame-Options", "DENY");
+    securedHeaders.set("Referrer-Policy", "strict-origin-when-cross-origin");
+    securedHeaders.set("Permissions-Policy", "camera=(), microphone=(), geolocation=()");
+    securedHeaders.set("Strict-Transport-Security", "max-age=15552000; includeSubDomains");
+    securedHeaders.set("X-Permitted-Cross-Domain-Policies", "none");
+    response = new Response(response.body, { status: response.status, statusText: response.statusText, headers: securedHeaders });
     await logSecurityRequest(request, env, response);
     return response;
   }
