@@ -1,6 +1,6 @@
-# RAMIZVERSE
+# NEXUS
 
-RAMIZVERSE is an Azerbaijani-language web hub served by a Cloudflare Worker. The live application is in `public/index.html`; API routes and server logic are in `src/index.js`.
+NEXUS is an Azerbaijani-language web hub served by a Cloudflare Worker. The live application is in `public/index.html`; API routes and server logic are in `src/index.js`.
 
 ## Features
 
@@ -59,3 +59,8 @@ GitHub Actions runs JavaScript syntax checks for the Worker and the browser appl
 - Game usernames, password hashes, scores, and hashed session tokens are stored in D1.
 - The in-memory rate limits are best-effort per Worker isolate, not a globally coordinated abuse-prevention system.
 - Do not enter real-world passwords, payment details, or other sensitive personal information into the app.
+
+
+## Security baseline
+
+The Worker adds security response headers (HSTS, nosniff, frame denial, a strict referrer policy, and a restrictive permissions policy). Existing API origin checks and rate limits remain enabled. Cloudflare WAF/DDoS controls should also be reviewed in the dashboard; application headers do not replace edge protection. Never commit API keys, admin tokens, or other secrets to this repository.
