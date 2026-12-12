@@ -20,6 +20,18 @@
 @media(max-width:800px){.bug-game-layout{grid-template-columns:1fr}.bug-game-head{flex-wrap:wrap}.bug-arena{height:260px}.bug-target{width:100px;height:100px}}
 
 .music-card{margin-top:18px;border:1px solid #53e0d055;background:radial-gradient(ellipse at 90% 0%,#53e0d018,transparent 45%),linear-gradient(145deg,#151e33,#101728)}.music-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:9px;align-items:end}.music-card audio{width:100%;margin-top:14px;accent-color:#8b7cff}.music-status{font-size:11px;color:var(--muted);margin-top:8px}@media(max-width:600px){.music-row{grid-template-columns:1fr}}
+
+/* RAMIZVERSE Gaming */
+.gaming-hero{position:relative;overflow:hidden;padding:28px;border:1px solid #57d8d044;background:radial-gradient(ellipse at 85% 15%,#55dfd522,transparent 42%),linear-gradient(135deg,#17233a,#101728);border-radius:20px;margin-bottom:20px}
+.gaming-hero h2{font:700 clamp(26px,4vw,38px) 'Space Grotesk';margin:8px 0}.gaming-hero p{max-width:650px;color:var(--muted)}
+.gaming-tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:16px 0}.gaming-search{flex:1;min-width:190px}
+.gaming-filters{display:flex;gap:7px;flex-wrap:wrap}.gaming-filter{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:999px;padding:9px 13px;cursor:pointer}.gaming-filter.active{background:#5ce0ce22;border-color:#5ce0ce88;color:#8af2e4}
+.gaming-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:14px}
+.gaming-card{overflow:hidden;padding:0;display:flex;flex-direction:column;min-height:235px}.gaming-art{height:116px;display:grid;place-items:center;font-size:48px;background:radial-gradient(circle at 50% 35%,#5ce0ce2b,transparent 65%),linear-gradient(135deg,#1c2941,#111827);border-bottom:1px solid var(--line)}
+.gaming-card-body{padding:14px;display:flex;flex:1;flex-direction:column;gap:8px}.gaming-card h3{margin:0;font-size:16px}.gaming-card p{margin:0;color:var(--muted);font-size:12px;line-height:1.5}.gaming-card-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:8px}
+.gaming-tag{font-size:10px;color:#91eadd;border:1px solid #5ce0ce44;border-radius:999px;padding:4px 8px}
+.gaming-player{display:none;position:fixed;inset:0;z-index:1000;background:#080d17f5;padding:clamp(8px,2vw,24px);flex-direction:column;gap:10px}.gaming-player.open{display:flex}.gaming-player-bar{display:flex;align-items:center;gap:10px;justify-content:space-between}.gaming-frame-wrap{position:relative;flex:1;min-height:0;border:1px solid #ffffff22;border-radius:14px;overflow:hidden;background:#05070c}.gaming-frame{width:100%;height:100%;border:0;background:#05070c}.gaming-player-note{font-size:11px;color:var(--muted)}
+@media(max-width:600px){.gaming-hero{padding:20px}.gaming-frame-wrap{min-height:65vh}}
 </style></head>
 <body>
 <div class="app">
@@ -30,6 +42,7 @@
 <button class="active" data-page="home"><span class="ico">⌂</span>Ana səhifə</button>
 <button data-page="ai"><span class="ico">✧</span>AI Studio</button>
 <button data-page="games"><span class="ico">◈</span>Game Zone</button>
+<button data-page="gaming"><span class="ico">🎮</span>Gaming</button>
 <button data-page="memes"><span class="ico">😂</span>Meme Radar</button>
 <button data-page="tools"><span class="ico">⌘</span>Alətlər</button>
 <button data-page="discover"><span class="ico">✦</span>Kəşf et</button>
@@ -111,6 +124,22 @@
 <div class="section"><div class="sectionhead"><div><div class="eyebrow">MƏNA VƏ MƏNŞƏ</div><h2>Trend necə yaranır?</h2><p>Memin sadəcə şəklini yox, arxasındakı zarafatı da başa düş.</p></div></div><div class="grid g3"><div class="card"><div class="tileicon">📱</div><h3>1. İlk paylaşım</h3><p class="tiny muted">Qısa video, səs və ya şəkil bir platformada diqqət çəkir.</p></div><div class="card"><div class="tileicon">🔁</div><h3>2. Remiks dalğası</h3><p class="tiny muted">İnsanlar eyni səsi və formatı öz gündəlik vəziyyətlərinə uyğunlaşdırırlar.</p></div><div class="card"><div class="tileicon">🌍</div><h3>3. Platformalararası yayılma</h3><p class="tiny muted">Trend TikTok-dan Reels-ə, X-ə, YouTube Shorts-a və forumlara keçir.</p></div></div></div>
 <div class="section"><div class="sectionhead"><div><div class="eyebrow">YARADICILIQ STƏNSİYASI</div><h2>Meme laboratoriyası 🧪</h2><p>Öz zarafat başlığını qur. Hazır mətni kopyalayıb öz videona uyğunlaşdıra bilərsən.</p></div></div><div class="card"><div class="grid g2"><div class="field"><label>MEME FORMATI</label><select id="memeTemplate"><option value="cockroach">Hamam böcəyi — “Duktur!”</option><option value="pov">POV — vəziyyət zarafatı</option><option value="brainrot">Brainrot — absurd reaksiya</option><option value="gaming">Oyunçu həyatı</option><option value="cat">Pişik reaksiyası</option></select></div><div class="field"><label>VƏZİYYƏT</label><input id="memeSituation" maxlength="120" placeholder="Məsələn: imtahana 5 dəqiqə qalıb"></div></div><div class="meme-output" id="memeOutput">POV: İmtahana 5 dəqiqə qalıb, amma beynim hələ də “lülülülü” rejimindədir.</div><div class="actions"><button class="btn primary" id="makeMeme">Başlıq yarat ↻</button><button class="btn" id="copyMeme">Mətni kopyala</button></div></div></div>
 <div class="section"><div class="card"><h3>Qeyd: trend məlumatları necə yoxlanır?</h3><p class="tiny muted">Memlərin populyarlığı saatlarla dəyişə bilər. RAMIZVERSE bu siyahını araşdırma mənbələrinə əsasən hazırlayır; baxış sayı və sıralama yalnız mənbədə göstərildikdə qeyd olunur. Sosial şəbəkələrin şəxsi hesablarına giriş etmir və canlı statistika uydurmur.</p><div class="linklist"><a href="https://capsozluk.com/caps/duktur-yok-mu-duktur-hamam-bocegi-akimi" target="_blank" rel="noopener">Hamam böcəyi trendinin izahı ↗</a><a href="https://memestand.com/trending-memes-this-week/" target="_blank" rel="noopener">Həftənin meme siyahısı ↗</a><a href="https://memestand.com/meme-index/" target="_blank" rel="noopener">Trend mərhələləri indeksi ↗</a><a href="https://trendrundown.com/trends" target="_blank" rel="noopener">Gündəlik internet trendləri ↗</a></div></div></div>
+</section>
+
+<section class="page" id="page-gaming">
+<div class="gaming-hero"><div class="eyebrow">RAMIZVERSE • BROWSER ARCADE</div><h2>Oyna. Kəşf et. Təkrar oyna.</h2><p>Yükləmə tələb etməyən brauzer oyunları. Oyun seç, aç və Chrome-da oyna. Bəzi oyunlar öz rəsmi saytında yeni pəncərədə açılır.</p><div class="actions"><span class="pill"><i class="dot"></i> HTML5 · WebGL · Browser</span><span class="pill">PC və mobil</span></div></div>
+<div class="gaming-tools"><input class="gaming-search" id="gamingSearch" type="search" placeholder="Oyun axtar..." aria-label="Oyun axtar"><div class="gaming-filters" id="gamingFilters"><button class="gaming-filter active" data-filter="all">Hamısı</button><button class="gaming-filter" data-filter="Racing">Yarış</button><button class="gaming-filter" data-filter="Puzzle">Tapmaca</button><button class="gaming-filter" data-filter="Sandbox">Sandbox</button><button class="gaming-filter" data-filter="Strategy">Strategiya</button><button class="gaming-filter" data-filter="Adventure">Macəra</button></div></div>
+<div class="sectionhead"><div><div class="eyebrow">GAME LIBRARY</div><h2>Oyun kitabxanası</h2><p id="gamingCount">6 oyun</p></div><span class="tiny muted">Oyunlar öz mənbələrindən açılır</span></div>
+<div class="gaming-grid" id="gamingGrid">
+<article class="card gaming-card" data-title="HexGL" data-category="Racing"><div class="gaming-art">🏎️</div><div class="gaming-card-body"><span class="gaming-tag">YARIŞ</span><h3>HexGL</h3><p>Futuristik traslarda sürətli 3D yarış. WebGL əsaslı brauzer oyunu.</p><div class="gaming-card-foot"><span class="tiny muted">PC · WebGL</span><button class="btn primary small" data-game-url="https://hexgl.bkcore.com/play/" data-game-name="HexGL">Oyna ↗</button></div></div></article>
+<article class="card gaming-card" data-title="2048" data-category="Puzzle"><div class="gaming-art">🔢</div><div class="gaming-card-body"><span class="gaming-tag">TAPMACA</span><h3>2048</h3><p>Eyni rəqəmləri birləşdir, 2048 xanasına çat. Klaviatura və toxunma idarəsi.</p><div class="gaming-card-foot"><span class="tiny muted">PC · Mobil</span><button class="btn primary small" data-game-url="https://play2048.co/" data-game-name="2048">Oyna ↗</button></div></div></article>
+<article class="card gaming-card" data-title="Minecraft Classic" data-category="Sandbox"><div class="gaming-art">🧱</div><div class="gaming-card-body"><span class="gaming-tag">SANDBOX</span><h3>Minecraft Classic</h3><p>Klassik blok dünyasında qur və kəşf et. Rəsmi brauzer versiyası.</p><div class="gaming-card-foot"><span class="tiny muted">PC · Web</span><button class="btn primary small" data-game-url="https://classic.minecraft.net/" data-game-name="Minecraft Classic">Oyna ↗</button></div></div></article>
+<article class="card gaming-card" data-title="Freeciv Web" data-category="Strategy"><div class="gaming-art">🏛️</div><div class="gaming-card-body"><span class="gaming-tag">STRATEGİYA</span><h3>Freeciv-web</h3><p>Sivilizasiya qur, şəhərlərini inkişaf etdir və növbə əsaslı strategiya oyna.</p><div class="gaming-card-foot"><span class="tiny muted">PC · Web</span><button class="btn primary small" data-game-url="https://www.freecivweb.com/" data-game-name="Freeciv-web">Oyna ↗</button></div></div></article>
+<article class="card gaming-card" data-title="A Dark Room" data-category="Adventure"><div class="gaming-art">🌒</div><div class="gaming-card-body"><span class="gaming-tag">MACƏRA</span><h3>A Dark Room</h3><p>Sirli mətn əsaslı macəra. Kəşf et, resursları idarə et və hekayəni aç.</p><div class="gaming-card-foot"><span class="tiny muted">PC · Mobil</span><button class="btn primary small" data-game-url="https://adarkroom.doublespeakgames.com/" data-game-name="A Dark Room">Oyna ↗</button></div></div></article>
+<article class="card gaming-card" data-title="Hextris" data-category="Puzzle"><div class="gaming-art">⬡</div><div class="gaming-card-body"><span class="gaming-tag">TAPMACA</span><h3>Hextris</h3><p>Altıbucaqlı sahədə düşən blokları uyğunlaşdır. Sürət və diqqət sınağı.</p><div class="gaming-card-foot"><span class="tiny muted">PC · Mobil</span><button class="btn primary small" data-game-url="https://hextris.io/" data-game-name="Hextris">Oyna ↗</button></div></div></article>
+</div><div class="card" id="gamingEmpty" hidden><p class="tiny muted">Bu axtarışa uyğun oyun tapılmadı.</p></div>
+<div class="gaming-player" id="gamingPlayer" role="dialog" aria-modal="true" aria-label="Oyun pəncərəsi"><div class="gaming-player-bar"><strong id="gamingPlayerTitle">Oyun</strong><div class="actions"><a class="btn small" id="gamingExternal" href="#" target="_blank" rel="noopener noreferrer">Yeni tabda aç ↗</a><button class="btn small" id="gamingFullscreen" type="button">Tam ekran ⛶</button><button class="btn small" id="gamingClose" type="button">Bağla ✕</button></div></div><div class="gaming-frame-wrap" id="gamingFrameWrap"><iframe class="gaming-frame" id="gamingFrame" title="Brauzer oyunu" allow="fullscreen; autoplay; gamepad; clipboard-read; clipboard-write" referrerpolicy="strict-origin-when-cross-origin"></iframe></div><div class="gaming-player-note">Əgər oyun bu pəncərədə açılmasa, “Yeni tabda aç” düyməsindən istifadə et. Bəzi oyun saytları iframe daxilində açılmağa icazə vermir.</div></div>
+<div class="section"><div class="card"><h3>Oyun mənbələri</h3><p class="tiny muted">Bu kataloq oyunların rəsmi və ya layihə tərəfindən təqdim olunan brauzer səhifələrinə yönləndirir. Hər mənbənin öz qaydaları və məxfilik siyasəti var.</p></div></div>
 </section>
 <section class="page" id="page-games"><div class="card bug-game-card" id="bugGameCard">
 <div class="bug-game-head"><div><div class="eyebrow">RAMIZVERSE ORIGINAL • REAL PHOTO CHALLENGE</div><h2>🪳 Duktur Böcəyi: Survival</h2><p class="tiny muted">30 saniyədə qaçan böcəyi tut, hər toxunuşa 10 xal qazan. Rekordunu qlobal TOP 100-ə yazdır.</p></div><div class="bug-scorebox"><span class="tiny muted">SƏNİN XALIN</span><strong id="bugScore">0</strong><span id="bugTime">30 saniyə</span></div></div>
@@ -216,9 +245,32 @@ $("bugCopy")?.addEventListener("click",async()=>{try{await navigator.clipboard.w
 $("bugPromptCopy")?.addEventListener("click",async()=>{try{await navigator.clipboard.writeText($("bugPrompt").textContent);toast("AI video ideyası kopyalandı!")}catch(e){toast("Kopyalama icazəsi yoxdur.")}});
 const memeLines={cockroach:s=>s?"Duktur yox mu duktur?! "+s+" — LÜLÜLÜLÜ!":"POV: Balaca problemim var, amma mən artıq “Duktur yox mu duktur?!” deyə qışqırıram.",pov:s=>s?"POV: "+s+" — mənim beynim: bunu niyə indi yaşayıram?":"POV: Hər şey sakit gedirdi... ta ki, bu hadisə baş verənə qədər.",brainrot:s=>s?"Mən: "+s+". Beynim: LÜLÜLÜLÜ 🪳":"Beynimdə 37 fikir var, 36-sı “lülülülü” deyir.",gaming:s=>s?"Mən: "+s+". Oyun: connection lost.":"POV: Son canım qalıb, amma komanda yoldaşım “rahat ol” deyir.",cat:s=>s?"Mən "+s+" eşidəndə: 🐈":"Mən heç nə etməmişəm. Pişik də şahiddir."};
 $("makeMeme").addEventListener("click",()=>{$("memeOutput").textContent=memeLines[$("memeTemplate").value]($("memeSituation").value.trim())});$("copyMeme").addEventListener("click",async()=>{try{await navigator.clipboard.writeText($("memeOutput").textContent);toast("Meme mətni kopyalandı!")}catch(e){toast("Kopyalama icazəsi yoxdur.")}});
-const pageNames={home:"Ana səhifə",ai:"AI Studio",games:"Game Zone",tools:"Ağıllı alətlər",discover:"Kəşf et",profile:"Mənim məkanım",memes:"Meme Radar"};
+const pageNames={home:"Ana səhifə",ai:"AI Studio",games:"Game Zone",gaming:"Gaming",tools:"Ağıllı alətlər",discover:"Kəşf et",profile:"Mənim məkanım",memes:"Meme Radar"};
 function go(page){if(!pageNames[page])return;document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id==="page-"+page));document.querySelectorAll(".nav [data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===page));$("crumb").innerHTML="RAMIZVERSE <span>/ "+pageNames[page]+"</span>";window.scrollTo({top:0,behavior:"smooth"});if(page==="profile")updateStats()}
 document.querySelectorAll("[data-page]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.page)));document.querySelectorAll("[data-goto]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.goto)));
+
+/* RAMIZVERSE Gaming catalogue */
+const gamingCards=[...document.querySelectorAll(".gaming-card")];
+let gamingCategory="all";
+function filterGaming(){
+ const q=($("gamingSearch").value||"").trim().toLowerCase();let shown=0;
+ gamingCards.forEach(card=>{const matchText=card.dataset.title.toLowerCase().includes(q);const matchCat=gamingCategory==="all"||card.dataset.category===gamingCategory;card.hidden=!(matchText&&matchCat);if(!card.hidden)shown++});
+ $("gamingCount").textContent=shown+" oyun";$("gamingEmpty").hidden=shown!==0;
+}
+$("gamingSearch").addEventListener("input",filterGaming);
+$("gamingFilters").addEventListener("click",e=>{const b=e.target.closest("[data-filter]");if(!b)return;gamingCategory=b.dataset.filter;document.querySelectorAll(".gaming-filter").forEach(x=>x.classList.toggle("active",x===b));filterGaming()});
+function closeGaming(){ $("gamingPlayer").classList.remove("open");$("gamingFrame").src="about:blank";document.body.style.overflow="" }
+document.querySelectorAll("[data-game-url]").forEach(b=>b.addEventListener("click",()=>{
+ const url=b.dataset.gameUrl,name=b.dataset.gameName;
+ $("gamingPlayerTitle").textContent=name;$("gamingExternal").href=url;$("gamingFrame").src=url;
+ $("gamingPlayer").classList.add("open");document.body.style.overflow="hidden";
+ try{const recent=JSON.parse(localStorage.getItem("rvRecentGames")||"[]").filter(x=>x.name!==name);recent.unshift({name,url,playedAt:Date.now()});localStorage.setItem("rvRecentGames",JSON.stringify(recent.slice(0,10)));}catch{}
+}));
+$("gamingClose").addEventListener("click",closeGaming);
+$("gamingPlayer").addEventListener("click",e=>{if(e.target===$("gamingPlayer"))closeGaming()});
+$("gamingFullscreen").addEventListener("click",()=>{const el=$("gamingFrameWrap");if(el.requestFullscreen)el.requestFullscreen().catch(()=>toast("Tam ekran açıla bilmədi."));else toast("Brauzer tam ekranı dəstəkləmir.")});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("gamingPlayer").classList.contains("open"))closeGaming()});
+
 async function checkSystemStatus(){
  const el=$("systemStatus");
  try{
